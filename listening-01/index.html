@@ -609,7 +609,7 @@ function sound(){
  $('play').hidden=ex&&(!A.paused||S.check);$('play').textContent=A.paused?(ex?'Продолжить запись':'Слушать'):'Пауза';
  $('back').hidden=$('seek').hidden=ex;
  if(!ex){$('seek').max=d||1;$('seek').value=A.currentTime}
- $('pos').textContent=ex?(S.check?'Запись закончилась. Проверьте ответы.':A.paused?'Запись остановлена':`Идёт запись, Part ${S.track+1}`):mmss(Math.floor(A.currentTime))+' / '+mmss(Math.floor(d));
+ $('pos').textContent=ex?(S.check?'Запись закончилась. Проверьте ответы.':A.paused?'Запись остановлена':`Идёт запись, Part ${S.track+1}: ${mmss(Math.floor(A.currentTime))} / ${mmss(Math.floor(d))}`):mmss(Math.floor(A.currentTime))+' / '+mmss(Math.floor(d));
 }
 A.addEventListener('timeupdate',()=>{S.pos=A.currentTime;sound()});
 for(const e of ['play','pause','loadedmetadata'])A.addEventListener(e,()=>sound());
