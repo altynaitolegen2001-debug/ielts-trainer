@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Essay Review</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+#login{max-width:420px;padding:32px 16px;margin:auto}
+#desk{display:grid;grid-template-columns:270px minmax(0,1fr) 350px;align-items:start}
+#side,#mid,#right{padding:18px 20px}#side{border-right:1px solid var(--line);min-height:80vh}
+#right{position:sticky;top:0;max-height:100vh;overflow-y:auto}
+#list{display:grid;gap:4px;margin:14px -8px 0}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;text-align:left;border-color:transparent;padding:9px 10px;justify-content:stretch}
+#list button[aria-current=true]{background:var(--tint);border-color:var(--act)}
+#list span:first-child{font-weight:600;overflow-wrap:anywhere}#list .small{grid-column:1/-1}
+.crit{border:0;padding:0;margin:0}.crit legend{font-weight:600;padding:0;margin-bottom:4px}
+.crit label{display:flex;gap:10px;padding:7px 10px;border:1px solid var(--line);margin-top:-1px;cursor:pointer;font-size:15px;line-height:1.35}
+.crit label:has(:checked){background:var(--tint);box-shadow:inset 4px 0 var(--act)}
+.crit input{accent-color:var(--act);margin:2px 0 0;width:17px;height:17px;flex:none}
+#pick{position:absolute;z-index:5;display:flex;flex-wrap:wrap;gap:4px;background:var(--bar);padding:6px;border-radius:8px;box-shadow:0 6px 20px #0006;max-width:min(420px,calc(100vw - 24px))}
+#pick button{min-height:38px;padding:4px 10px;font-size:14px;border:0;color:var(--ink)}
+#pick .grammar{background:var(--grammar)}#pick .word{background:var(--word)}#pick .spelling{background:var(--spelling)}#pick .link{background:var(--link)}#pick .task{background:var(--task)}#pick .good{background:var(--good)}
+.notes button{min-height:34px;padding:2px 10px;font-size:14px;margin-left:auto}.notes input{min-height:42px}
+.chips button{min-height:36px;padding:4px 10px;font-size:14px;text-align:left}
+#back{display:none}
+@media(max-width:1080px){#desk{grid-template-columns:240px minmax(0,1fr)}#right{grid-column:2;position:static;max-height:none}#side{grid-row:1/3}}
+@media(max-width:720px){#desk{grid-template-columns:minmax(0,1fr)}#side{border:0;grid-row:auto}#right{grid-column:1}#back{display:inline-flex}#desk.open #side,#desk:not(.open) #mid,#desk:not(.open) #right{display:none}}
+</style></head><body>
+<div class="demo" id="demo" hidden>Пробный режим: работы хранятся только в этом браузере. Две работы ниже придуманы для примера.</div>
+<div class="head row" style="padding-block:14px"><h1 style="font-size:24px;margin-right:auto">Essay Review</h1><button id="fresh" hidden style="background:none;color:#fff">Обновить</button><button id="out" hidden style="background:none;color:#fff">Выйти</button></div>
+<form id="login" class="stack" hidden><h2>Вход для учителя</h2><input type="text" value="teacher" autocomplete="username" hidden><label class="stack" style="gap:6px;font-weight:600">Пароль<input id="pass" type="password" autocomplete="current-password"></label><p class="err" id="lerr" role="alert"></p><button class="main">Войти</button></form>
+<main id="desk" hidden><section id="side"><select id="filter" aria-label="Показать"></select><div id="list"></div></section><section id="mid" class="stack"></section><section id="right" class="stack"></section></main>
+<div id="pick" hidden role="toolbar" aria-label="Тип пометки"></div>
+<script type="module">
+import { LESSONS, KINDS } from '../lessons.js';
+import { call, DEMO, words, link, when, h, marked } from '../api.js';
+const $ = id => document.getElementById(id), STATUS = { new: 'Новая', accepted: 'Принято', returned: 'На доработке' };
+const PHRASES = ['Хорошая работа, продолжайте так же.', 'Идея понятная, но добавьте пример к каждой мысли.', 'Разделите текст на вступление и абзац.', 'Проверьте глаголы: he, she, it + -s.', 'Используйте больше слов урока.', 'Исправьте пометки и сдайте работу снова.'];
+let token = DEMO ? 'demo' : sessionStorage.getItem('essay-token'), works = [], cur = null, fb = null, dirty = false;
+$('demo').hidden = !DEMO;
+const dk = id => 'essay-review-' + id;
+const keep = () => { dirty = true; try { localStorage.setItem(dk(cur.id), JSON.stringify(fb)); } catch {} };
+const unkeep = id => { dirty = false; try { localStorage.removeItem(dk(id)); } catch {} };
+const locked = () => { token = null; sessionStorage.removeItem('essay-token'); works = []; cur = null; $('desk').hidden = $('fresh').hidden = $('out').hidden = true; $('mid').replaceChildren(); $('right').replaceChildren(); $('list').replaceChildren(); $('login').hidden = false; $('pass').focus(); };
+async function api(a, d) { try { return await call(a, { token, ...d }); } catch (x) { if (x.code === 'auth') { locked(); $('lerr').textContent = 'Войдите снова. Незаконченная проверка сохранена в этом браузере.'; } throw x; } }
+
+$('login').onsubmit = async e => { e.preventDefault(); $('lerr').textContent = ''; const b = e.submitter; if (b) b.disabled = true;
+  try { token = (await call('login', { password: $('pass').value.trim() })).token; sessionStorage.setItem('essay-token', token); $('pass').value = ''; await load(); } catch (x) { $('lerr').textContent = x.message; } if (b) b.disabled = false; };
+$('out').onclick = () => { if (!DEMO) call('logout', { token }).catch(() => {}); locked(); };
+$('fresh').onclick = () => load().catch(x => alertBox(x.message));
+const alertBox = m => $('list').prepend(h('p', { className: 'err' }, m));
+
+async function load() {
+  works = (await api('list')).works.sort((a, b) => a.date - b.date);
+  $('login').hidden = true; $('desk').hidden = $('fresh').hidden = false; $('out').hidden = DEMO;
+  const f = $('filter'), was = f.value || 'new';
+  f.replaceChildren(h('option', { value: 'new' }, 'Новые: ' + works.filter(w => w.status === 'new').length), h('option', { value: 'returned' }, 'Ждут исправления: ' + works.filter(w => w.status === 'returned' && !w.next).length), h('option', { value: 'all' }, 'Все работы: ' + works.length), ...Object.entries(LESSONS).map(([k, l]) => h('option', { value: 'l:' + k }, l.title)));
+  f.value = was; list();
+  if (cur) { cur = works.find(w => w.id === cur.id) || cur; }
+  else { const n = works.find(w => w.status === 'new'); if (n && innerWidth > 720) open(n); else if (!n) blank(); }
+}
+$('filter').onchange = list;
+function list() {
+  const f = $('filter').value;
+  let l = works.filter(w => f === 'all' || (f === 'new' ? w.status === 'new' : f === 'returned' ? w.status === 'returned' && !w.next : w.lesson === f.slice(2)));
+  if (f !== 'new') l = [...l].reverse();
+  $('list').replaceChildren(...l.map(w => h('button', { 'aria-current': String(!!cur && cur.id === w.id), onclick: () => open(w) }, h('span', {}, w.name), h('span', { className: 'tag ' + w.status }, STATUS[w.status]), h('span', { className: 'small' }, `${LESSONS[w.lesson].title.split('.')[0]}, версия ${w.version}, ${when(w.date)}`))),
+    ...(l.length ? [] : [h('p', { className: 'small', style: 'padding:8px' }, f === 'new' ? 'Новых работ нет.' : 'Здесь пока пусто.')]));
+}
+function blank() { $('mid').replaceChildren(h('h2', {}, 'Всё проверено'), h('p', {}, 'Новые работы появятся в списке слева.')); $('right').replaceChildren(); $('desk').classList.remove('open'); }
+
+function open(w) {
+  cur = w; let d = null; try { d = JSON.parse(localStorage.getItem(dk(w.id))); } catch {}
+  fb = d || structuredClone(w.feedback) || { scores: [null, null, null, null], comment: '', notes: [] };
+  $('desk').classList.add('open'); list(); mid(); right(); scrollTo(0, 0);
+}
+function mid() {
+  const L = LESSONS[cur.lesson], n = words(cur.text), old = works.find(x => x.id === cur.prev);
+  const essay = marked(cur.text, fb.notes, i => $('mid').querySelectorAll('.notes input')[i]?.focus()); essay.id = 'essay'; essay.lang = 'en';
+  $('mid').replaceChildren(...[
+    h('div', { className: 'row' }, h('button', { id: 'back', onclick: () => $('desk').classList.remove('open') }, 'К списку'), h('h2', { style: 'margin-right:auto' }, cur.name), h('span', { className: 'small' }, `Слов: ${n} (нужно ${L.min}–${L.max})`)),
+    h('p', { className: 'small', lang: 'en' }, L.title + '. ' + L.task),
+    old ? h('details', {}, h('summary', {}, `Версия ${old.version} и ваши замечания`), old.feedback?.comment ? h('p', { style: 'white-space:pre-wrap;margin:8px 0' }, old.feedback.comment) : '', marked(old.text, old.feedback?.notes || []), h('ol', {}, (old.feedback?.notes || []).map(x => h('li', {}, KINDS[x.kind] + ': ' + (x.note || old.text.slice(x.s, x.e)))))) : null,
+    cur.next ? null : h('p', { className: 'small' }, 'Выделите слово или фразу, чтобы поставить пометку.'),
+    essay,
+    h('ol', { className: 'notes' }, fb.notes.map((x, i) => h('li', {}, h('div', { className: 'row' }, h('b', {}, i + 1), h('span', { className: 'k ' + x.kind }, KINDS[x.kind]), h('span', { className: 'q', lang: 'en' }, cur.text.slice(x.s, x.e)), cur.next ? null : h('button', { type: 'button', onclick: () => { fb.notes.splice(i, 1); keep(); mid(); } }, 'Убрать')),
+      h('input', { type: 'text', value: x.note, maxLength: 500, disabled: !!cur.next, placeholder: 'Как правильно или что исправить', 'aria-label': `Комментарий к пометке ${i + 1}`, oninput: e => { x.note = e.target.value; keep(); } }))))].filter(Boolean));
+}
+function right() {
+  const L = LESSONS[cur.lesson], sum = h('span', { className: 'score' }), err = h('p', { className: 'err', role: 'alert' });
+  const total = () => { const s = fb.scores.reduce((a, b) => a + (b ?? 0), 0); sum.replaceChildren(String(s), h('small', {}, ' из 8')); };
+  const com = h('textarea', { rows: 5, value: fb.comment, maxLength: 3000, oninput: () => { fb.comment = com.value; keep(); } });
+  const btns = [['accepted', 'Принять работу'], ['returned', 'Вернуть на доработку']].map(([s, t]) => h('button', { type: 'button', className: s === 'accepted' ? 'main' : '', onclick: () => save(s, err, btns) }, t));
+  $('right').replaceChildren(...[h('div', { className: 'row' }, sum, h('span', { className: 'small' }, '6–8: идти дальше, 0–5: переписать')),
+    ...L.rubric.map((r, i) => h('fieldset', { className: 'crit', disabled: !!cur.next }, h('legend', {}, r[0]), [0, 1, 2].map(v => h('label', {}, h('input', { type: 'radio', name: 'c' + i, checked: fb.scores[i] === v, onchange: () => { fb.scores[i] = v; keep(); total(); } }), h('span', {}, h('b', {}, v), ' ' + r[v + 1]))))),
+    h('label', { className: 'stack', style: 'gap:6px;font-weight:600' }, 'Комментарий ученику', com),
+    ...(cur.next ? [h('p', {}, 'Ученик уже сдал новую версию, эту изменить нельзя.')] : [
+      h('div', { className: 'row chips', style: 'gap:6px' }, PHRASES.map(p => h('button', { type: 'button', onclick: () => { com.value = (com.value.trim() + ' ' + p).trim(); fb.comment = com.value; keep(); } }, p))),
+      err, h('div', { className: 'row' }, btns)]),
+    cur.status !== 'new' ? share(cur) : null].filter(Boolean));
+  total();
+}
+function share(w) {
+  const msg = `Здравствуйте! Ваша работа проверена (${LESSONS[w.lesson].title}). Отзыв: ${link(w.id)}`;
+  return h('div', { className: 'stack', style: 'gap:8px' }, h('b', {}, 'Сообщить ученику'), h('div', { className: 'row' }, h('a', { className: 'btn', target: '_blank', rel: 'noopener', href: 'https://wa.me/?text=' + encodeURIComponent(msg) }, 'WhatsApp'),
+    h('button', { type: 'button', onclick: async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(msg); b.textContent = 'Скопировано'; } catch { b.replaceWith(h('textarea', { rows: 3, readOnly: true, value: msg })); } } }, 'Скопировать сообщение')));
+}
+async function save(status, err, btns) {
+  err.textContent = '';
+  if (fb.scores.some(s => s === null)) { err.textContent = 'Поставьте баллы по всем четырём критериям.'; return; }
+  const w = cur; btns.forEach(b => b.disabled = true);
+  try {
+    const r = await api('save', { id: w.id, status, feedback: fb });
+    Object.assign(w, { status, feedback: structuredClone(fb), checked: Date.now() }); unkeep(w.id); cur = null;
+    await load().catch(() => {}); 
+    const next = works.find(x => x.status === 'new'), saved = works.find(x => x.id === w.id) || w;
+    cur = saved; list();
+    $('mid').replaceChildren(h('h2', {}, `${saved.name}: ${STATUS[status].toLowerCase()}, ${saved.feedback.scores.reduce((a, b) => a + b, 0)} из 8`), h('p', {}, r.mailed ? 'Ученик получил письмо со ссылкой на отзыв.' : 'Письмо не отправлено. Отправьте ученику ссылку на отзыв.'), share(saved), h('div', { className: 'row' }, next ? h('button', { className: 'main', onclick: () => open(next) }, 'Следующая работа') : h('p', {}, 'Новых работ больше нет.'), h('button', { onclick: () => open(saved) }, 'Изменить отзыв')));
+    $('right').replaceChildren(); $('desk').classList.add('open'); scrollTo(0, 0);
+  } catch (x) { err.textContent = x.message; btns.forEach(b => b.disabled = false); }
+}
+
+// Выделение текста
+let sel = null;
+const offset = (root, node, off) => { const r = document.createRange(); r.setStart(root, 0); r.setEnd(node, off); return r.toString().length; };
+function picked() {
+  const root = $('essay'), s = getSelection();
+  if (!root || !cur || cur.next || !s.rangeCount || s.isCollapsed) return $('pick').hidden = true;
+  const r = s.getRangeAt(0); if (!root.contains(r.startContainer) || !root.contains(r.endContainer)) return $('pick').hidden = true;
+  let a = offset(root, r.startContainer, r.startOffset), b = offset(root, r.endContainer, r.endOffset);
+  while (a < b && /\s/.test(cur.text[a])) a++; while (b > a && /\s/.test(cur.text[b - 1])) b--;
+  if (a >= b || fb.notes.length >= 100 || fb.notes.some(n => a < n.e && b > n.s)) return $('pick').hidden = true;
+  sel = { s: a, e: b }; const p = $('pick'), q = r.getBoundingClientRect(); p.hidden = false;
+  p.style.left = Math.max(12, Math.min(q.left, innerWidth - p.offsetWidth - 12)) + 'px'; p.style.top = q.bottom + scrollY + 10 + 'px';
+}
+document.addEventListener('selectionchange', () => { clearTimeout(picked.t); picked.t = setTimeout(picked, 180); });
+$('pick').append(...Object.entries(KINDS).map(([k, t]) => h('button', { type: 'button', className: k, onpointerdown: e => e.preventDefault(), onclick: () => {
+  if (!sel) return; const n = { ...sel, kind: k, note: '' }; sel = null; fb.notes.push(n); fb.notes.sort((a, b) => a.s - b.s); keep(); getSelection().removeAllRanges(); $('pick').hidden = true; mid(); $('mid').querySelectorAll('.notes input')[fb.notes.indexOf(n)].focus({ preventScroll: true });
+} }, t)));
+if (token) load().catch(x => { if (token) { locked(); $('lerr').textContent = x.message; } }); else locked();
+</script></body></html>

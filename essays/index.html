@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Writing Submission</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+#app{padding:24px max(16px,4vw) 56px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 40px;align-items:start}
+.task{background:var(--tint);padding:14px 16px;border-radius:6px;font-size:18px}
+.checks label{display:flex;gap:10px;padding:6px 0;cursor:pointer}.checks input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--act)}
+#text{min-height:340px;font-size:18px}
+.count{font-weight:600;font-variant-numeric:tabular-nums}.count.in{color:var(--ok)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}label.f{display:grid;gap:6px;font-weight:600}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.crit b:last-of-type{font-variant-numeric:tabular-nums}.crit span{grid-column:1/-1;color:var(--soft)}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.lessons{display:grid;gap:10px;max-width:640px}.lessons a{justify-content:flex-start;text-align:left}
+@media(max-width:760px){.two,.pair{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="demo" id="demo" hidden>Пробный режим: работы хранятся только в этом браузере и никому не отправляются. <a href="teacher/" style="color:inherit">Открыть кабинет учителя</a></div>
+<div class="head"><h1 id="title">Writing Submission</h1><p id="sub"></p></div>
+<main id="app"><p>Загружаю…</p></main>
+<script type="module">
+import { LESSONS, KINDS } from './lessons.js';
+import { call, DEMO, words, link, when, h, marked } from './api.js';
+const app = document.getElementById('app'), $ = id => document.getElementById(id);
+$('demo').hidden = !DEMO;
+const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del: k => { try { localStorage.removeItem(k); } catch {} } };
+const head = (t, s) => { $('title').textContent = t; $('sub').textContent = s; document.title = t; };
+const show = (...x) => { app.replaceChildren(...x); scrollTo(0, 0); };
+const copy = id => h('button', { type: 'button', onclick: async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(link(id)); b.textContent = 'Скопировано'; }
+  catch { b.replaceWith(h('input', { type: 'text', readOnly: true, value: link(id), onfocus: e => e.target.select() })); }
+} }, 'Скопировать ссылку на работу');
+
+function form(key, prev) {
+  const L = LESSONS[key], dk = 'essay-draft-' + (prev ? prev.id : key), me = store.get('essay-me') || {};
+  const d = store.get(dk) || { text: prev ? prev.text : '' };
+  d.id ||= crypto.randomUUID();
+  head(L.title, prev ? 'Исправленная версия' : 'Сдача письменной работы');
+  const count = h('span', { className: 'count' });
+  const text = h('textarea', { id: 'text', value: d.text, maxLength: 6000, spellcheck: false, lang: 'en', autocapitalize: 'off', oninput: upd });
+  text.setAttribute('autocorrect', 'off');
+  function upd() { const n = words(text.value); count.textContent = `Слов: ${n} (нужно ${L.min}–${L.max})`; count.classList.toggle('in', n >= L.min && n <= L.max); d.text = text.value; store.set(dk, d); }
+  const name = h('input', { type: 'text', value: me.name || '', maxLength: 80, autocomplete: 'name' });
+  const email = h('input', { type: 'email', value: me.email || '', maxLength: 120, autocomplete: 'email' });
+  const err = h('p', { className: 'err', role: 'alert' }), send = h('button', { className: 'main', type: 'submit' }, 'Сдать работу');
+  const f = h('form', { className: 'stack', noValidate: true, onsubmit: async e => {
+    e.preventDefault(); err.textContent = '';
+    const bad = (m, el) => { err.textContent = m; el.focus(); };
+    if (!prev && name.value.trim().length < 2) return bad('Напишите имя и фамилию.', name);
+    if (!prev && email.value.trim() && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email.value.trim())) return bad('Проверьте адрес почты.', email);
+    if (words(text.value) < 30) return bad('Текст слишком короткий: напишите хотя бы 30 слов на английском.', text);
+    if (prev && text.value.trim() === prev.text.trim()) return bad('Текст не изменился. Исправьте его по комментариям учителя.', text);
+    send.disabled = true; send.textContent = 'Отправляю…';
+    try {
+      await call('submit', { id: d.id, lesson: key, name: name.value.trim(), email: email.value.trim(), text: text.value.trim(), prev: prev ? prev.id : '' });
+      if (!prev) store.set('essay-me', { name: name.value.trim(), email: email.value.trim() });
+      store.del(dk);
+      const mine = (store.get('essay-mine') || []).filter(x => x.id !== d.id); mine.unshift({ id: d.id, lesson: key, date: Date.now() }); store.set('essay-mine', mine.slice(0, 30));
+      location.hash = 'w=' + d.id;
+    } catch (x) { err.textContent = x.message; send.disabled = false; send.textContent = 'Сдать работу'; }
+  } },
+    h('label', { className: 'f', htmlFor: 'text' }, 'Ваш текст'), text,
+    h('div', { className: 'row' }, count, h('span', { className: 'small' }, 'Черновик сохраняется сам')),
+    prev ? null : h('div', { className: 'pair' }, h('label', { className: 'f' }, 'Имя и фамилия', name), h('label', { className: 'f' }, 'Почта для отзыва', email, h('span', { className: 'small', style: 'font-weight:400' }, 'Необязательно'))),
+    err, h('div', { className: 'row' }, send),
+    h('p', { className: 'small' }, 'Работу, имя и почту видит только учитель.'));
+  const mine = prev ? [] : (store.get('essay-mine') || []).filter(x => x.lesson === key);
+  show(h('div', { className: 'two' },
+    h('section', { className: 'stack' }, h('p', { className: 'task', lang: 'en' }, L.task), h('p', {}, L.todo, ` ${L.min}–${L.max} слов.`),
+      h('div', { className: 'checks' }, h('h2', {}, 'Проверьте себя перед сдачей'), L.check.map(c => h('label', {}, h('input', { type: 'checkbox' }), h('span', {}, c)))),
+      mine.length ? h('div', { className: 'stack', style: 'gap:6px' }, h('h2', {}, 'Вы уже сдавали'), mine.map(m => h('a', { href: '#w=' + m.id }, 'Работа от ' + when(m.date)))) : null,
+      prev && prev.feedback ? review(prev) : null),
+    f));
+  upd();
+}
+
+function review(w) {
+  const L = LESSONS[w.lesson], fb = w.feedback, sum = fb.scores.reduce((a, b) => a + b, 0);
+  return h('section', { className: 'stack' },
+    h('div', { className: 'row' }, h('span', { className: 'score' }, String(sum), h('small', {}, ' из 8')), h('span', { className: 'tag ' + w.status }, w.status === 'accepted' ? 'Принято' : 'Нужно исправить')),
+    fb.comment ? h('div', {}, h('h2', {}, 'Комментарий учителя'), h('p', { className: 'pre' }, fb.comment)) : null,
+    h('div', {}, L.rubric.map((r, i) => h('div', { className: 'crit' }, h('b', {}, r[0]), h('b', {}, fb.scores[i] + ' / 2'), h('span', {}, r[fb.scores[i] + 1])))));
+}
+
+async function work(id) {
+  head('Writing Submission', ''); show(h('p', {}, 'Загружаю…'));
+  let w; try { w = (await call('status', { id })).work; } catch (x) { return show(h('p', { className: 'err' }, x.message), h('p', { style: 'margin-top:14px' }, h('button', { onclick: () => route() }, 'Попробовать ещё раз'))); }
+  const L = LESSONS[w.lesson]; head(L.title, `${w.name}, версия ${w.version}, сдано ${when(w.date)}`);
+  if (w.status === 'new') return show(h('div', { className: 'stack' }, h('h2', {}, 'Работа сдана, учитель её ещё не проверил'),
+    h('p', {}, 'Отзыв появится на этой же странице. Сохраните ссылку, по ней откроется ваша работа.'), h('div', { className: 'row' }, copy(id), h('button', { onclick: route }, 'Проверить ещё раз')), marked(w.text, [])));
+  const list = h('ol', { className: 'notes' }, w.feedback.notes.map((n, i) => h('li', {}, h('div', { className: 'row' }, h('b', {}, i + 1), h('span', { className: 'k ' + n.kind }, KINDS[n.kind]), h('span', { className: 'q', lang: 'en' }, w.text.slice(n.s, n.e))), n.note ? h('div', { className: 'pre' }, n.note) : null)));
+  const go = i => { const li = list.children[i]; li.scrollIntoView({ block: 'center' }); li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 1200); };
+  show(h('div', { className: 'two' }, h('div', { className: 'stack' }, review(w),
+    w.next ? h('a', { className: 'btn', href: '#w=' + w.next }, 'Открыть новую версию') : w.status === 'returned' ? h('button', { className: 'main', onclick: () => form(w.lesson, w) }, 'Исправить и сдать снова') : null, copy(id)),
+    h('div', { className: 'stack' }, marked(w.text, w.feedback.notes, go), w.feedback.notes.length ? h('h2', {}, 'Пометки в тексте') : null, list)));
+}
+
+function route() {
+  const id = new URLSearchParams(location.hash.slice(1)).get('w'); if (id) return work(id);
+  const key = (new URLSearchParams(location.search).get('lesson') || '').toLowerCase();
+  if (Object.hasOwn(LESSONS, key)) return form(key);
+  head('Writing Submission', 'Выберите урок');
+  show(h('div', { className: 'lessons' }, Object.entries(LESSONS).map(([k, l]) => h('a', { className: 'btn', href: '?lesson=' + k }, l.title))));
+}
+addEventListener('hashchange', route); route();
+</script></body></html>
