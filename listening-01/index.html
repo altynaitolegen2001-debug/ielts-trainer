@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Listening Trainer 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--soft:light-dark(#5d5878,#b3aed0);--line:light-dark(#d3cfe3,#3d3760);--bar:#2b2250;--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--mark:light-dark(#ffe45c,#75620a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 14px}
+button:hover{border-color:var(--act)}
+button.main{background:var(--act);border-color:var(--act);color:var(--on);font-weight:600}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700;margin:0;text-wrap:balance}
+h2{font-size:22px;line-height:1.25;margin:0}
+
+/* старт */
+#start{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#start>*{padding:clamp(28px,5vw,64px) max(16px,5vw);display:flex;flex-direction:column;justify-content:center;gap:20px}
+#intro{background:var(--bar);color:#fff}
+#intro p{margin:0;max-width:46ch;color:#ddd8f2}
+#intro ul{margin:0;padding:0;list-style:none;border-top:1px solid #5a4f8c}
+#intro li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #5a4f8c}
+#intro li span{color:#ddd8f2;text-align:right}
+#setup label,#setup legend{font-weight:600;padding:0}
+#setup input[type=text]{display:block;width:100%;margin-top:6px;min-height:48px;padding:8px 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg)}
+fieldset{border:0;margin:0;padding:0}
+#setup fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+input[type=radio]{accent-color:var(--act);width:20px;height:20px;flex:none;margin:0}
+#setup button{min-height:52px}
+.small{font-size:14px;color:var(--soft);margin:0}
+
+/* тест */
+#test{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+header{background:var(--bar);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 16px;flex-wrap:wrap}
+header button{background:transparent;color:#fff;border-color:#6c61a0}
+header button:hover{border-color:#fff}
+header button[aria-pressed=true]{background:#fff;color:#2b2250}
+#clock{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;margin-right:auto;padding:4px 10px;border-radius:6px}
+#clock.low{background:#ffe45c;color:#1d1838}
+#rub{padding:10px 16px;background:var(--tint);display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center}
+#rub b{font-weight:700}
+#tabs{display:none}
+#split{display:grid;grid-template-columns:minmax(0,var(--w,50fr)) 14px minmax(0,var(--v,50fr));min-height:0}
+.pane{overflow-y:auto;padding:22px 20px 40px;font-size:var(--fs);position:relative}
+#grip{cursor:col-resize;background:var(--tint);border-inline:1px solid var(--line);display:grid;place-items:center;touch-action:none}
+#grip::before{content:"";width:4px;height:36px;border-inline:1px solid var(--soft)}
+#text p{margin:16px 0 0;max-width:68ch;display:grid;grid-template-columns:1.6em minmax(0,1fr)}
+#text h2{font-size:1.35em}
+#text p>b{user-select:none}
+mark{background:var(--mark);color:inherit;cursor:pointer;border-radius:2px}
+mark.ev{cursor:auto;box-shadow:0 0 0 2px var(--mark)}
+.grp+.grp{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.grp h3{font-size:1.1em;margin:0 0 4px}
+.grp .ins{margin:0 0 6px}
+.key{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;font-size:.92em}
+.key dt{font-weight:700}.key dd{margin:0}
+.q{padding:14px 0 6px;scroll-margin:8px}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.n{flex:none;min-width:30px;height:30px;border:2px solid var(--act);border-radius:4px;text-align:center;font-weight:700;font-size:15px;line-height:26px}
+.qh>div{flex:1;line-height:1.75}
+.flag{flex:none;min-height:36px;font-size:14px;padding:2px 10px;color:var(--soft);margin-top:-3px}
+.flag[aria-pressed=true]{background:var(--mark);color:var(--ink);border-color:transparent}
+.opts{margin:4px 0 0 40px;display:grid}
+.opts.row{display:flex;flex-wrap:wrap;gap:0 8px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:42px;padding:4px 10px;border-radius:6px;cursor:pointer}
+.opts label:hover,.opts label:has(:checked){background:var(--tint)}
+.gap{width:9em;max-width:100%;min-height:36px;font-size:max(16px,1em);padding:2px 8px;border:1px solid var(--soft);border-radius:4px;background:var(--bg);text-align:center}
+.exp{margin:8px 0 4px 40px;padding:10px 14px;background:var(--tint);border-radius:6px;font-size:16px}
+.exp b.y{color:var(--ok)}.exp b.x{color:var(--bad)}
+.exp button{margin-top:8px;font-size:15px}
+.n.y{background:var(--ok);border-color:var(--ok);color:var(--bg)}.n.x{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+footer{border-top:1px solid var(--line);display:flex;align-items:center;gap:4px 8px;padding:6px 12px;flex-wrap:wrap;background:var(--bg)}
+footer .pt{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+footer .pt>button{border-color:transparent;font-weight:600;padding:6px 10px}
+.num{min-width:32px;min-height:40px;padding:2px;border-color:transparent;font-size:15px;border-bottom:3px solid var(--line);border-radius:4px 4px 0 0}
+.num.done{border-bottom-color:var(--act);font-weight:700}
+.num.fl{background:var(--mark)}
+.num.cur{outline:2px solid var(--act);outline-offset:-1px}
+.num.y{border-bottom-color:var(--ok);color:var(--ok);font-weight:700}.num.x{border-bottom-color:var(--bad);color:var(--bad);font-weight:700}
+#arrows{margin-left:auto;display:flex;gap:6px}
+#hl{position:fixed;z-index:5;background:var(--bar);color:#fff;border-color:#6c61a0;box-shadow:0 4px 14px #0005}
+#notes{position:fixed;z-index:4;right:16px;top:70px;width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:14px;box-shadow:0 8px 30px #0004}
+#notes textarea{width:100%;height:180px;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);resize:vertical}
+dialog{border:0;border-radius:10px;padding:26px;max-width:min(460px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#1d1838b0}
+dialog p{margin:10px 0 20px}dialog div{display:flex;gap:10px;flex-wrap:wrap}
+
+#snd{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#seek{flex:1;min-width:120px;accent-color:var(--act);height:32px;margin:0}#pos{font-variant-numeric:tabular-nums;font-size:15px;color:var(--soft)}
+#test{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+#split.solo{grid-template-columns:minmax(0,1fr)}#split.solo #text,#split.solo #grip{display:none}#split.solo #qs{display:block;width:100%;max-width:860px;margin:0 auto}
+#text p{grid-template-columns:4.2em minmax(0,1fr)}
+#res #copied{max-width:100%}
+
+/* результат */
+#res{min-height:100%}
+#top{background:var(--bar);color:#fff;padding:clamp(28px,5vw,60px) max(16px,6vw);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 48px;align-items:center}
+#score{font-size:clamp(72px,13vw,136px);font-weight:700;line-height:.95;font-variant-numeric:tabular-nums}
+#score small{font-size:.38em;font-weight:500;color:#ddd8f2}
+#top p{margin:10px 0 0;color:#ddd8f2;max-width:56ch}
+#low{padding:clamp(24px,4vw,48px) max(16px,6vw);display:grid;gap:26px;max-width:1000px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:14px;align-items:center;padding:8px 0}
+.bar i{display:block;height:18px;background:var(--tint);border-radius:3px;overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--p);background:var(--act)}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+#copied{width:100%;min-height:150px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--tint)}
+
+@media(max-width:640px){
+#start{grid-template-columns:minmax(0,1fr)}
+#test{grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+#tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+#tabs button{border:0;border-radius:0;border-bottom:3px solid transparent}
+#tabs button[aria-pressed=true]{border-color:var(--act);font-weight:700}
+#split{grid-template-columns:minmax(0,1fr)}#grip{display:none}
+#split[data-v=text] #qs,#split[data-v=qs] #text{display:none}
+header{padding:6px 10px;gap:6px}header button{padding:6px 10px;font-size:15px}#clock{font-size:18px;padding:4px 6px}
+#rub{padding:8px 16px;font-size:15px}.pane{padding:16px 16px 32px}
+.opts,.exp{margin-left:0}
+footer{padding:4px 8px}footer .pt:not(.on)>.num{display:none}
+#top{grid-template-columns:minmax(0,1fr)}
+.bar{grid-template-columns:minmax(0,1fr) 3.5em}.bar i{grid-row:2;grid-column:1/-1}
+}
+@media(min-width:641px){footer .pt:not(.on)>.num{display:none}}
+</style></head><body>
+
+<main id="start">
+ <div id="intro">
+  <h1>Listening Trainer 1</h1>
+  <p>Две части, как в начале экзамена: телефонный разговор и рассказ гида. Вопросы видны во время записи. Речь медленнее, чем на экзамене.</p>
+  <ul id="parts"></ul>
+ </div>
+ <form id="setup">
+  <label>Имя и фамилия<input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Чтобы преподаватель узнал ваш результат"></label>
+  <fieldset><legend>Режим</legend>
+   <label><input type="radio" name="t" id="t30" value="1" checked> Экзамен: запись звучит один раз, без пауз</label>
+   <label><input type="radio" name="t" id="t0" value="0"> Тренировка: можно остановить и послушать снова</label>
+  </fieldset>
+  <button class="main">Начать тест</button>
+  <p class="small">Включите звук или наденьте наушники. Запись начнётся сразу после кнопки.  Ответы и текст записи откроются после завершения.</p>
+  <p class="small">Голоса в записи синтезированы. Учебный материал. Не связан с организаторами IELTS и не является официальным тестом.</p>
+ </form>
+</main>
+
+<main id="test" hidden>
+ <header>
+  <span id="clock" role="timer"></span>
+  <button id="size" aria-label="Размер текста" title="Размер текста">Aa</button>
+  <button id="nbtn" aria-pressed="false">Notes</button>
+  <button id="fin">Finish test</button>
+ </header>
+ <div id="rub"></div>
+ <div id="snd"><button id="play" class="main">Слушать</button><button id="back">−5 с</button><input type="range" id="seek" min="0" step="0.1" value="0" aria-label="Место в записи"><span id="pos"></span></div>
+ <div id="tabs"><button data-v="text">Audio text</button><button data-v="qs">Questions</button></div>
+ <div id="split" data-v="text">
+  <section id="text" class="pane" lang="en" tabindex="0" aria-label="Reading passage"></section>
+  <div id="grip" role="separator" aria-orientation="vertical" aria-label="Ширина текста" tabindex="0"></div>
+  <section id="qs" class="pane" lang="en" aria-label="Questions"></section>
+ </div>
+ <footer><div id="nav" style="display:contents"></div><div id="arrows"><button id="prev" aria-label="Предыдущий вопрос">←</button><button id="next" aria-label="Следующий вопрос">→</button></div></footer>
+ <aside id="notes" hidden><b>Notes</b><textarea id="ntext" aria-label="Заметки"></textarea><button id="nclose">Close</button></aside>
+ <button id="hl" hidden>Highlight</button>
+</main>
+
+<main id="res" hidden>
+ <div id="top"><div id="score"></div><div><h1 id="rh"></h1><p id="rp"></p></div></div>
+ <div id="low">
+  <section><h2>По типам заданий</h2><div id="bars"></div></section>
+  <div class="acts"><button class="main" id="rev">Разобрать ответы</button><button id="copy">Скопировать для преподавателя</button><button id="again">Пройти заново</button></div>
+  <textarea id="copied" readonly hidden aria-label="Результат для преподавателя"></textarea>
+  <p class="small">По 20 вопросам нельзя честно посчитать балл IELTS: на экзамене 4 части и 40 вопросов, и записи труднее. Результат не сохраняется в Thinkific, поэтому отправьте его преподавателю.</p>
+ </div>
+</main>
+
+<dialog id="dlg"><h2>Завершить тест?</h2><p id="dt"></p><div><button class="main" id="yes">Завершить</button><button id="no">Вернуться</button></div></dialog>
+
+<script>
+{
+const TF=['TRUE','FALSE','NOT GIVEN'];
+const tfKey=[['TRUE','if the statement agrees with the information'],['FALSE','if the statement contradicts the information'],['NOT GIVEN','if there is no information on this']];
+// Содержание теста. a: верный ответ (для пропусков список вариантов), ev: точные слова из текста, why: объяснение.
+const PARTS=[
+{
+"title": "A Cooking Course",
+"audio": "part-1.mp3",
+"paras": [
+"Good morning, Greenfield Community Centre. Daniel speaking. How can I help you?",
+"Hello. I'd like to book a place on one of your cooking courses, please.",
+"Of course. We have two courses at the moment, Italian cooking and baking. Which one would you like?",
+"Well, my friend did the Italian one last year and she loved it. But I really want to learn how to make bread and cakes. So baking, please.",
+"Good choice. Now, I need some details. What's your name?",
+"It's Laura Whitby.",
+"Could you spell your surname for me?",
+"Yes, it's W-H-I-T-B-Y.",
+"Thank you. And what's your address?",
+"It's forty-eight Market Street.",
+"Sorry, did you say fifty-eight?",
+"No, forty-eight. Four, eight.",
+"Thanks. And can I have a phone number?",
+"Yes, my mobile number is oh, seven, seven, double oh. Nine, double oh. Three, one, six.",
+"Three, one, six. Great. One last question. How did you hear about our courses? Was it on our website?",
+"No, I didn't look online. I saw a poster in the library.",
+"A poster. Good. I'll write that down.",
+"Now, let me tell you about the course. In the past, it was always on Tuesdays, but the kitchen is busy then. So this term it's on Thursdays.",
+"Thursday is fine for me. What time does it start?",
+"It starts at half past six, and it finishes at half past eight.",
+"And when is the first class?",
+"Let me check. The centre is closed on the seventh of January, so the first class is on the fourteenth.",
+"The fourteenth of January. OK. And how much does it cost?",
+"It's eighty-five pounds for eight weeks. But are you a student?",
+"Yes, I am. I'm at the college.",
+"Then you pay less. For students, it's sixty pounds.",
+"Oh, that's great! Do I need to bring any food?",
+"No, we have all the food here. But please bring an apron. And bring a box too, so that you can carry your cakes home.",
+"An apron and a box. Lovely. Thank you very much.",
+"You're welcome, Laura. See you in January."
+],
+"who": [
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel",
+"Laura",
+"Daniel"
+],
+"groups": [
+{
+"type": "Форма: слова и числа",
+"ins": "Complete the notes. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.",
+"qs": [
+{
+"q": "Name of the course: ___",
+"a": [
+"baking"
+],
+"ev": [
+"So baking, please"
+],
+"why": "Italian cooking выбрала её подруга. Сама Лора хочет baking.",
+"t": 55.9,
+"show": "baking"
+},
+{
+"q": "Surname: ___",
+"a": [
+"whitby"
+],
+"ev": [
+"W-H-I-T-B-Y"
+],
+"why": "Фамилию диктуют по буквам: W, H, I, T, B, Y.",
+"t": 73.2,
+"show": "Whitby"
+},
+{
+"q": "Address: ___ Market Street",
+"a": [
+"48",
+"forty-eight",
+"forty eight"
+],
+"ev": [
+"No, forty-eight. Four, eight."
+],
+"why": "Дэниел ошибся: fifty-eight. Лора исправляет: forty-eight.",
+"t": 84.0,
+"show": "48"
+},
+{
+"q": "Phone: 07700 900 ___",
+"a": [
+"316",
+"3 1 6"
+],
+"ev": [
+"Nine, double oh. Three, one, six."
+],
+"why": "Double oh = 00. Последние цифры 316.",
+"t": 89.3,
+"show": "316"
+},
+{
+"q": "How she heard about the course: from a ___ in the library",
+"a": [
+"poster"
+],
+"ev": [
+"I saw a poster in the library"
+],
+"why": "Сайт предлагает Дэниел, но Лора говорит: poster.",
+"t": 101.9,
+"show": "poster"
+}
+]
+},
+{
+"type": "Форма: слова и числа",
+"ins": "Complete the notes. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.",
+"qs": [
+{
+"q": "Day: ___",
+"a": [
+"thursday",
+"thursdays"
+],
+"ev": [
+"So this term it's on Thursdays"
+],
+"why": "Tuesday было раньше. Дни пишем с большой буквы.",
+"t": 147.8,
+"show": "Thursday"
+},
+{
+"q": "Class starts at: ___",
+"a": [
+"6.30",
+"6.30pm",
+"6.30 pm",
+"18.30",
+"half past six",
+"half past 6"
+],
+"ev": [
+"It starts at half past six"
+],
+"why": "Half past six = 6.30. В 8.30 занятие заканчивается.",
+"t": 160.0,
+"show": "6.30"
+},
+{
+"q": "Date of the first class: ___ January",
+"a": [
+"14",
+"14th",
+"fourteenth",
+"the 14th",
+"the fourteenth"
+],
+"ev": [
+"the first class is on the fourteenth"
+],
+"why": "7 января центр закрыт, первое занятие 14 января.",
+"t": 166.9,
+"show": "14"
+},
+{
+"q": "Price for students: £___",
+"a": [
+"60",
+"sixty"
+],
+"ev": [
+"For students, it's sixty pounds"
+],
+"why": "85 фунтов платят все остальные.",
+"t": 184.4,
+"show": "60"
+},
+{
+"q": "Bring: an apron and a ___",
+"a": [
+"box"
+],
+"ev": [
+"And bring a box too"
+],
+"why": "Еду дают в центре. С собой нужны apron и box.",
+"t": 191.1,
+"show": "box"
+}
+]
+}
+]
+},
+{
+"title": "Hillside Farm",
+"audio": "part-2.mp3",
+"paras": [
+"Hello everyone, and welcome to Hillside Farm. My name is Helen, and I'm the manager here. First, I'll tell you a little about the farm.",
+"My grandfather bought this land in nineteen fifty-two, but we only opened it to visitors ten years ago. Many farms do this because they need the money. Our reason was different. People from the city often asked us where their food comes from, and we wanted to show them.",
+"Now, the animals. Today you will see our sheep, our chickens and our two old horses. We had cows too, but they need a lot of space, so we sold them last year.",
+"It's a big farm. In summer, visitors usually walk around it, or they ride bicycles. But it rained all night and the ground is very wet, so today we will take you round by bus.",
+"The tour finishes at half past eleven, and then you have some free time. Lunch is normally at half past twelve, but we have another group this afternoon, so today you will eat at twelve o'clock.",
+"And please visit our shop before you leave. Everybody thinks our eggs are the most popular thing there. In fact, we sell more honey than anything else. We also have some new kinds of jam this year.",
+"Now, I have a few simple rules. After you touch the animals, please wash your hands. There is a washroom next to the car park.",
+"Please don't give the animals any bread. People think it's kind, but bread can make them ill. We will give you the right food for them.",
+"You will also need strong shoes today. If you don't have any boots with you, don't worry. You can borrow a pair from the office. It's free.",
+"There is something special for children, too. After lunch, they can paint a picture of their favourite animal. We will put the best ones on the wall in our cafe.",
+"Finally, if you have a problem, please speak to a member of staff. The bus drivers have yellow jackets, but all our staff are wearing green jackets today. So, are you ready? Let's go!"
+],
+"who": [
+"Helen",
+"Helen",
+"Helen",
+"Helen",
+"Helen",
+"Helen",
+"Helen",
+"Helen",
+"Helen",
+"Helen",
+"Helen"
+],
+"groups": [
+{
+"type": "Выбор ответа",
+"ins": "Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>.",
+"letters": 1,
+"qs": [
+{
+"q": "Why did the farm open to visitors?",
+"a": "B",
+"ev": [
+"People from the city often asked us where their food comes from"
+],
+"why": "Деньги нужны другим фермам: Our reason was different.",
+"o": [
+"It needed more money.",
+"People wanted to know about their food.",
+"The owner’s grandfather asked for it."
+],
+"t": 55.7
+},
+{
+"q": "Which animals are no longer on the farm?",
+"a": "A",
+"ev": [
+"We had cows too"
+],
+"why": "No longer = раньше были, теперь нет: we sold them last year.",
+"o": [
+"cows",
+"horses",
+"sheep"
+],
+"t": 73.1
+},
+{
+"q": "How will the visitors go round the farm today?",
+"a": "C",
+"ev": [
+"today we will take you round by bus"
+],
+"why": "Пешком и на велосипедах ездят летом, сегодня мокро.",
+"o": [
+"on foot",
+"by bicycle",
+"by bus"
+],
+"t": 83.5
+},
+{
+"q": "What time is lunch today?",
+"a": "B",
+"ev": [
+"today you will eat at twelve o'clock"
+],
+"why": "12.30 бывает обычно (normally), сегодня 12.00.",
+"o": [
+"11.30",
+"12.00",
+"12.30"
+],
+"t": 95.4
+},
+{
+"q": "What does the farm shop sell most?",
+"a": "A",
+"ev": [
+"we sell more honey than anything else"
+],
+"why": "Про яйца так думают все, но In fact вводит правду: honey.",
+"o": [
+"honey",
+"eggs",
+"jam"
+],
+"t": 108.0
+}
+]
+},
+{
+"type": "Впишите слово",
+"ins": "Complete the sentences. Write <b>ONE WORD ONLY</b> for each answer.",
+"qs": [
+{
+"q": "Visitors must wash their ___ after they touch the animals.",
+"a": [
+"hands"
+],
+"ev": [
+"please wash your hands"
+],
+"why": "Множественное число: hands.",
+"t": 158.9,
+"show": "hands"
+},
+{
+"q": "Visitors must not give the animals any ___.",
+"a": [
+"bread"
+],
+"ev": [
+"Please don't give the animals any bread"
+],
+"why": "Must not = please don’t.",
+"t": 167.6,
+"show": "bread"
+},
+{
+"q": "It is possible to borrow boots from the ___.",
+"a": [
+"office"
+],
+"ev": [
+"You can borrow a pair from the office"
+],
+"why": "A pair = пара сапог, boots из предыдущего предложения.",
+"t": 176.0,
+"show": "office"
+},
+{
+"q": "After lunch, children can paint a ___.",
+"a": [
+"picture"
+],
+"ev": [
+"they can paint a picture of their favourite animal"
+],
+"why": "They = children.",
+"t": 184.7,
+"show": "picture"
+},
+{
+"q": "The farm staff are wearing ___ jackets.",
+"a": [
+"green"
+],
+"ev": [
+"all our staff are wearing green jackets today"
+],
+"why": "Жёлтые куртки у водителей автобуса.",
+"t": 194.8,
+"show": "green"
+}
+]
+}
+]
+}
+];
+
+const $=i=>document.getElementById(i),KEY='listening-01',Q=[];
+PARTS.forEach((p,pi)=>{p.from=Q.length+1;p.groups.forEach(g=>{g.from=Q.length+1;g.qs.forEach(q=>Q.push(Object.assign(q,{n:Q.length+1,pi,g})));g.to=Q.length});p.to=Q.length});
+const N=Q.length,fresh=()=>({view:'start',name:'',ans:{},flag:{},marks:{},notes:'',cur:1,end:0,begin:0,used:0,exam:0,track:0,pos:0,check:0,size:0});
+let S=fresh(),ev=null,tick;
+const norm=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.,;]$/,'').replace(/^£\s*/,'').replace(/^(\d+):(\d\d)/,'$1.$2');
+const has=q=>norm(S.ans[q.n])!=='';
+const right=q=>Array.isArray(q.a)?q.a.includes(q.tight?norm(S.ans[q.n]).replace(/[\s-]/g,'').replace(/@example\.com$/,''):norm(S.ans[q.n])):S.ans[q.n]===q.a;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const over=()=>S.view==='review';
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+$('parts').innerHTML=PARTS.map(p=>`<li><b lang="en">${p.title}</b><span>вопросы ${p.from}–${p.to}</span></li>`).join('');
+
+function show(){
+ for(const v of ['start','test','res'])$(v).hidden=v!==({start:'start',test:'test',review:'test',res:'res'})[S.view];
+ $('hl').hidden=true;
+ if(S.view==='test'||over()){drawPart();clock()}
+ if(S.view==='res')result();
+ clearInterval(tick);if(S.view==='test')tick=setInterval(clock,500);
+}
+const A=new Audio();A.preload='auto';let src=-1;
+const DRILL=0;
+const live=()=>S.view==='test'&&S.exam;
+function load(i,at=0){if(src!==i){src=i;A.src=PARTS[i].audio;A.load()}A.currentTime=at;S.track=i}
+function play(){A.play().catch(()=>sound())}
+function sound(){
+ const ex=live(),d=A.duration||0;
+ $('play').hidden=ex&&(!A.paused||S.check);$('play').textContent=A.paused?(ex?'Продолжить запись':'Слушать'):'Пауза';
+ $('back').hidden=$('seek').hidden=ex;
+ if(!ex){$('seek').max=d||1;$('seek').value=A.currentTime}
+ $('pos').textContent=ex?(S.check?'Запись закончилась. Проверьте ответы.':A.paused?'Запись остановлена':`Идёт запись, Part ${S.track+1}`):mmss(Math.floor(A.currentTime))+' / '+mmss(Math.floor(d));
+}
+A.addEventListener('timeupdate',()=>{S.pos=A.currentTime;sound()});
+for(const e of ['play','pause','loadedmetadata'])A.addEventListener(e,()=>sound());
+A.addEventListener('error',()=>{$('pos').textContent='Запись не загрузилась. Проверьте интернет и обновите страницу.'});
+A.addEventListener('ended',()=>{if(!live())return;
+ if(S.track<PARTS.length-1){load(S.track+1);play();go(PARTS[S.track].from)}else{S.check=Date.now()+120000;save()}sound()});
+$('play').onclick=()=>A.paused?play():A.pause();
+$('back').onclick=()=>{A.currentTime=Math.max(0,A.currentTime-5)};
+$('seek').addEventListener('input',e=>{A.currentTime=+e.target.value});
+setInterval(()=>{if(live()&&!A.paused)save()},2000);
+function clock(){
+ const c=$('clock');c.className='';
+ if(over()){c.textContent=Q.filter(right).length+' / '+N;return}
+ if(S.exam&&S.check){const left=Math.max(0,Math.ceil((S.check-Date.now())/1000));c.textContent=mmss(left);c.className=left<=30?'low':'';if(!left)finish();return}
+ c.textContent=S.exam?'Listening':DRILL?'Упражнение':'Тренировка';
+}
+function drawPart(){
+ const pi=Q[S.cur-1].pi,p=PARTS[pi];$('split').className=over()?'':'solo';$('tabs').hidden=!over();
+ if(!live()&&src!==pi){A.pause();load(pi)}
+ sound();
+ document.documentElement.style.setProperty('--fs',[17,20,23][S.size]+'px');
+ $('rub').innerHTML=`<b lang="en">Part ${PARTS.indexOf(p)+1}</b><span lang="en">${over()?'Разбор ответов. Доказательство выделено в тексте записи.':`Listen and answer questions ${p.from}–${p.to}.`}</span>`;
+ $('fin').textContent=over()?'К результату':'Finish test';
+ $('nbtn').hidden=over();if(over())$('notes').hidden=true;
+ $('qs').innerHTML=p.groups.map(g=>`<div class="grp"><h3>${g.from===g.to?`Question ${g.from}`:`Questions ${g.from}–${g.to}`}</h3><p class="ins">${g.ins}</p>${g.key?`<dl class="key">${g.key.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl>`:''}${g.qs.map(quest).join('')}</div>`).join('');
+ drawText();nav();
+}
+function quest(q){
+ const g=q.g,off=over()?'disabled':'',v=S.ans[q.n]??'',res=over()?(right(q)?'y':'x'):'';
+ const gap=`<input class="gap" id="q${q.n}" data-n="${q.n}" ${off} value="${esc(v)}" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer ${q.n}">`;
+ const opts=g.letters?q.o.map((t,i)=>['ABCD'[i],`<b>${'ABCD'[i]}</b> ${t}`]):g.opts?g.opts.map(t=>[t,t]):null;
+ return `<div class="q" id="b${q.n}"><div class="qh"><span class="n ${res}">${q.n}</span><div id="l${q.n}">${q.q.replace('___',gap)}</div>${over()?'':`<button class="flag" data-f="${q.n}" aria-pressed="${!!S.flag[q.n]}" aria-label="Mark question ${q.n} for review">Review</button>`}</div>`+
+ (opts?`<div class="opts ${g.row?'row':''}" role="radiogroup" aria-labelledby="l${q.n}">${opts.map(([k,t],i)=>`<label><input type="radio" name="r${q.n}" id="q${q.n}-${i}" data-n="${q.n}" value="${k}" ${off} ${v===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`:'')+
+ (over()?`<div class="exp" lang="ru"><b class="${res}">${right(q)?'Верно':has(q)?'Неверно':'Нет ответа'}.</b> ${right(q)?'':`Правильный ответ: <b lang="en">${Array.isArray(q.a)?q.show:q.a}</b>. `}${q.why}${q.ev.length?`<br><button data-ev="${q.n}">Показать в тексте</button> <button data-t="${q.n}">Послушать</button>`:''}</div>`:'')+'</div>';
+}
+function drawText(){
+ const pi=Q[S.cur-1].pi,p=PARTS[pi],q=ev&&Q[ev-1].pi===pi?Q[ev-1]:null;
+ $('text').innerHTML=`<h2>${p.title}</h2>`+p.paras.map((t,i)=>{
+  let m=over()?(q?q.ev.map(e=>[t.indexOf(e),t.indexOf(e)+e.length]).filter(r=>r[0]>=0):[]):(S.marks[pi+'-'+i]||[]);
+  let out='',at=0;m.forEach(([a,b],k)=>{out+=esc(t.slice(at,a))+`<mark class="${over()?'ev':''}" data-m="${pi}-${i}:${k}">${esc(t.slice(a,b))}</mark>`;at=b});
+  return `<p><b>${p.who[i]}</b><span data-p="${pi}-${i}">${out+esc(t.slice(at))}</span></p>`}).join('');
+}
+function nav(){
+ $('nav').innerHTML=PARTS.map((p,i)=>{const mine=Q.filter(q=>q.pi===i),on=Q[S.cur-1].pi===i;
+  return `<div class="pt ${on?'on':''}"><button data-go="${p.from}" ${on?'aria-current="true"':''}>Part ${i+1}${on?'':`: ${mine.filter(over()?right:has).length} / ${mine.length}`}</button>${on?mine.map(q=>`<button class="num ${over()?(right(q)?'y':'x'):(has(q)?'done ':'')+(S.flag[q.n]?'fl':'')} ${q.n===S.cur?'cur':''}" data-go="${q.n}" aria-label="Question ${q.n}${has(q)?', answered':''}">${q.n}</button>`).join(''):''}</div>`}).join('');
+ $('prev').disabled=S.cur===1;$('next').disabled=S.cur===N;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$('split').dataset.v));
+}
+function go(n,focus=true){
+ const same=Q[n-1].pi===Q[S.cur-1].pi;S.cur=n;
+ if(over()){ev=Q[n-1].ev.length?n:null}
+ if(same){nav();if(over())drawText()}else{drawPart();$('text').scrollTop=0}
+ if(focus){$('split').dataset.v='qs';nav();const b=$('b'+n);b.scrollIntoView({block:'nearest'});(b.querySelector('input:checked')||b.querySelector('input:not(:disabled)'))?.focus({preventScroll:true})}
+ save();
+}
+function finish(){
+ A.pause();S.used=Math.round((Date.now()-S.begin)/1000);
+ S.view='res';if($('dlg').open)$('dlg').close();$('notes').hidden=true;save();show();scrollTo(0,0);
+}
+const types=()=>{const m=new Map;Q.forEach(q=>{const r=m.get(q.g.type)||[0,0];r[1]++;right(q)&&r[0]++;m.set(q.g.type,r)});return[...m]};
+function result(){
+ const ok=Q.filter(right).length,t=types(),weak=[...t].sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])[0];
+ $('score').innerHTML=`${ok}<small> / ${N}</small>`;
+ $('rh').textContent=S.name||'Ваш результат';
+ const skip=Q.filter(q=>!has(q)).length;
+ $('rp').textContent=(DRILL?'':S.exam?'Режим экзамена. ':'Режим тренировки. ')+(skip?`Без ответа: ${skip}. На экзамене пустой ответ и неверный стоят одинаково, поэтому отвечайте всегда. `:'')+(ok===N?'Все ответы верные.':`Сначала разберите тип «${weak[0]}»: там ${weak[1][0]} из ${weak[1][1]}.`);
+ $('bars').innerHTML=t.map(([k,[a,b]])=>`<div class="bar"><span>${k}</span><i style="--p:${a/b*100}%"></i><b>${a} / ${b}</b></div>`).join('');
+ $('copied').hidden=true;$('copy').textContent='Скопировать для преподавателя';
+}
+const report=()=>`Listening Trainer 1\n${S.name||'Без имени'}, ${new Date(S.begin).toLocaleDateString('ru-RU')}\nРезультат: ${Q.filter(right).length} из ${N}, ${DRILL?'упражнение':S.exam?'режим экзамена':'режим тренировки'}\n`+types().map(([k,[a,b]])=>`${k}: ${a} из ${b}`).join('\n')+`\nОшибки: ${Q.filter(q=>!right(q)).map(q=>`${q.n} (${has(q)?S.ans[q.n].trim():'пусто'})`).join(', ')||'нет'}`;
+
+$('setup').addEventListener('submit',e=>{e.preventDefault();const exam=DRILL?0:+document.querySelector('[name=t]:checked').value,size=S.size;
+ S=Object.assign(fresh(),{view:'test',size,name:$('name').value.trim(),exam,begin:Date.now()});load(0);play();
+ ev=null;$('ntext').value='';$('split').dataset.v='qs';save();show()});
+$('name').addEventListener('input',e=>{S.name=e.target.value;save()});
+$('qs').addEventListener('input',e=>{const n=+e.target.dataset.n;if(n){S.ans[n]=e.target.value;S.cur=n;nav();save()}});
+$('qs').addEventListener('focusin',e=>{const n=+e.target.dataset.n;if(n&&n!==S.cur){S.cur=n;nav()}});
+$('qs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.gap')&&S.cur<N)go(S.cur+1)});
+$('qs').addEventListener('click',e=>{const h=e.target.closest('[data-t]');if(h){A.currentTime=Q[h.dataset.t-1].t;play();return}
+ const f=e.target.closest('[data-f]'),v=e.target.closest('[data-ev]');
+ if(f){const n=f.dataset.f;S.flag[n]=!S.flag[n];f.setAttribute('aria-pressed',S.flag[n]);nav();save()}
+ if(v){ev=S.cur=+v.dataset.ev;$('split').dataset.v='text';drawText();nav();document.querySelector('mark.ev')?.scrollIntoView({block:'center'})}});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,b.classList.contains('num'))});
+$('prev').onclick=()=>go(S.cur-1);$('next').onclick=()=>go(S.cur+1);
+$('tabs').addEventListener('click',e=>{if(e.target.dataset.v){$('split').dataset.v=e.target.dataset.v;nav()}});
+$('size').onclick=()=>{S.size=(S.size+1)%3;document.documentElement.style.setProperty('--fs',[17,20,23][S.size]+'px');save()};
+const notes=o=>{$('notes').hidden=!o;$('nbtn').setAttribute('aria-pressed',o);if(o)$('ntext').focus()};
+$('nbtn').onclick=()=>notes($('notes').hidden);$('nclose').onclick=()=>notes(false);
+$('ntext').addEventListener('input',e=>{S.notes=e.target.value;save()});
+$('fin').onclick=()=>{if(over()){S.view='res';save();return show()}
+ const skip=Q.filter(q=>!has(q)).map(q=>q.n),fl=Q.filter(q=>S.flag[q.n]).map(q=>q.n);
+ $('dt').textContent=(skip.length?`Без ответа: ${skip.join(', ')}. `:'Все ответы заполнены. ')+(fl.length?`Отмечены для проверки: ${fl.join(', ')}. `:'')+'После завершения ответы изменить нельзя.';$('dlg').showModal()};
+$('yes').onclick=finish;$('no').onclick=()=>$('dlg').close();
+$('rev').onclick=()=>{S.view='review';S.cur=(Q.find(q=>!right(q))||Q[0]).n;ev=Q[S.cur-1].ev.length?S.cur:null;$('split').dataset.v='qs';save();show();$('b'+S.cur).scrollIntoView({block:'nearest'})};
+$('again').onclick=()=>{const{name,size}=S;S=Object.assign(fresh(),{name,size});$('name').value=name;save();show();scrollTo(0,0)};
+$('copy').onclick=async()=>{const t=report();try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопировано'}catch{$('copied').hidden=false;$('copied').value=t;$('copied').focus();$('copied').select()}};
+
+// маркер
+let sel=null;
+document.addEventListener('selectionchange',()=>{
+ sel=null;const s=getSelection(),b=$('hl');
+ if(S.view!=='test'||!s.rangeCount||s.isCollapsed){b.hidden=true;return}
+ const r=s.getRangeAt(0),found=[];
+ document.querySelectorAll('#text [data-p]').forEach(el=>{
+  if(!r.intersectsNode(el))return;
+  const pos=(node,off)=>{const x=document.createRange();x.selectNodeContents(el);x.setEnd(node,off);return x.toString().length};
+  const a=el.contains(r.startContainer)?pos(r.startContainer,r.startOffset):0,z=el.contains(r.endContainer)?pos(r.endContainer,r.endOffset):el.textContent.length;
+  if(z>a)found.push([el.dataset.p,a,z])});
+ if(!found.length){b.hidden=true;return}
+ sel=found;const box=r.getBoundingClientRect();b.hidden=false;
+ b.style.left=Math.max(8,Math.min(innerWidth-120,box.left+box.width/2-50))+'px';
+ b.style.top=(box.bottom+54<innerHeight?box.bottom+8:Math.max(8,box.top-52))+'px'});
+$('hl').addEventListener('pointerdown',e=>e.preventDefault());
+$('hl').onclick=()=>{(sel||[]).forEach(([k,a,z])=>{const m=[...(S.marks[k]||[]),[a,z]].sort((x,y)=>x[0]-y[0]),o=[];
+ for(const[x,y]of m){const l=o[o.length-1];l&&x<=l[1]?l[1]=Math.max(l[1],y):o.push([x,y])}S.marks[k]=o});
+ getSelection().removeAllRanges();$('hl').hidden=true;drawText();save()};
+$('text').addEventListener('click',e=>{const m=e.target.closest('mark');if(!m||over()||!getSelection().isCollapsed)return;
+ const[k,i]=m.dataset.m.split(':');S.marks[k].splice(+i,1);drawText();save()});
+$('text').addEventListener('scroll',()=>$('hl').hidden=true);
+
+// ширина колонок
+let w=50;const width=v=>{w=Math.max(28,Math.min(72,v));$('split').style.setProperty('--w',w+'fr');$('split').style.setProperty('--v',100-w+'fr')};
+$('grip').addEventListener('pointerdown',e=>{e.preventDefault();$('grip').setPointerCapture(e.pointerId)});
+$('grip').addEventListener('pointermove',e=>{if($('grip').hasPointerCapture(e.pointerId)){const r=$('split').getBoundingClientRect();width((e.clientX-r.left)/r.width*100)}});
+$('grip').addEventListener('keydown',e=>{const d={ArrowLeft:-4,ArrowRight:4}[e.key];if(d){e.preventDefault();width(w+d)}});
+
+function boot(d){
+ let old=d&&d.view?d:null;
+ if(!old)try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(old&&old.view){S=Object.assign(fresh(),old);if(live())load(S.track,S.pos)}
+ $('name').value=S.name;$('ntext').value=S.notes;show();
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
