@@ -12,6 +12,7 @@
 - `reading-12/`, `reading-13/`, `reading-14/`: Reading, Matching Headings, 4 абзаца и 9 заголовков
 - `reading-15/`, `reading-16/`, `reading-17/`: Reading, Yes / No / Not Given, по 8 вопросов
 - `reading-18/`, `reading-19/`, `reading-20/`: Reading, Diagram Completion, по 5 пропусков в схеме
+- `reading-21/`, `reading-22/`, `reading-23/`: Reading, Matching Paragraph Information, абзацы A–C, по 6 вопросов
 - `listening-drills-01/`: Listening, имена, числа и исправления, 22 вопроса
 - `listening-01/`: Listening, 2 части, 20 вопросов
 - `essays/`: сдача эссе (`?lesson=1b`, `3`, `5`), `essays/teacher/`: проверка. Пока пробный режим; работы учеников в репозитории не хранятся
