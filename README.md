@@ -17,6 +17,7 @@
 - `reading-27/`, `reading-28/`, `reading-29/`: Reading, Short Answer Questions (6) и синонимы (5)
 - `reading-30/`, `reading-31/`, `reading-32/`: Reading, Matching Sentence Endings, 5 начал и 7 окончаний
 - `reading-33/`, `reading-34/`, `reading-35/`: Reading, Choosing a Title, 1 вопрос, 4 варианта названия
+- `reading-36/`, `reading-37/`, `reading-38/`: Reading, Summary Completion, 6 пропусков, список слов A–J
 - `listening-drills-01/`: Listening, имена, числа и исправления, 22 вопроса
 - `listening-01/`: Listening, 2 части, 20 вопросов
 - `essays/`: сдача эссе (`?lesson=1b`, `3`, `5`), `essays/teacher/`: проверка. Пока пробный режим; работы учеников в репозитории не хранятся
