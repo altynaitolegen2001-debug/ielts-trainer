@@ -7,6 +7,7 @@
 - `reading-03/`: Reading, The Crystal Palace, 8 вопросов True / False / Not Given
 - `reading-04/`: Reading, The First Ferris Wheel, 8 вопросов True / False / Not Given
 - `reading-05/`: Reading, The Brooklyn Bridge, 8 вопросов True / False / Not Given
+- `reading-06/`, `reading-07/`, `reading-08/`: Reading, Multiple Choice A–C, по 5 вопросов
 - `listening-drills-01/`: Listening, имена, числа и исправления, 22 вопроса
 - `listening-01/`: Listening, 2 части, 20 вопросов
 - `essays/`: сдача эссе (`?lesson=1b`, `3`, `5`), `essays/teacher/`: проверка. Пока пробный режим; работы учеников в репозитории не хранятся
