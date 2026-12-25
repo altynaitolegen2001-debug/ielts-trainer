@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 17</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+input{accent-color:var(--act);width:20px;height:20px;margin:0}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "Napoleon: Hero or Tyrant?",
+"paras": [
+"More than two hundred years after his death, Napoleon Bonaparte still divides opinion. For some people, he is the genius who built modern France. For others, he is a tyrant, a cruel ruler who cared only about power. In my view, both sides have a point, but the second has the stronger case.",
+"Let us begin with the good news. In 1804, his Civil Code replaced a confusing mixture of local laws with one clear system, and many other countries later borrowed from it. I would argue that this book of laws was worth more than all the battles he won. He also set up the lycées, state schools which are still a key part of French education. And as a general, he was second to none.",
+"But glory has its price, and it was ordinary people who paid it. In 1812, he led more than 400,000 soldiers into Russia, and only a small number of them returned. This was a disaster that he could easily have avoided. Even harder to forgive is his decision to bring back slavery in French colonies in 1802, eight years after France had ended it. Women did not do well either, as his Code told wives to obey their husbands. Some people say that we must not judge him, because he was a man of his time. I am not convinced. Plenty of people in his time knew perfectly well that slavery was wrong."
+],
+"qs": [
+{
+"q": "There is some truth in both opinions about Napoleon.",
+"a": "YES",
+"ev": [
+"both sides have a point, but the second has the stronger case"
+],
+"notes": [
+"“Have a point” is an idiomatic expression. It means that what somebody says is partly right.",
+"“In my view” introduces the writer’s opinion. The writer prefers the second side, but does not say that the first side is completely wrong."
+]
+},
+{
+"q": "The Civil Code was more valuable than Napoleon’s victories.",
+"a": "YES",
+"ev": [
+"this book of laws was worth more than all the battles he won"
+],
+"notes": [
+"“This book of laws” refers to the Civil Code. “The battles he won” are his victories.",
+"“I would argue that” introduces the writer’s opinion."
+]
+},
+{
+"q": "Napoleon wrote most of the Civil Code himself.",
+"a": "NOT GIVEN",
+"ev": [
+"his Civil Code replaced a confusing mixture of local laws"
+],
+"notes": [
+"“His Civil Code” means that it was made while he was in power. It does not tell us who wrote it.",
+"The passage does not give any information about the authors of the Code."
+]
+},
+{
+"q": "There were better generals than Napoleon.",
+"a": "NO",
+"ev": [
+"as a general, he was second to none"
+],
+"notes": [
+"“Second to none” is an idiomatic expression. It means the best. If he is second to nobody, nobody is better than him.",
+"Do not let the word “second” confuse you."
+]
+},
+{
+"q": "Napoleon had no choice but to go into Russia.",
+"a": "NO",
+"ev": [
+"This was a disaster that he could easily have avoided"
+],
+"notes": [
+"“Avoid” means to stop something from happening. If he could easily have avoided the disaster, he had a choice.",
+"“This” refers to the campaign in Russia in the sentence before."
+]
+},
+{
+"q": "Bringing back slavery was a worse decision than going into Russia.",
+"a": "YES",
+"ev": [
+"Even harder to forgive is his decision to bring back slavery"
+],
+"notes": [
+"“Forgive” means to stop being angry with somebody for something bad. If a decision is harder to forgive, it is worse.",
+"The words “even harder” compare slavery with the disaster in Russia."
+]
+},
+{
+"q": "Most French women were against the Civil Code.",
+"a": "NOT GIVEN",
+"ev": [
+"Women did not do well either, as his Code told wives to obey their husbands"
+],
+"notes": [
+"The writer thinks that the Code was bad for women. The passage does not say what women themselves thought about it.",
+"Be careful: a sentence about women is not the same as the opinion of women."
+]
+},
+{
+"q": "We should not judge Napoleon, because he lived in a different time.",
+"a": "NO",
+"ev": [
+"Some people say that we must not judge him",
+"I am not convinced"
+],
+"notes": [
+"“I am not convinced” means that the writer does not agree. The writer believes that we can judge Napoleon.",
+"“Some people say” introduces the opinion of others. Always check whose opinion you are reading."
+]
+}
+]
+}
+];
+const O=['YES','NO','NOT GIVEN'];let n=0;
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Do the following statements match the views of the writer in the passage above? Choose Yes, No or Not Given.</p>
+<ul><li><b>Yes</b> = the statement matches the views of the writer.</li><li><b>No</b> = the statement contradicts the views of the writer.</li><li><b>Not Given</b> = the passage does not say what the writer thinks about this.</li></ul>
+<ul class="st">${p.qs.map(q=>`<li><div class="s" id="s${q.n}"><b>${q.n}.</b><span>${q.q}</span></div><div class="o" role="radiogroup" aria-labelledby="s${q.n}">${O.map(o=>`<label><input type="radio" name="q${q.n}" value="${o}">${o}</label>`).join('')}</div></li>`).join('')}</ul>
+<h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector(`[name=q${q.n}]:checked`)?.value;
+ if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.checked=false)}
+ if(open){const ok=p.qs.filter(q=>pick(q)===q.a).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.a}</b> <span class="${v===q.a?'y':'x'}">${v===q.a?'✓ Correct':v?'✗ Your answer: '+v:'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>

@@ -10,6 +10,7 @@
 - `reading-06/`, `reading-07/`, `reading-08/`: Reading, Multiple Choice A–C, по 5 вопросов
 - `reading-09/`, `reading-10/`, `reading-11/`: Reading, Sentence Completion, по 6 вопросов
 - `reading-12/`, `reading-13/`, `reading-14/`: Reading, Matching Headings, 4 абзаца и 9 заголовков
+- `reading-15/`, `reading-16/`, `reading-17/`: Reading, Yes / No / Not Given, по 8 вопросов
 - `listening-drills-01/`: Listening, имена, числа и исправления, 22 вопроса
 - `listening-01/`: Listening, 2 части, 20 вопросов
 - `essays/`: сдача эссе (`?lesson=1b`, `3`, `5`), `essays/teacher/`: проверка. Пока пробный режим; работы учеников в репозитории не хранятся

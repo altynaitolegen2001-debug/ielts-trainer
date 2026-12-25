@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 15</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+input{accent-color:var(--act);width:20px;height:20px;margin:0}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "Cleopatra, Queen of Egypt",
+"paras": [
+"Say the name Cleopatra, and most people think of a beautiful woman who used her charm to control powerful men. This picture is as unfair as it is famous. It was created largely by her Roman enemies, who had every reason to make her look bad, and Hollywood has been only too happy to repeat it.",
+"The real Cleopatra was, above all, a gifted politician. She came to the throne of Egypt when she was about eighteen. Her family, who were of Greek origin, had ruled the country for more than two hundred years, yet she is believed to have been the first of them who took the trouble to learn Egyptian. She spoke several other languages too, and could talk to many foreign visitors without an interpreter. As for her looks, they were probably nothing out of the ordinary. According to the Greek writer Plutarch, it was her company that people found impossible to resist.",
+"None of this makes her a saint. She could be cruel, even to her own family, and her sister Arsinoe was killed at her request. Joining forces with the Roman general Mark Antony was a gamble, and it cost her everything. In 30 BCE she lost both her throne and her life, and Egypt became part of the Roman Empire. Still, she had kept her country independent for about twenty years, while its neighbours were falling into Roman hands one after another. Few rulers of her time could have done better."
+],
+"qs": [
+{
+"q": "The popular image of Cleopatra is fair.",
+"a": "NO",
+"ev": [
+"This picture is as unfair as it is famous"
+],
+"notes": [
+"“This picture” refers to the image in the sentence before: a beautiful woman who used her charm to control men.",
+"“As unfair as it is famous” means that the image is very famous and also very unfair. The writer clearly disagrees with it."
+]
+},
+{
+"q": "Films have helped to spread a false idea of Cleopatra.",
+"a": "YES",
+"ev": [
+"Hollywood has been only too happy to repeat it"
+],
+"notes": [
+"“Hollywood” means the American film industry. “It” refers to the unfair picture of Cleopatra.",
+"“Only too happy” is an idiomatic expression. It means very willing to do something, often something that is not right."
+]
+},
+{
+"q": "Cleopatra had a talent for politics.",
+"a": "YES",
+"ev": [
+"The real Cleopatra was, above all, a gifted politician"
+],
+"notes": [
+"“Gifted” means having a natural talent. It has nothing to do with presents.",
+"“Above all” shows that the writer thinks this was the most important thing about her."
+]
+},
+{
+"q": "Cleopatra spoke Egyptian better than Greek.",
+"a": "NOT GIVEN",
+"ev": [
+"the first of them who took the trouble to learn Egyptian"
+],
+"notes": [
+"The writer says that she learned Egyptian and that her family was of Greek origin. The passage does not compare how well she spoke the two languages."
+]
+},
+{
+"q": "Cleopatra was much more beautiful than other women.",
+"a": "NO",
+"ev": [
+"they were probably nothing out of the ordinary"
+],
+"notes": [
+"“They” refers to her looks. “Out of the ordinary” means unusual or special, so “nothing out of the ordinary” means quite normal.",
+"Be careful: the passage begins with a “beautiful woman”, but this is what most people think, not what the writer thinks."
+]
+},
+{
+"q": "Cleopatra took a risk when she became Mark Antony’s partner.",
+"a": "YES",
+"ev": [
+"Joining forces with the Roman general Mark Antony was a gamble"
+],
+"notes": [
+"A gamble is an action that may bring success but may also end badly. In other words, it is a risk.",
+"“Join forces with somebody” means to start working or fighting together."
+]
+},
+{
+"q": "Mark Antony was a better general than his Roman enemies.",
+"a": "NOT GIVEN",
+"ev": [
+"the Roman general Mark Antony"
+],
+"notes": [
+"The passage says that he was a general, but it does not say how good he was.",
+"We know that Cleopatra lost everything, but the writer does not explain who was the better general."
+]
+},
+{
+"q": "Most rulers of that time could have done better than Cleopatra.",
+"a": "NO",
+"ev": [
+"Few rulers of her time could have done better"
+],
+"notes": [
+"“Few” means almost none. It is the opposite of “most”.",
+"The challenge here is one small word. “Few” has a negative meaning, but “a few” means some."
+]
+}
+]
+}
+];
+const O=['YES','NO','NOT GIVEN'];let n=0;
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Do the following statements match the views of the writer in the passage above? Choose Yes, No or Not Given.</p>
+<ul><li><b>Yes</b> = the statement matches the views of the writer.</li><li><b>No</b> = the statement contradicts the views of the writer.</li><li><b>Not Given</b> = the passage does not say what the writer thinks about this.</li></ul>
+<ul class="st">${p.qs.map(q=>`<li><div class="s" id="s${q.n}"><b>${q.n}.</b><span>${q.q}</span></div><div class="o" role="radiogroup" aria-labelledby="s${q.n}">${O.map(o=>`<label><input type="radio" name="q${q.n}" value="${o}">${o}</label>`).join('')}</div></li>`).join('')}</ul>
+<h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector(`[name=q${q.n}]:checked`)?.value;
+ if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.checked=false)}
+ if(open){const ok=p.qs.filter(q=>pick(q)===q.a).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.a}</b> <span class="${v===q.a?'y':'x'}">${v===q.a?'✓ Correct':v?'✗ Your answer: '+v:'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>
