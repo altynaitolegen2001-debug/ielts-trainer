@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 31</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+.hd{list-style:none;padding:14px 18px;margin:18px 0 0;border:1px solid var(--line);border-radius:8px}.hd li{display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:3px 0}
+.fs{margin:4px 0 0}
+select{font:inherit;color:inherit;background:var(--bg);width:min(560px,100%);min-height:48px;padding:6px 10px;margin:8px 0 0;border:1px solid var(--act);border-radius:6px;text-overflow:ellipsis}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "The Seed Store at the Top of the World",
+"heads": [
+"protects the vault from the rising sea.",
+"caused serious damage to the seeds in the vault.",
+"has no right to the seeds in the boxes.",
+"serves as a second copy for other seed banks.",
+"was the reason why some seeds left the vault.",
+"sells seeds to farmers in poor countries.",
+"would help if there was no electricity."
+],
+"paras": [
+"Deep inside a mountain on a Norwegian island, not far from the North Pole, there is a store that holds more than a million packets of seeds. It is called the Svalbard Global Seed Vault, and it was opened in 2008. Many countries have their own seed banks, but these can be destroyed by war, by fire or simply by a lack of money. The vault keeps copies of their seeds, so that no important plant is lost for ever.",
+"The place was chosen with great care. The entrance is 130 metres above the sea, so the vault should stay dry even if the ice at the poles melts. Inside, the temperature is minus 18 degrees. If the power ever failed, the frozen ground around the rooms would keep the seeds cold for several weeks at least. Norway paid for the building, but it does not own what is inside. Each box belongs to the organisation that sent it.",
+"In 2015, seeds were taken out for the first time. Because of the war in Syria, scientists could no longer work at an important seed bank there, so they asked for some of their boxes back. They planted the seeds in other countries and later sent fresh ones to the vault. In 2016, there was an unpleasant surprise. The weather was unusually warm, and heavy rain ran into the entrance tunnel. The water froze long before it could reach the seeds, but it was a warning, and the tunnel has since been improved."
+],
+"qs": [
+{
+"q": "The collection in the vault",
+"a": "D",
+"ev": [
+"The vault keeps copies of their seeds"
+],
+"notes": [
+"“Their” refers to the seed banks of different countries. If one of these banks is destroyed, the vault still has the same seeds."
+]
+},
+{
+"q": "The height of the entrance",
+"a": "A",
+"ev": [
+"The entrance is 130 metres above the sea, so the vault should stay dry even if the ice at the poles melts"
+],
+"notes": [
+"When the ice melts, the sea rises. The entrance is so high that the water should not reach it.",
+"“So” introduces the result."
+]
+},
+{
+"q": "The frozen ground around the rooms",
+"a": "G",
+"ev": [
+"If the power ever failed, the frozen ground around the rooms would keep the seeds cold"
+],
+"notes": [
+"“Power” means electricity here. “Fail” means to stop working."
+]
+},
+{
+"q": "The Norwegian government",
+"a": "C",
+"ev": [
+"it does not own what is inside",
+"Each box belongs to the organisation that sent it"
+],
+"notes": [
+"“It” refers to Norway. If you do not own something, you have no right to use it or sell it.",
+"Ending F is wrong. The passage does not say that anybody sells the seeds."
+]
+},
+{
+"q": "The war in Syria",
+"a": "E",
+"ev": [
+"Because of the war in Syria, scientists could no longer work at an important seed bank there, so they asked for some of their boxes back"
+],
+"notes": [
+"“They asked for some of their boxes back” means that these seeds were taken out of the vault.",
+"Ending B looks possible, because wars often cause damage. But the passage says nothing about damage to the seeds in the vault. Even the water in 2016 did not reach them."
+]
+}
+]
+}
+];
+const L='ABCDEFG';let n=0;
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Complete each sentence with the correct ending, <b>A–G</b>. There are more endings than sentences, so you will not use them all.</p>
+<ul class="st">${p.qs.map(q=>`<li><label class="s" for="q${q.n}"><b>${q.n}.</b><span>${q.q} …</span></label><select id="q${q.n}"><option value="">Choose an ending</option>${p.heads.map((h,k)=>`<option value="${L[k]}">${L[k]}. ${h}</option>`).join('')}</select></li>`).join('')}</ul>
+<ul class="hd">${p.heads.map((h,k)=>`<li><b>${L[k]}</b><span>${h}</span></li>`).join('')}</ul>
+<h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector('#q'+q.n).value;
+ if(b.dataset.again){s.querySelectorAll('select').forEach(i=>i.value='')}
+ if(open){const ok=p.qs.filter(q=>pick(q)===q.a).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.a}</b> <span class="${v===q.a?'y':'x'}">${v===q.a?'✓ Correct':v?'✗ Your answer: '+v:'No answer'}</span><p class="fs">${q.q} <b>${p.heads[L.indexOf(q.a)]}</b></p><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('select').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>

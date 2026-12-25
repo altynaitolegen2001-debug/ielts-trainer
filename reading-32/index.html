@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 32</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+.hd{list-style:none;padding:14px 18px;margin:18px 0 0;border:1px solid var(--line);border-radius:8px}.hd li{display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:3px 0}
+.fs{margin:4px 0 0}
+select{font:inherit;color:inherit;background:var(--bg);width:min(560px,100%);min-height:48px;padding:6px 10px;margin:8px 0 0;border:1px solid var(--act);border-radius:6px;text-overflow:ellipsis}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "The Tunnel under the Sea",
+"heads": [
+"was suggested by a French engineer.",
+"was much higher than people had expected.",
+"is hardly ever affected by storms.",
+"was used to create a place for nature.",
+"is possible only in good weather.",
+"was stopped because the army was worried.",
+"can be used by passengers if something goes wrong."
+],
+"paras": [
+"People dreamed of a tunnel between England and France for almost two hundred years. A French engineer drew a plan for one in 1802, with oil lamps on the walls and horses to pull the passengers. In the early 1880s, workers actually began to dig. However, British generals were afraid that an enemy could use the tunnel to attack their country, and the project was given up.",
+"A century later, the two governments decided to try again. Digging began in the late 1980s, and at the busiest time about 15,000 people had a job on the project. Eleven huge machines cut their way through the soft rock. In December 1990, a worker from each side shook hands through a small hole under the sea. The rock that was dug out did not go to waste. On the English coast, it was used to make a new piece of land, which is now a park full of wild flowers, birds and insects.",
+"The Channel Tunnel was opened in May 1994. By then, the bill was about 80 per cent bigger than planned. In fact, there are three tunnels, not one. Trains run through two of them. The third one, which lies in between, is smaller. It brings in fresh air and gives people a way out in an emergency. A train takes only about 35 minutes to carry cars and lorries from one country to the other. In winter, when strong winds keep the boats in the harbour, the trains usually run as normal."
+],
+"qs": [
+{
+"q": "The work that began in the 1880s",
+"a": "F",
+"ev": [
+"British generals were afraid that an enemy could use the tunnel to attack their country, and the project was given up"
+],
+"notes": [
+"A general is a very important officer in the army. “Afraid” matches “worried”.",
+"“Give up” means to stop doing something before it is finished.",
+"Ending A is wrong. The French engineer drew his plan in 1802, about eighty years earlier."
+]
+},
+{
+"q": "The rock from under the sea",
+"a": "D",
+"ev": [
+"it was used to make a new piece of land, which is now a park full of wild flowers, birds and insects"
+],
+"notes": [
+"“Go to waste” means to be thrown away. The rock “did not go to waste”, so it was used for something.",
+"Wild flowers, birds and insects are all part of nature."
+]
+},
+{
+"q": "The final cost of the tunnel",
+"a": "B",
+"ev": [
+"the bill was about 80 per cent bigger than planned"
+],
+"notes": [
+"A bill is the amount of money that you have to pay. “Than planned” matches “than people had expected”."
+]
+},
+{
+"q": "The smallest of the three tunnels",
+"a": "G",
+"ev": [
+"gives people a way out in an emergency"
+],
+"notes": [
+"An emergency is a sudden, dangerous situation, for example a fire. “If something goes wrong” has a similar meaning.",
+"“A way out” is a path that you can use to leave a place."
+]
+},
+{
+"q": "A journey through the tunnel",
+"a": "C",
+"ev": [
+"when strong winds keep the boats in the harbour, the trains usually run as normal"
+],
+"notes": [
+"“As normal” means in the same way as always. So bad weather is not usually a problem for the trains.",
+"Ending E says the opposite. It is the boats that need good weather, not the trains."
+]
+}
+]
+}
+];
+const L='ABCDEFG';let n=0;
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Complete each sentence with the correct ending, <b>A–G</b>. There are more endings than sentences, so you will not use them all.</p>
+<ul class="st">${p.qs.map(q=>`<li><label class="s" for="q${q.n}"><b>${q.n}.</b><span>${q.q} …</span></label><select id="q${q.n}"><option value="">Choose an ending</option>${p.heads.map((h,k)=>`<option value="${L[k]}">${L[k]}. ${h}</option>`).join('')}</select></li>`).join('')}</ul>
+<ul class="hd">${p.heads.map((h,k)=>`<li><b>${L[k]}</b><span>${h}</span></li>`).join('')}</ul>
+<h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector('#q'+q.n).value;
+ if(b.dataset.again){s.querySelectorAll('select').forEach(i=>i.value='')}
+ if(open){const ok=p.qs.filter(q=>pick(q)===q.a).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.a}</b> <span class="${v===q.a?'y':'x'}">${v===q.a?'✓ Correct':v?'✗ Your answer: '+v:'No answer'}</span><p class="fs">${q.q} <b>${p.heads[L.indexOf(q.a)]}</b></p><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('select').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>
