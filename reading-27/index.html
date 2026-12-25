@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 27</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+input{font:inherit;font-weight:600;color:inherit;background:var(--bg);width:min(320px,100%);min-height:44px;padding:4px 10px;margin:8px 0 0;border:1px solid var(--act);border-radius:6px}.nt{margin-top:14px;font-size:15px}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "The History of Chocolate",
+"paras": [
+"For most of its long history, chocolate was a drink, and a bitter one. The Maya and the Aztecs, who lived in Mexico and Central America, crushed cocoa beans, mixed them with water and added different spices. The most popular of these was chilli. Then they poured the drink from one cup to another until it was covered with foam, which they considered the best part. Cocoa beans were so precious that people also used them as money. According to a list of prices from 1545, one bean could buy a large tomato, while a small rabbit cost thirty.",
+"In the 16th century, the Spanish brought chocolate to Europe. Many of them found the taste unpleasant, so they sweetened it with sugar and served it warm. It soon became fashionable among the rich. In the second half of the 17th century, people in London could go to special chocolate houses, where they drank it, played cards and argued about politics. Some doctors even recommended it as a medicine.",
+"Everything changed in the 19th century. In 1847, a British company called Fry’s began to sell a solid bar that people could eat. In 1875, Daniel Peter from Switzerland added powdered milk and created the type of chocolate that most of us enjoy today. New machines did the work faster, so prices fell and ordinary families could finally afford it. Nowadays, more than half of the world’s cocoa is grown in just two African countries, Ghana and Ivory Coast. Many of the farmers there earn very little, although their beans end up in expensive shops all over the world."
+],
+"qs": [
+{
+"q": "Which spice did the Maya and the Aztecs use most often in their drink?",
+"show": "CHILLI",
+"ok": [
+"chilli",
+"chili"
+],
+"ev": [
+"The most popular of these was chilli"
+],
+"notes": [
+"“These” refers to the spices in the sentence before. “Most popular” means that people used it most often."
+]
+},
+{
+"q": "Which part of the drink did they like best?",
+"show": "(THE) FOAM",
+"ok": [
+"foam"
+],
+"ev": [
+"it was covered with foam, which they considered the best part"
+],
+"notes": [
+"“Consider” means to have an opinion about something. So they thought that the foam was the best part.",
+"Foam is a lot of small white bubbles on the top of a liquid.",
+"The brackets show that this word is optional. Do not write brackets in your own answer."
+]
+},
+{
+"q": "How many cocoa beans did a small rabbit cost in 1545?",
+"show": "THIRTY",
+"ok": [
+"thirty",
+"30",
+"thirty beans",
+"30 beans"
+],
+"ev": [
+"one bean could buy a large tomato, while a small rabbit cost thirty"
+],
+"notes": [
+"“Thirty” means thirty beans. The writer does not repeat the word “beans”.",
+"“One” is wrong, because it is the price of a large tomato. “While” is used here to compare two things."
+]
+},
+{
+"q": "Where did people in London go to drink chocolate?",
+"show": "CHOCOLATE HOUSES",
+"ok": [
+"chocolate houses",
+"chocolate house"
+],
+"ev": [
+"people in London could go to special chocolate houses"
+],
+"notes": [
+"“Special chocolate houses” is three words, so it is too long. Leave out “special”, because it only describes the houses."
+]
+},
+{
+"q": "What did Daniel Peter add to chocolate?",
+"show": "(POWDERED) MILK",
+"ok": [
+"milk",
+"powdered milk"
+],
+"ev": [
+"Daniel Peter from Switzerland added powdered milk"
+],
+"notes": [
+"“Powdered” means in the form of powder, which is dry and very fine, like flour.",
+"The brackets show that this word is optional. Do not write brackets in your own answer."
+]
+},
+{
+"q": "Who was able to buy chocolate after it became cheaper?",
+"show": "ORDINARY FAMILIES",
+"ok": [
+"ordinary families",
+"families"
+],
+"ev": [
+"prices fell and ordinary families could finally afford it"
+],
+"notes": [
+"“Prices fell” means that chocolate became cheaper. “Afford” means to have enough money to buy something.",
+"“The rich” is wrong, because rich people could buy chocolate long before the prices fell."
+]
+},
+{
+"q": "valuable",
+"show": "PRECIOUS",
+"ok": [
+"precious"
+],
+"ev": [
+"Cocoa beans were so precious that people also used them as money"
+],
+"notes": [
+"If people use something as money, it is worth a lot. This helps you guess the meaning."
+]
+},
+{
+"q": "at last",
+"show": "FINALLY",
+"ok": [
+"finally"
+],
+"ev": [
+"ordinary families could finally afford it"
+],
+"notes": [
+"Both expressions mean that something happened after a long time."
+]
+},
+{
+"q": "broke into very small pieces",
+"show": "CRUSHED",
+"ok": [
+"crushed"
+],
+"ev": [
+"crushed cocoa beans, mixed them with water"
+],
+"notes": [
+"To crush means to press something so hard that it breaks. The Maya and the Aztecs had to do this before they could mix the beans with water."
+]
+},
+{
+"q": "suggested",
+"show": "RECOMMENDED",
+"ok": [
+"recommended"
+],
+"ev": [
+"Some doctors even recommended it as a medicine"
+],
+"notes": [
+"To recommend something means to say that it is good or useful for somebody."
+]
+},
+{
+"q": "stylish and popular",
+"show": "FASHIONABLE",
+"ok": [
+"fashionable"
+],
+"ev": [
+"It soon became fashionable among the rich"
+],
+"notes": [
+"The word comes from “fashion”. “Popular” is also in the passage, but it is part of the clue here. You need a different word with the same meaning."
+]
+}
+]
+}
+];
+let n=0;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().replace(/[.,;:!?()"“”\/&-]/g,' ').replace(/\s+/g,' ').trim();
+const long=s=>norm(s).split(' ').filter(w=>!/^(a|an|the)$/.test(w)).length>2||norm(s).split(' ').length>3;
+const right=(q,v)=>!long(v)&&q.ok.includes(norm(v).replace(/^(a|an|the) /,''));
+const items=l=>`<ul class="st">${l.map(q=>`<li><label class="s" for="q${q.n}"><b>${q.n}.</b><span>${q.q}</span></label><input type="text" id="q${q.n}" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></li>`).join('')}</ul>`;
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions 1–6: Short Answer Questions</h2><p>Answer the questions below. Use <b>no more than two words</b> from the passage for each answer.</p>
+${items(p.qs.slice(0,6))}
+<h2>Questions 7–11: Paraphrasing Vocabulary Practice</h2><p>Find <b>one word</b> in the passage that has the same meaning as each word or phrase below. The answers may not come in order.</p>
+${items(p.qs.slice(6))}
+<p class="nt">Note: IELTS Reading does not have separate vocabulary questions. This exercise helps you to recognise paraphrasing.</p>
+<h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector('#q'+q.n).value.trim();
+ if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.value='')}
+ if(open){const ok=p.qs.filter(q=>right(q,pick(q))).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div>${q.n==7?'<h2>Paraphrasing</h2>':''}<b>${q.n}. ${q.n>6?q.q+' = ':''}${q.show}</b> <span class="${right(q,v)?'y':'x'}">${right(q,v)?'✓ Correct':v?'✗ Your answer: '+esc(v)+(long(v)?' (too many words)':''):'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>

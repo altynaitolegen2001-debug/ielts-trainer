@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 29</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+input{font:inherit;font-weight:600;color:inherit;background:var(--bg);width:min(320px,100%);min-height:44px;padding:4px 10px;margin:8px 0 0;border:1px solid var(--act);border-radius:6px}.nt{margin-top:14px;font-size:15px}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "The Story of Jeans",
+"paras": [
+"The story of jeans begins in two European cities. The Italian city of Genoa was famous for a strong cloth that was used for working clothes, and the word “jeans” comes from the French name for this city. In Nîmes, in the south of France, people tried to copy the cloth. According to one story, they failed, but accidentally produced a new material, which became known as “denim”, from the words “de Nîmes”. The blue colour came from indigo, a natural dye that was made from plants.",
+"In 1853, a young man called Levi Strauss moved to San Francisco, where he sold cloth and other goods. One of his customers was Jacob Davis, a tailor. One day, a woman asked Davis for a pair of trousers that her husband would not tear at work. Davis had a simple idea. He put small pieces of copper, called rivets, at the weakest points, such as the corners of the pockets. The trousers were a great success, but Davis did not have enough money to protect his invention, so he wrote to Strauss. In 1873, the two men received a patent. At that time, jeans were mainly worn by workers.",
+"Everything changed in 1955, when James Dean wore jeans in the film Rebel Without a Cause. They became a symbol of youth and freedom. In the Soviet Union, where jeans were scarce, people paid huge amounts of money for a pair. Today, you can see them everywhere, from universities to offices. However, they have a hidden cost. Making one pair and washing it for years takes about 3,500 litres of water. Experts advise us to buy fewer jeans, wear them longer and wash them less often."
+],
+"qs": [
+{
+"q": "Which city gave jeans their name?",
+"show": "GENOA",
+"ok": [
+"genoa"
+],
+"ev": [
+"the word “jeans” comes from the French name for this city"
+],
+"notes": [
+"“This city” refers to Genoa in the first part of the sentence.",
+"“Nîmes” is wrong. It gave its name to the material, denim."
+]
+},
+{
+"q": "What was used to make the cloth blue?",
+"show": "INDIGO",
+"ok": [
+"indigo",
+"natural dye",
+"indigo dye",
+"dye"
+],
+"ev": [
+"The blue colour came from indigo, a natural dye that was made from plants"
+],
+"notes": [
+"A dye is something that you use to change the colour of cloth or hair. “A natural dye” explains the word “indigo”.",
+"The question asks “what”, so the name “indigo” is the best answer, but “natural dye” is also possible."
+]
+},
+{
+"q": "What was Jacob Davis’s job?",
+"show": "(A) TAILOR",
+"ok": [
+"tailor"
+],
+"ev": [
+"One of his customers was Jacob Davis, a tailor"
+],
+"notes": [
+"A tailor is a person who makes clothes. The word between the comma and the full stop gives you extra information about Davis.",
+"The brackets show that this word is optional. Do not write brackets in your own answer."
+]
+},
+{
+"q": "What metal were the rivets made of?",
+"show": "COPPER",
+"ok": [
+"copper"
+],
+"ev": [
+"He put small pieces of copper, called rivets, at the weakest points"
+],
+"notes": [
+"You may not know the word “copper”, but the question tells you that you need a metal. This is the only one in the passage."
+]
+},
+{
+"q": "What two things did jeans represent after 1955?",
+"show": "YOUTH FREEDOM",
+"ok": [
+"youth freedom",
+"freedom youth"
+],
+"ev": [
+"They became a symbol of youth and freedom"
+],
+"notes": [
+"“Be a symbol of” and “represent” have the same meaning.",
+"You can write these two words in any order. Do not write “and”, because “youth and freedom” is three words."
+]
+},
+{
+"q": "What do we use in large amounts when we make and wash jeans?",
+"show": "WATER",
+"ok": [
+"water"
+],
+"ev": [
+"Making one pair and washing it for years takes about 3,500 litres of water"
+],
+"notes": [
+"The number helps you find the answer quickly. Look for numbers when a question asks about amounts.",
+"Check that your answer fits the question: “We use water in large amounts.”"
+]
+},
+{
+"q": "by chance",
+"show": "ACCIDENTALLY",
+"ok": [
+"accidentally"
+],
+"ev": [
+"they failed, but accidentally produced a new material"
+],
+"notes": [
+"They wanted to copy the cloth from Genoa. The new material was not part of their plan, so it was made by chance."
+]
+},
+{
+"q": "mostly",
+"show": "MAINLY",
+"ok": [
+"mainly"
+],
+"ev": [
+"jeans were mainly worn by workers"
+],
+"notes": [
+"Both words mean “in most cases, but not always”."
+]
+},
+{
+"q": "rip",
+"show": "TEAR",
+"ok": [
+"tear"
+],
+"ev": [
+"trousers that her husband would not tear at work"
+],
+"notes": [
+"To tear cloth or paper means to make a hole in it or to pull it into pieces. In this meaning, the word sounds like “hair”, not like “hear”."
+]
+},
+{
+"q": "difficult to find",
+"show": "SCARCE",
+"ok": [
+"scarce"
+],
+"ev": [
+"where jeans were scarce, people paid huge amounts of money"
+],
+"notes": [
+"If people pay a lot of money for something ordinary, there is probably not enough of it. This helps you guess the meaning."
+]
+},
+{
+"q": "recommend",
+"show": "ADVISE",
+"ok": [
+"advise"
+],
+"ev": [
+"Experts advise us to buy fewer jeans"
+],
+"notes": [
+"Be careful with the spelling. “Advise” with an “s” is a verb, and “advice” with a “c” is a noun."
+]
+}
+]
+}
+];
+let n=0;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().replace(/[.,;:!?()"“”\/&-]/g,' ').replace(/\s+/g,' ').trim();
+const long=s=>norm(s).split(' ').filter(w=>!/^(a|an|the)$/.test(w)).length>2||norm(s).split(' ').length>3;
+const right=(q,v)=>!long(v)&&q.ok.includes(norm(v).replace(/^(a|an|the) /,''));
+const items=l=>`<ul class="st">${l.map(q=>`<li><label class="s" for="q${q.n}"><b>${q.n}.</b><span>${q.q}</span></label><input type="text" id="q${q.n}" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></li>`).join('')}</ul>`;
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions 1–6: Short Answer Questions</h2><p>Answer the questions below. Use <b>no more than two words</b> from the passage for each answer.</p>
+${items(p.qs.slice(0,6))}
+<h2>Questions 7–11: Paraphrasing Vocabulary Practice</h2><p>Find <b>one word</b> in the passage that has the same meaning as each word or phrase below. The answers may not come in order.</p>
+${items(p.qs.slice(6))}
+<p class="nt">Note: IELTS Reading does not have separate vocabulary questions. This exercise helps you to recognise paraphrasing.</p>
+<h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector('#q'+q.n).value.trim();
+ if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.value='')}
+ if(open){const ok=p.qs.filter(q=>right(q,pick(q))).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div>${q.n==7?'<h2>Paraphrasing</h2>':''}<b>${q.n}. ${q.n>6?q.q+' = ':''}${q.show}</b> <span class="${right(q,v)?'y':'x'}">${right(q,v)?'✓ Correct':v?'✗ Your answer: '+esc(v)+(long(v)?' (too many words)':''):'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>
