@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Reading Trainer 29</title>
+<title>Reading 12. Short Answer Questions. Practice 3</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
@@ -198,7 +198,7 @@ const right=(q,v)=>!long(v)&&q.ok.includes(norm(v).replace(/^(a|an|the) /,''));
 const items=l=>`<ul class="st">${l.map(q=>`<li><label class="s" for="q${q.n}"><b>${q.n}.</b><span>${q.q}</span></label><input type="text" id="q${q.n}" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></li>`).join('')}</ul>`;
 P.forEach(p=>p.qs.forEach(q=>q.n=++n));
 document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
-<h2>Questions 1–6: Short Answer Questions</h2><p>Answer the questions below. Use <b>no more than two words</b> from the passage for each answer.</p>
+<h2>Questions 1–6</h2><p>Answer the questions below. Choose <b>no more than two words</b> from the passage for each answer.</p>
 ${items(p.qs.slice(0,6))}
 <h2>Questions 7–11: Paraphrasing Vocabulary Practice</h2><p>Find <b>one word</b> in the passage that has the same meaning as each word or phrase below. The answers may not come in order.</p>
 ${items(p.qs.slice(6))}

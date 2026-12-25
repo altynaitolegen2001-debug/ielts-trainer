@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Reading Trainer 26</title>
+<title>Reading 7. Classification. Practice 3</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
@@ -118,16 +118,16 @@ const P=[
 const O=['A','B','C'];let n=0;
 P.forEach(p=>p.qs.forEach(q=>q.n=++n));
 document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
-<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Classify the information below as belonging to one of the following categories. Choose the correct letter, <b>A, B</b> or <b>C</b>. You may use any letter more than once.</p><ul class="hd">${p.cats.map((c,k)=>`<li><b>${O[k]}</b><span>${c}</span></li>`).join('')}</ul><p>The statements are not in the same order as the passage.</p>
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Classify the following information as belonging to one of the categories below. Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>. You may use any letter more than once.</p><ul class="hd">${p.cats.map((c,k)=>`<li><b>${O[k]}</b><span>${c}</span></li>`).join('')}</ul><p>The statements are not in the same order as the passage.</p>
 <ul class="st">${p.qs.map(q=>`<li><div class="s" id="s${q.n}"><b>${q.n}.</b><span>${q.q}</span></div><div class="o" role="radiogroup" aria-labelledby="s${q.n}">${O.map(o=>`<label><input type="radio" name="q${q.n}" value="${o}">${o}</label>`).join('')}</div></li>`).join('')}</ul>
-<h2>Vocabulary and Answers</h2><p>Click below for the vocabulary review and answers.</p><button data-p="${i}" aria-expanded="false">Vocabulary and answers</button><div class="ans" hidden></div></section>`).join('');
+<h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
  const pick=q=>s.querySelector(`[name=q${q.n}]:checked`)?.value;
  if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.checked=false)}
  if(open){const ok=p.qs.filter(q=>pick(q)===q.a).length;
   box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.a} &nbsp;${p.cats[O.indexOf(q.a)]}</b> <span class="${v===q.a?'y':'x'}">${v===q.a?'✓ Correct':v?'✗ Your answer: '+v:'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><h2>Vocab Builder</h2><ul>${p.vocab.map(([w,m])=>`<li><b>${w}</b>: ${m}</li>`).join('')}</ul></div><div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
- box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Vocabulary and answers';main.setAttribute('aria-expanded',open);
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Answers';main.setAttribute('aria-expanded',open);
  if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
 }
 </script></body></html>

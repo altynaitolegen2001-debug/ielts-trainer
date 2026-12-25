@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Reading Trainer 30</title>
+<title>Reading 8. Matching Sentence Endings. Practice 1</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
@@ -107,7 +107,7 @@ const P=[
 const L='ABCDEFG';let n=0;
 P.forEach(p=>p.qs.forEach(q=>q.n=++n));
 document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
-<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Complete each sentence with the correct ending, <b>A–G</b>. There are more endings than sentences, so you will not use them all.</p>
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Complete each sentence with the correct ending, <b>A–G</b>, below. There are more endings than sentences, so you will not use them all.</p>
 <ul class="st">${p.qs.map(q=>`<li><label class="s" for="q${q.n}"><b>${q.n}.</b><span>${q.q} …</span></label><select id="q${q.n}"><option value="">Choose an ending</option>${p.heads.map((h,k)=>`<option value="${L[k]}">${L[k]}. ${h}</option>`).join('')}</select></li>`).join('')}</ul>
 <ul class="hd">${p.heads.map((h,k)=>`<li><b>${L[k]}</b><span>${h}</span></li>`).join('')}</ul>
 <h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');

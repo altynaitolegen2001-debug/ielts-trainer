@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Reading Trainer 19</title>
+<title>Reading 11. Diagram Completion. Practice 2</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
@@ -118,7 +118,7 @@ const long=s=>norm(s).split(' ').length>2;
 const right=(q,v)=>!long(v)&&q.ok.includes(norm(v).replace(/^(a|an|the) /,''));
 P.forEach(p=>p.qs.forEach(q=>q.n=++n));
 document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
-<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Complete the diagram below. Use <b>no more than two words</b> from the passage for each answer.</p>
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Label the diagram below. Choose <b>no more than two words</b> from the passage for each answer.</p>
 <div class="dg">${p.svg}</div>
 <ul class="st gp">${p.qs.map(q=>`<li><label class="s" for="q${q.n}"><b>${q.n}.</b><input type="text" id="q${q.n}" aria-label="Answer ${q.n}" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label></li>`).join('')}</ul>
 <h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');

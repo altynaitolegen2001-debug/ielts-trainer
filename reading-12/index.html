@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Reading Trainer 12</title>
+<title>Reading 5. Matching Headings. Practice 1</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
@@ -86,8 +86,8 @@ const P=[
 ];
 const R=['I','II','III','IV','V','VI','VII','VIII','IX'],L='ABCD';let n=0;
 P.forEach(p=>p.qs.forEach(q=>q.n=++n));
-document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1><p>Choose the correct heading (<b>I–IX</b>) for paragraphs <b>A, B, C</b> and <b>D</b> in the passage below. There are more headings than paragraphs, so you will not use them all.</p><ul class="hd">${p.heads.map((h,k)=>`<li><b>${R[k]}</b><span>${h}</span></li>`).join('')}</ul>${p.paras.map((t,k)=>`<p class="pr"><b>${L[k]}</b><span>${t}</span></p>`).join('')}
-<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Choose one heading for each paragraph.</p>
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1><p>The reading passage has four paragraphs, <b>A–D</b>. Choose the correct heading, <b>I–IX</b>, for each paragraph from the list below. There are more headings than paragraphs, so you will not use them all.</p><ul class="hd">${p.heads.map((h,k)=>`<li><b>${R[k]}</b><span>${h}</span></li>`).join('')}</ul>${p.paras.map((t,k)=>`<p class="pr"><b>${L[k]}</b><span>${t}</span></p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Choose the correct heading for each paragraph from the list above the passage.</p>
 <ul class="st">${p.qs.map((q,k)=>`<li><label class="s" for="q${q.n}"><b>${q.n}.</b><span>Paragraph ${L[k]}</span></label><select id="q${q.n}"><option value="">Choose a heading</option>${p.heads.map((h,m)=>`<option value="${R[m]}">${R[m]}. ${h}</option>`).join('')}</select></li>`).join('')}</ul>
 <h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
