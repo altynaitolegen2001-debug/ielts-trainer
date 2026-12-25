@@ -1,368 +1,332 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 1</title>
 <meta name="robots" content="noindex">
-<title>Тренажёр Reading 1</title>
-<meta name="claude:search" content="Учебный тренажёр по чтению в формате компьютерного экзамена: слева текст, справа вопросы, таймер, выделение маркером, заметки и навигация по 20 вопросам. В конце баллы по типам заданий и разбор с доказательствами в тексте. Reading practice test, mock test, IELTS-style reading simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--soft:light-dark(#5d5878,#b3aed0);--line:light-dark(#d3cfe3,#3d3760);--bar:#2b2250;--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--mark:light-dark(#ffe45c,#75620a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a);--fs:17px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 14px}
-button:hover{border-color:var(--act)}
-button.main{background:var(--act);border-color:var(--act);color:var(--on);font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+input{accent-color:var(--act);width:20px;height:20px;margin:0}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700;margin:0;text-wrap:balance}
-h2{font-size:22px;line-height:1.25;margin:0}
-
-/* старт */
-#start{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-#start>*{padding:clamp(28px,5vw,64px) max(16px,5vw);display:flex;flex-direction:column;justify-content:center;gap:20px}
-#intro{background:var(--bar);color:#fff}
-#intro p{margin:0;max-width:46ch;color:#ddd8f2}
-#intro ul{margin:0;padding:0;list-style:none;border-top:1px solid #5a4f8c}
-#intro li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #5a4f8c}
-#intro li span{color:#ddd8f2;text-align:right}
-#setup label,#setup legend{font-weight:600;padding:0}
-#setup input[type=text]{display:block;width:100%;margin-top:6px;min-height:48px;padding:8px 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg)}
-fieldset{border:0;margin:0;padding:0}
-#setup fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
-input[type=radio]{accent-color:var(--act);width:20px;height:20px;flex:none;margin:0}
-#setup button{min-height:52px}
-.small{font-size:14px;color:var(--soft);margin:0}
-
-/* тест */
-#test{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
-header{background:var(--bar);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 16px;flex-wrap:wrap}
-header button{background:transparent;color:#fff;border-color:#6c61a0}
-header button:hover{border-color:#fff}
-header button[aria-pressed=true]{background:#fff;color:#2b2250}
-#clock{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;margin-right:auto;padding:4px 10px;border-radius:6px}
-#clock.low{background:#ffe45c;color:#1d1838}
-#rub{padding:10px 16px;background:var(--tint);display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center}
-#rub b{font-weight:700}
-#tabs{display:none}
-#split{display:grid;grid-template-columns:minmax(0,var(--w,50fr)) 14px minmax(0,var(--v,50fr));min-height:0}
-.pane{overflow-y:auto;padding:22px 20px 40px;font-size:var(--fs);position:relative}
-#grip{cursor:col-resize;background:var(--tint);border-inline:1px solid var(--line);display:grid;place-items:center;touch-action:none}
-#grip::before{content:"";width:4px;height:36px;border-inline:1px solid var(--soft)}
-#text p{margin:16px 0 0;max-width:68ch;display:grid;grid-template-columns:1.6em minmax(0,1fr)}
-#text h2{font-size:1.35em}
-#text p>b{user-select:none}
-mark{background:var(--mark);color:inherit;cursor:pointer;border-radius:2px}
-mark.ev{cursor:auto;box-shadow:0 0 0 2px var(--mark)}
-.grp+.grp{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
-.grp h3{font-size:1.1em;margin:0 0 4px}
-.grp .ins{margin:0 0 6px}
-.key{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;font-size:.92em}
-.key dt{font-weight:700}.key dd{margin:0}
-.q{padding:14px 0 6px;scroll-margin:8px}
-.qh{display:flex;gap:10px;align-items:flex-start}
-.n{flex:none;min-width:30px;height:30px;border:2px solid var(--act);border-radius:4px;text-align:center;font-weight:700;font-size:15px;line-height:26px}
-.qh>div{flex:1;line-height:1.75}
-.flag{flex:none;min-height:36px;font-size:14px;padding:2px 10px;color:var(--soft);margin-top:-3px}
-.flag[aria-pressed=true]{background:var(--mark);color:var(--ink);border-color:transparent}
-.opts{margin:4px 0 0 40px;display:grid}
-.opts.row{display:flex;flex-wrap:wrap;gap:0 8px}
-.opts label{display:flex;gap:10px;align-items:center;min-height:42px;padding:4px 10px;border-radius:6px;cursor:pointer}
-.opts label:hover,.opts label:has(:checked){background:var(--tint)}
-.gap{width:9em;max-width:100%;min-height:36px;font-size:max(16px,1em);padding:2px 8px;border:1px solid var(--soft);border-radius:4px;background:var(--bg);text-align:center}
-.exp{margin:8px 0 4px 40px;padding:10px 14px;background:var(--tint);border-radius:6px;font-size:16px}
-.exp b.y{color:var(--ok)}.exp b.x{color:var(--bad)}
-.exp button{margin-top:8px;font-size:15px}
-.n.y{background:var(--ok);border-color:var(--ok);color:var(--bg)}.n.x{background:var(--bad);border-color:var(--bad);color:var(--bg)}
-footer{border-top:1px solid var(--line);display:flex;align-items:center;gap:4px 8px;padding:6px 12px;flex-wrap:wrap;background:var(--bg)}
-footer .pt{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
-footer .pt>button{border-color:transparent;font-weight:600;padding:6px 10px}
-.num{min-width:32px;min-height:40px;padding:2px;border-color:transparent;font-size:15px;border-bottom:3px solid var(--line);border-radius:4px 4px 0 0}
-.num.done{border-bottom-color:var(--act);font-weight:700}
-.num.fl{background:var(--mark)}
-.num.cur{outline:2px solid var(--act);outline-offset:-1px}
-.num.y{border-bottom-color:var(--ok);color:var(--ok);font-weight:700}.num.x{border-bottom-color:var(--bad);color:var(--bad);font-weight:700}
-#arrows{margin-left:auto;display:flex;gap:6px}
-#hl{position:fixed;z-index:5;background:var(--bar);color:#fff;border-color:#6c61a0;box-shadow:0 4px 14px #0005}
-#notes{position:fixed;z-index:4;right:16px;top:70px;width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:14px;box-shadow:0 8px 30px #0004}
-#notes textarea{width:100%;height:180px;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);resize:vertical}
-dialog{border:0;border-radius:10px;padding:26px;max-width:min(460px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#1d1838b0}
-dialog p{margin:10px 0 20px}dialog div{display:flex;gap:10px;flex-wrap:wrap}
-
-/* результат */
-#res{min-height:100%}
-#top{background:var(--bar);color:#fff;padding:clamp(28px,5vw,60px) max(16px,6vw);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 48px;align-items:center}
-#score{font-size:clamp(72px,13vw,136px);font-weight:700;line-height:.95;font-variant-numeric:tabular-nums}
-#score small{font-size:.38em;font-weight:500;color:#ddd8f2}
-#top p{margin:10px 0 0;color:#ddd8f2;max-width:56ch}
-#low{padding:clamp(24px,4vw,48px) max(16px,6vw);display:grid;gap:26px;max-width:1000px}
-.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:14px;align-items:center;padding:8px 0}
-.bar i{display:block;height:18px;background:var(--tint);border-radius:3px;overflow:hidden}
-.bar i::before{content:"";display:block;height:100%;width:var(--p);background:var(--act)}
-.bar b{text-align:right;font-variant-numeric:tabular-nums}
-.acts{display:flex;gap:10px;flex-wrap:wrap}
-#copied{width:100%;min-height:150px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--tint)}
-
-@media(max-width:640px){
-#start{grid-template-columns:minmax(0,1fr)}
-#test{grid-template-rows:auto auto auto minmax(0,1fr) auto}
-#tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
-#tabs button{border:0;border-radius:0;border-bottom:3px solid transparent}
-#tabs button[aria-pressed=true]{border-color:var(--act);font-weight:700}
-#split{grid-template-columns:minmax(0,1fr)}#grip{display:none}
-#split[data-v=text] #qs,#split[data-v=qs] #text{display:none}
-header{padding:6px 10px;gap:6px}header button{padding:6px 10px;font-size:15px}#clock{font-size:18px;padding:4px 6px}
-#rub{padding:8px 16px;font-size:15px}.pane{padding:16px 16px 32px}
-.opts,.exp{margin-left:0}
-footer{padding:4px 8px}footer .pt:not(.on)>.num{display:none}
-#top{grid-template-columns:minmax(0,1fr)}
-.bar{grid-template-columns:minmax(0,1fr) 3.5em}.bar i{grid-row:2;grid-column:1/-1}
-}
-@media(min-width:641px){footer .pt:not(.on)>.num{display:none}}
-</style></head><body>
-
-<main id="start">
- <div id="intro">
-  <h1>Reading: пробная практика</h1>
-  <p>Экран устроен как на компьютерном экзамене: текст слева, вопросы справа, время сверху. Тексты короче и легче экзаменационных.</p>
-  <ul id="parts"></ul>
- </div>
- <form id="setup">
-  <label>Имя и фамилия<input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Чтобы преподаватель узнал ваш результат"></label>
-  <fieldset><legend>Время</legend>
-   <label><input type="radio" name="t" id="t30" value="30" checked> 30 минут, потом тест закроется сам</label>
-   <label><input type="radio" name="t" id="t0" value="0"> Без ограничения, для первой попытки</label>
-  </fieldset>
-  <button class="main">Начать тест</button>
-  <p class="small">Выделите слова в тексте, чтобы отметить их маркером. Правильные ответы откроются после завершения.</p>
-  <p class="small">Учебный материал. Не связан с организаторами IELTS и не является официальным тестом.</p>
- </form>
-</main>
-
-<main id="test" hidden>
- <header>
-  <span id="clock" role="timer"></span>
-  <button id="size" aria-label="Размер текста" title="Размер текста">Aa</button>
-  <button id="nbtn" aria-pressed="false">Notes</button>
-  <button id="fin">Finish test</button>
- </header>
- <div id="rub"></div>
- <div id="tabs"><button data-v="text">Text</button><button data-v="qs">Questions</button></div>
- <div id="split" data-v="text">
-  <section id="text" class="pane" lang="en" tabindex="0" aria-label="Reading passage"></section>
-  <div id="grip" role="separator" aria-orientation="vertical" aria-label="Ширина текста" tabindex="0"></div>
-  <section id="qs" class="pane" lang="en" aria-label="Questions"></section>
- </div>
- <footer><div id="nav" style="display:contents"></div><div id="arrows"><button id="prev" aria-label="Предыдущий вопрос">←</button><button id="next" aria-label="Следующий вопрос">→</button></div></footer>
- <aside id="notes" hidden><b>Notes</b><textarea id="ntext" aria-label="Заметки"></textarea><button id="nclose">Close</button></aside>
- <button id="hl" hidden>Highlight</button>
-</main>
-
-<main id="res" hidden>
- <div id="top"><div id="score"></div><div><h1 id="rh"></h1><p id="rp"></p></div></div>
- <div id="low">
-  <section><h2>По типам заданий</h2><div id="bars"></div></section>
-  <div class="acts"><button class="main" id="rev">Разобрать ответы</button><button id="copy">Скопировать для преподавателя</button><button id="again">Пройти заново</button></div>
-  <textarea id="copied" readonly hidden aria-label="Результат для преподавателя"></textarea>
-  <p class="small">По 20 вопросам нельзя честно посчитать балл IELTS: на экзамене 40 вопросов и тексты труднее. Результат не сохраняется в Thinkific, поэтому отправьте его преподавателю.</p>
- </div>
-</main>
-
-<dialog id="dlg"><h2>Завершить тест?</h2><p id="dt"></p><div><button class="main" id="yes">Завершить</button><button id="no">Вернуться</button></div></dialog>
-
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
 <script>
 {
-const TF=['TRUE','FALSE','NOT GIVEN'];
-const tfKey=[['TRUE','if the statement agrees with the information'],['FALSE','if the statement contradicts the information'],['NOT GIVEN','if there is no information on this']];
-// Содержание теста. a: верный ответ (для пропусков список вариантов), ev: точные слова из текста, why: объяснение.
-const PARTS=[
-{title:'Emperor Penguins',paras:[
-'Emperor penguins live in Antarctica, the coldest place on Earth. They are the largest penguins in the world, and some of them are more than one metre tall. They cannot fly, but they are excellent swimmers. One emperor penguin reached a depth of more than 500 metres.',
-'In winter, the female lays one egg. Then she goes back to the sea to find food. The male stays on the ice and looks after the egg. He does not make a nest. He keeps the egg on his feet, under warm skin. This takes about two months, and during this time he does not eat.',
-'Winter is very hard for the males. The temperature can fall to minus 40 degrees. To stay warm, hundreds of penguins stand close together in a big group. They move slowly, so each bird spends some time in the warm centre. When the young bird comes out of the egg, the female usually returns with food.'],
-groups:[
-{type:'True / False / Not Given',ins:'Do the following statements agree with the information in the text? Choose <b>TRUE</b>, <b>FALSE</b> or <b>NOT GIVEN</b>.',key:tfKey,opts:TF,row:1,qs:[
- {q:'Emperor penguins are bigger than other penguins.',a:'TRUE',ev:['the largest penguins in the world'],why:'The largest = самые большие, значит больше остальных.'},
- {q:'Female emperor penguins swim faster than males.',a:'NOT GIVEN',ev:[],why:'Сказано, что пингвины хорошо плавают, но скорость самок и самцов не сравнивают.'},
- {q:'The female lays two eggs every winter.',a:'FALSE',ev:['the female lays one egg'],why:'В тексте одно яйцо, а не два.'},
- {q:'The male eats fish while he looks after the egg.',a:'FALSE',ev:['during this time he does not eat'],why:'Самец в это время совсем не ест.'},
- {q:'The penguins stand close together because it is cold.',a:'TRUE',ev:['To stay warm, hundreds of penguins stand close together'],why:'To stay warm = чтобы согреться, то есть из-за холода.'}]},
-{type:'Впишите слово',ins:'Complete the sentences. Write <b>ONE WORD ONLY</b> from the text for each answer.',qs:[
- {q:'The male does not build a ___ for the egg.',a:['nest'],ev:['He does not make a nest'],why:'Build = make.'},
- {q:'He holds the egg on his ___ to keep it warm.',a:['feet'],ev:['He keeps the egg on his feet'],why:'Holds = keeps.'},
- {q:'After the young bird appears, the female usually comes back with ___.',a:['food'],ev:['the female usually returns with food'],why:'Comes back = returns.'}]}]},
-{title:'Baiterek Tower',paras:[
-'Baiterek is one of the most famous buildings in Astana. The tower is 105 metres high, and it was completed in 2002. It celebrates an important moment in the history of Kazakhstan: in 1997, the city became the capital of the country.',
-'The shape of the tower comes from an old story. In the story, a magic bird called Samruk lays an egg in a tall tree. The tower is the tree, and the large gold ball at the top is the egg. The ball is 22 metres wide.',
-'Visitors can go up into the ball and look at the city from 97 metres above the ground. The number 97 is a symbol of the year 1997. At the top, there is also a gold print of the first president’s hand. Visitors can put a hand in it and make a wish.'],
-groups:[
-{type:'Выбор ответа',ins:'Choose the correct letter, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.',letters:1,qs:[
- {q:'What event does the tower celebrate?',o:['the end of building work in 2002','the birthday of the first president','the city becoming the capital','the discovery of an old story'],a:'C',ev:['in 1997, the city became the capital of the country'],why:'An important moment здесь: город стал столицей.'},
- {q:'In the old story, what does the bird do?',o:['It lays an egg in a tree.','It flies over the city.','It builds a tall tower.','It finds a gold ball.'],a:'A',ev:['a magic bird called Samruk lays an egg in a tall tree'],why:'Башня и золотой шар есть в здании, но не в самой истории.'},
- {q:'What can visitors do at the top of the tower?',o:['buy something made of gold','meet the president','watch a film about 1997','put a hand in a gold print'],a:'D',ev:['Visitors can put a hand in it and make a wish'],why:'It = a gold print, отпечаток руки из предыдущего предложения.'}]},
-{type:'True / False / Not Given',ins:'Do the following statements agree with the information in the text? Choose <b>TRUE</b>, <b>FALSE</b> or <b>NOT GIVEN</b>.',key:tfKey,opts:TF,row:1,qs:[
- {q:'Baiterek is the tallest building in Astana.',a:'NOT GIVEN',ev:[],why:'Есть высота, 105 метров, но нет сравнения с другими зданиями.'},
- {q:'The tower was finished before the city became the capital.',a:'FALSE',ev:['it was completed in 2002','in 1997, the city became the capital'],why:'Столица с 1997 года, башня готова в 2002, то есть позже.'},
- {q:'The height of the viewing area has a special meaning.',a:'TRUE',ev:['The number 97 is a symbol of the year 1997'],why:'Высота 97 метров напоминает о 1997 годе.'}]}]},
-{title:'The Saiga',paras:[
-'The saiga is a wild antelope, and most saigas live in Kazakhstan. It is easy to recognise because of its large nose. The nose has an important job: in summer it keeps out dust, and in winter it warms the cold air.',
-'Saigas have had many difficult years. People hunted them for their horns, and in 2003 there were only about 21,000 animals left in Kazakhstan. Then, in May 2015, around 200,000 saigas died in about three weeks. Scientists found that the cause was a disease. The weather was unusually hot and wet just before this happened.',
-'The situation is much better now. The country protected the animals with strict laws, and by the end of 2023 there were about two million of them. In the same year, experts decided that the saiga was no longer in serious danger.'],
-groups:[
-{type:'Найдите абзац',ins:'The text has three paragraphs, <b>A–C</b>. Which paragraph contains the following information?',opts:['A','B','C'],row:1,qs:[
- {q:'the reason why many animals died in a short time',a:'B',ev:['the cause was a disease'],why:'Reason = cause.'},
- {q:'how a part of the body helps the animal',a:'A',ev:['The nose has an important job'],why:'A part of the body = nose, helps = has an important job.'},
- {q:'what the country did to save the animals',a:'C',ev:['The country protected the animals with strict laws'],why:'Save = protect.'}]},
-{type:'Впишите слово',ins:'Complete the notes. Write <b>ONE WORD OR A NUMBER</b> from the text for each answer.',qs:[
- {q:'In summer, the nose stops ___ from getting in.',a:['dust'],ev:['in summer it keeps out dust'],why:'Stops from getting in = keeps out.'},
- {q:'People killed saigas because they wanted their ___.',a:['horns'],ev:['People hunted them for their horns'],why:'Killed = hunted. Нужно множественное число: horns.'},
- {q:'At the end of 2023 there were around ___ million saigas.',a:['two','2'],ev:['there were about two million of them'],why:'Around = about. Подходит и two, и 2.'}]}]}];
-
-const $=i=>document.getElementById(i),KEY='reading-trainer-01',Q=[];
-PARTS.forEach((p,pi)=>{p.from=Q.length+1;p.groups.forEach(g=>{g.from=Q.length+1;g.qs.forEach(q=>Q.push(Object.assign(q,{n:Q.length+1,pi,g})));g.to=Q.length});p.to=Q.length});
-const N=Q.length,fresh=()=>({view:'start',name:'',ans:{},flag:{},marks:{},notes:'',cur:1,end:0,begin:0,used:0,limit:30,size:0});
-let S=fresh(),ev=null,tick;
-const norm=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.,;]$/,'');
-const has=q=>norm(S.ans[q.n])!=='';
-const right=q=>Array.isArray(q.a)?q.a.includes(norm(S.ans[q.n])):S.ans[q.n]===q.a;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const over=()=>S.view==='review';
-const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-
-$('parts').innerHTML=PARTS.map(p=>`<li><b lang="en">${p.title}</b><span>вопросы ${p.from}–${p.to}</span></li>`).join('');
-
-function show(){
- for(const v of ['start','test','res'])$(v).hidden=v!==({start:'start',test:'test',review:'test',res:'res'})[S.view];
- $('hl').hidden=true;
- if(S.view==='test'||over()){drawPart();clock()}
- if(S.view==='res')result();
- clearInterval(tick);if(S.view==='test')tick=setInterval(clock,500);
+const P=[
+{
+"title": "Emperor Penguins",
+"paras": [
+"Emperor penguins live in Antarctica, the coldest place on Earth. They are the largest penguins in the world, and some of them are more than one metre tall. They cannot fly, but they are excellent swimmers. One emperor penguin reached a depth of more than 500 metres.",
+"In winter, the female lays one egg. Then she goes back to the sea to find food. The male stays on the ice and looks after the egg. He does not make a nest. He keeps the egg on his feet, under warm skin. This takes about two months, and during this time he does not eat.",
+"Winter is very hard for the males. The temperature can fall to minus 40 degrees. To stay warm, hundreds of penguins stand close together in a big group. They move slowly, so each bird spends some time in the warm centre. When the young bird comes out of the egg, the female usually returns with food."
+],
+"qs": [
+{
+"q": "Emperor penguins are bigger than other penguins.",
+"a": "TRUE",
+"ev": [
+"the largest penguins in the world"
+],
+"notes": [
+"“Large” and “big” have the same meaning. If they are the largest, they are bigger than all the others."
+]
+},
+{
+"q": "Emperor penguins can fly short distances.",
+"a": "FALSE",
+"ev": [
+"They cannot fly"
+],
+"notes": [
+"The passage says they cannot fly at all, so they cannot fly short distances."
+]
+},
+{
+"q": "Female emperor penguins swim faster than males.",
+"a": "NOT GIVEN",
+"ev": [],
+"notes": [
+"The passage says that emperor penguins are excellent swimmers, but it does not compare females and males.",
+"For this answer to be true or false, you need information about the speed of both."
+]
+},
+{
+"q": "The female looks after the egg on the ice.",
+"a": "FALSE",
+"ev": [
+"The male stays on the ice and looks after the egg"
+],
+"notes": [
+"“Look after” means to take care of something.",
+"The female lays the egg, but then she goes back to the sea. Check who does each action."
+]
+},
+{
+"q": "The male’s body keeps the egg warm.",
+"a": "TRUE",
+"ev": [
+"He keeps the egg on his feet, under warm skin"
+],
+"notes": [
+"Feet and skin are parts of the body. The egg is under warm skin, so the body of the male keeps it warm."
+]
+},
+{
+"q": "The male eats nothing for about two months.",
+"a": "TRUE",
+"ev": [
+"This takes about two months, and during this time he does not eat"
+],
+"notes": [
+"“Does not eat” has the same meaning as “eats nothing”.",
+"“During this time” refers to the two months in the first part of the sentence."
+]
+},
+{
+"q": "Each penguin always stays in the same place in the group.",
+"a": "FALSE",
+"ev": [
+"They move slowly, so each bird spends some time in the warm centre"
+],
+"notes": [
+"The birds move, so they change places.",
+"Be careful with the word “always”. One different fact in the passage is enough to make it false."
+]
+},
+{
+"q": "Most young penguins live through their first winter.",
+"a": "NOT GIVEN",
+"ev": [
+"the young bird comes out of the egg"
+],
+"notes": [
+"The passage tells us about the birth of the young bird, but not about what happens to it later."
+]
 }
-function clock(){
- const c=$('clock');
- if(over()){c.textContent=Q.filter(right).length+' / '+N;c.className='';return}
- if(!S.limit){c.textContent=mmss(Math.floor((Date.now()-S.begin)/1000));return}
- const left=Math.max(0,Math.ceil((S.end-Date.now())/1000));
- c.textContent=mmss(left);c.className=left<=300?'low':'';
- if(!left&&S.view==='test')finish();
+]
+},
+{
+"title": "Baiterek Tower",
+"paras": [
+"Baiterek is one of the most famous buildings in Astana. The tower is 105 metres high, and it was completed in 2002. It celebrates an important moment in the history of Kazakhstan: in 1997, the city became the capital of the country.",
+"The shape of the tower comes from an old story. In the story, a magic bird called Samruk lays an egg in a tall tree. The tower is the tree, and the large gold ball at the top is the egg. The ball is 22 metres wide.",
+"Visitors can go up into the ball and look at the city from 97 metres above the ground. The number 97 is a symbol of the year 1997. At the top, there is also a gold print of the first president’s hand. Visitors can put a hand in it and make a wish."
+],
+"qs": [
+{
+"q": "Baiterek is the tallest building in Astana.",
+"a": "NOT GIVEN",
+"ev": [
+"The tower is 105 metres high"
+],
+"notes": [
+"We know how high the tower is, but the passage does not compare it with other buildings.",
+"“One of the most famous” is about being well known, not about height."
+]
+},
+{
+"q": "The tower was finished before the city became the capital.",
+"a": "FALSE",
+"ev": [
+"it was completed in 2002",
+"in 1997, the city became the capital"
+],
+"notes": [
+"“Completed” means finished.",
+"Compare the two dates. The city became the capital in 1997 and the tower was finished in 2002, so it was finished after, not before."
+]
+},
+{
+"q": "The idea for the shape of the tower was taken from a story.",
+"a": "TRUE",
+"ev": [
+"The shape of the tower comes from an old story"
+],
+"notes": [
+"“Comes from” and “was taken from” have the same meaning here."
+]
+},
+{
+"q": "In the story, the bird lays its egg on the ground.",
+"a": "FALSE",
+"ev": [
+"a magic bird called Samruk lays an egg in a tall tree"
+],
+"notes": [
+"The egg is in a tree, not on the ground."
+]
+},
+{
+"q": "The gold ball represents an egg.",
+"a": "TRUE",
+"ev": [
+"the large gold ball at the top is the egg"
+],
+"notes": [
+"“Represent” means to be a symbol of something.",
+"The ball is not a real egg. It shows the egg from the story."
+]
+},
+{
+"q": "It is expensive to go up the tower.",
+"a": "NOT GIVEN",
+"ev": [
+"Visitors can go up into the ball"
+],
+"notes": [
+"The passage says that visitors can go up, but it does not give the price."
+]
+},
+{
+"q": "The height from which visitors see the city has a special meaning.",
+"a": "TRUE",
+"ev": [
+"look at the city from 97 metres above the ground",
+"The number 97 is a symbol of the year 1997"
+],
+"notes": [
+"A symbol is something that has a special meaning.",
+"You need to put two sentences together: the height is 97 metres, and 97 is a symbol of the year 1997."
+]
+},
+{
+"q": "Visitors must not touch the gold print.",
+"a": "FALSE",
+"ev": [
+"Visitors can put a hand in it and make a wish"
+],
+"notes": [
+"“It” refers to the gold print in the sentence before.",
+"If you put your hand in the print, you touch it. The passage says that visitors can do this."
+]
 }
-function drawPart(){
- const p=PARTS[Q[S.cur-1].pi];
- document.documentElement.style.setProperty('--fs',[17,20,23][S.size]+'px');
- $('rub').innerHTML=`<b lang="en">Part ${PARTS.indexOf(p)+1}</b><span lang="en">${over()?'Разбор ответов. Доказательство выделено в тексте.':`Read the text and answer questions ${p.from}–${p.to}.`}</span>`;
- $('fin').textContent=over()?'К результату':'Finish test';
- $('nbtn').hidden=over();if(over())$('notes').hidden=true;
- $('qs').innerHTML=p.groups.map(g=>`<div class="grp"><h3>Questions ${g.from}–${g.to}</h3><p class="ins">${g.ins}</p>${g.key?`<dl class="key">${g.key.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('')}</dl>`:''}${g.qs.map(quest).join('')}</div>`).join('');
- drawText();nav();
+]
+},
+{
+"title": "The Saiga",
+"paras": [
+"The saiga is a wild antelope, and most saigas live in Kazakhstan. It is easy to recognise because of its large nose. The nose has an important job: in summer it keeps out dust, and in winter it warms the cold air.",
+"Saigas have had many difficult years. People hunted them for their horns, and in 2003 there were only about 21,000 animals left in Kazakhstan. Then, in May 2015, around 200,000 saigas died in about three weeks. Scientists found that the cause was a disease. The weather was unusually hot and wet just before this happened.",
+"The situation is much better now. The country protected the animals with strict laws, and by the end of 2023 there were about two million of them. In the same year, experts decided that the saiga was no longer in serious danger."
+],
+"qs": [
+{
+"q": "Saigas live only in Kazakhstan.",
+"a": "FALSE",
+"ev": [
+"most saigas live in Kazakhstan"
+],
+"notes": [
+"“Most” does not mean “all”. If most saigas live in Kazakhstan, some of them live in other places.",
+"Be careful with the word “only” in a statement."
+]
+},
+{
+"q": "The saiga’s nose is useful in both summer and winter.",
+"a": "TRUE",
+"ev": [
+"in summer it keeps out dust, and in winter it warms the cold air"
+],
+"notes": [
+"The nose does one job in summer and another job in winter, so it is useful in both seasons."
+]
+},
+{
+"q": "Saigas can run faster than other antelopes.",
+"a": "NOT GIVEN",
+"ev": [
+"The saiga is a wild antelope"
+],
+"notes": [
+"The passage does not say anything about how fast saigas run.",
+"Do not use your own knowledge. The answer must come from the passage."
+]
+},
+{
+"q": "People killed saigas because they wanted their horns.",
+"a": "TRUE",
+"ev": [
+"People hunted them for their horns"
+],
+"notes": [
+"To hunt an animal means to follow it and kill it.",
+"“For their horns” gives the reason: people wanted the horns."
+]
+},
+{
+"q": "In 2015, hunters killed around 200,000 saigas.",
+"a": "FALSE",
+"ev": [
+"around 200,000 saigas died in about three weeks",
+"the cause was a disease"
+],
+"notes": [
+"The number is correct, but the reason is wrong. The animals died because of a disease.",
+"Do not stop when you see the same number. Read on and check the whole statement."
+]
+},
+{
+"q": "The weather was normal before the saigas died in 2015.",
+"a": "FALSE",
+"ev": [
+"The weather was unusually hot and wet just before this happened"
+],
+"notes": [
+"You may not know the word “unusually”, but you can see “usual” inside it. “Un-” means “not”, so the weather was not normal."
+]
+},
+{
+"q": "Kazakhstan used laws to protect the saiga.",
+"a": "TRUE",
+"ev": [
+"The country protected the animals with strict laws"
+],
+"notes": [
+"“The country” refers to Kazakhstan.",
+"A strict law is a law that people must follow."
+]
+},
+{
+"q": "Kazakhstan is planning to open new parks for saigas.",
+"a": "NOT GIVEN",
+"ev": [
+"The situation is much better now"
+],
+"notes": [
+"The passage tells us what the country did in the past. It does not give any plans for the future, and it does not mention parks."
+]
 }
-function quest(q){
- const g=q.g,off=over()?'disabled':'',v=S.ans[q.n]??'',res=over()?(right(q)?'y':'x'):'';
- const gap=`<input class="gap" id="q${q.n}" data-n="${q.n}" ${off} value="${esc(v)}" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer ${q.n}">`;
- const opts=g.letters?q.o.map((t,i)=>['ABCD'[i],`<b>${'ABCD'[i]}</b> ${t}`]):g.opts?g.opts.map(t=>[t,t]):null;
- return `<div class="q" id="b${q.n}"><div class="qh"><span class="n ${res}">${q.n}</span><div id="l${q.n}">${q.q.replace('___',gap)}</div>${over()?'':`<button class="flag" data-f="${q.n}" aria-pressed="${!!S.flag[q.n]}" aria-label="Mark question ${q.n} for review">Review</button>`}</div>`+
- (opts?`<div class="opts ${g.row?'row':''}" role="radiogroup" aria-labelledby="l${q.n}">${opts.map(([k,t],i)=>`<label><input type="radio" name="r${q.n}" id="q${q.n}-${i}" data-n="${q.n}" value="${k}" ${off} ${v===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`:'')+
- (over()?`<div class="exp" lang="ru"><b class="${res}">${right(q)?'Верно':has(q)?'Неверно':'Нет ответа'}.</b> ${right(q)?'':`Правильный ответ: <b lang="en">${Array.isArray(q.a)?q.a.join(' / '):q.a}</b>. `}${q.why}${q.ev.length?`<br><button data-ev="${q.n}">Показать в тексте</button>`:''}</div>`:'')+'</div>';
+]
 }
-function drawText(){
- const pi=Q[S.cur-1].pi,p=PARTS[pi],q=ev&&Q[ev-1].pi===pi?Q[ev-1]:null;
- $('text').innerHTML=`<h2>${p.title}</h2>`+p.paras.map((t,i)=>{
-  let m=over()?(q?q.ev.map(e=>[t.indexOf(e),t.indexOf(e)+e.length]).filter(r=>r[0]>=0):[]):(S.marks[pi+'-'+i]||[]);
-  let out='',at=0;m.forEach(([a,b],k)=>{out+=esc(t.slice(at,a))+`<mark class="${over()?'ev':''}" data-m="${pi}-${i}:${k}">${esc(t.slice(a,b))}</mark>`;at=b});
-  return `<p><b>${'ABC'[i]}</b><span data-p="${pi}-${i}">${out+esc(t.slice(at))}</span></p>`}).join('');
-}
-function nav(){
- $('nav').innerHTML=PARTS.map((p,i)=>{const mine=Q.filter(q=>q.pi===i),on=Q[S.cur-1].pi===i;
-  return `<div class="pt ${on?'on':''}"><button data-go="${p.from}" ${on?'aria-current="true"':''}>Part ${i+1}${on?'':`: ${mine.filter(over()?right:has).length} / ${mine.length}`}</button>${on?mine.map(q=>`<button class="num ${over()?(right(q)?'y':'x'):(has(q)?'done ':'')+(S.flag[q.n]?'fl':'')} ${q.n===S.cur?'cur':''}" data-go="${q.n}" aria-label="Question ${q.n}${has(q)?', answered':''}">${q.n}</button>`).join(''):''}</div>`}).join('');
- $('prev').disabled=S.cur===1;$('next').disabled=S.cur===N;
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$('split').dataset.v));
-}
-function go(n,focus=true){
- const same=Q[n-1].pi===Q[S.cur-1].pi;S.cur=n;
- if(over()){ev=Q[n-1].ev.length?n:null}
- if(same){nav();if(over())drawText()}else{drawPart();$('text').scrollTop=0}
- if(focus){$('split').dataset.v='qs';nav();const b=$('b'+n);b.scrollIntoView({block:'nearest'});(b.querySelector('input:checked')||b.querySelector('input:not(:disabled)'))?.focus({preventScroll:true})}
- save();
-}
-function finish(){
- S.used=Math.round((Math.min(Date.now(),S.limit?S.end:Infinity)-S.begin)/1000);
- S.view='res';if($('dlg').open)$('dlg').close();$('notes').hidden=true;save();show();scrollTo(0,0);
-}
-const types=()=>{const m=new Map;Q.forEach(q=>{const r=m.get(q.g.type)||[0,0];r[1]++;right(q)&&r[0]++;m.set(q.g.type,r)});return[...m]};
-function result(){
- const ok=Q.filter(right).length,t=types(),weak=[...t].sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])[0];
- $('score').innerHTML=`${ok}<small> / ${N}</small>`;
- $('rh').textContent=S.name||'Ваш результат';
- const skip=Q.filter(q=>!has(q)).length;
- $('rp').textContent=`Время: ${mmss(S.used)}. `+(skip?`Без ответа: ${skip}. На экзамене пустой ответ и неверный стоят одинаково, поэтому отвечайте всегда. `:'')+(ok===N?'Все ответы верные.':`Сначала разберите тип «${weak[0]}»: там ${weak[1][0]} из ${weak[1][1]}.`);
- $('bars').innerHTML=t.map(([k,[a,b]])=>`<div class="bar"><span>${k}</span><i style="--p:${a/b*100}%"></i><b>${a} / ${b}</b></div>`).join('');
- $('copied').hidden=true;$('copy').textContent='Скопировать для преподавателя';
-}
-const report=()=>`Тренажёр Reading 1\n${S.name||'Без имени'}, ${new Date(S.begin).toLocaleDateString('ru-RU')}\nРезультат: ${Q.filter(right).length} из ${N}, время ${mmss(S.used)}\n`+types().map(([k,[a,b]])=>`${k}: ${a} из ${b}`).join('\n')+`\nОшибки: ${Q.filter(q=>!right(q)).map(q=>`${q.n} (${has(q)?S.ans[q.n].trim():'пусто'})`).join(', ')||'нет'}`;
-
-$('setup').addEventListener('submit',e=>{e.preventDefault();const lim=+document.querySelector('[name=t]:checked').value,size=S.size;
- S=Object.assign(fresh(),{view:'test',size,name:$('name').value.trim(),limit:lim,begin:Date.now(),end:Date.now()+lim*60000});
- ev=null;$('ntext').value='';$('split').dataset.v='text';save();show()});
-$('name').addEventListener('input',e=>{S.name=e.target.value;save()});
-$('qs').addEventListener('input',e=>{const n=+e.target.dataset.n;if(n){S.ans[n]=e.target.value;S.cur=n;nav();save()}});
-$('qs').addEventListener('focusin',e=>{const n=+e.target.dataset.n;if(n&&n!==S.cur){S.cur=n;nav()}});
-$('qs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.gap')&&S.cur<N)go(S.cur+1)});
-$('qs').addEventListener('click',e=>{const f=e.target.closest('[data-f]'),v=e.target.closest('[data-ev]');
- if(f){const n=f.dataset.f;S.flag[n]=!S.flag[n];f.setAttribute('aria-pressed',S.flag[n]);nav();save()}
- if(v){ev=S.cur=+v.dataset.ev;$('split').dataset.v='text';drawText();nav();document.querySelector('mark.ev')?.scrollIntoView({block:'center'})}});
-$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,b.classList.contains('num'))});
-$('prev').onclick=()=>go(S.cur-1);$('next').onclick=()=>go(S.cur+1);
-$('tabs').addEventListener('click',e=>{if(e.target.dataset.v){$('split').dataset.v=e.target.dataset.v;nav()}});
-$('size').onclick=()=>{S.size=(S.size+1)%3;document.documentElement.style.setProperty('--fs',[17,20,23][S.size]+'px');save()};
-const notes=o=>{$('notes').hidden=!o;$('nbtn').setAttribute('aria-pressed',o);if(o)$('ntext').focus()};
-$('nbtn').onclick=()=>notes($('notes').hidden);$('nclose').onclick=()=>notes(false);
-$('ntext').addEventListener('input',e=>{S.notes=e.target.value;save()});
-$('fin').onclick=()=>{if(over()){S.view='res';save();return show()}
- const skip=Q.filter(q=>!has(q)).map(q=>q.n),fl=Q.filter(q=>S.flag[q.n]).map(q=>q.n);
- $('dt').textContent=(skip.length?`Без ответа: ${skip.join(', ')}. `:'Все ответы заполнены. ')+(fl.length?`Отмечены для проверки: ${fl.join(', ')}. `:'')+'После завершения ответы изменить нельзя.';$('dlg').showModal()};
-$('yes').onclick=finish;$('no').onclick=()=>$('dlg').close();
-$('rev').onclick=()=>{S.view='review';S.cur=(Q.find(q=>!right(q))||Q[0]).n;ev=Q[S.cur-1].ev.length?S.cur:null;$('split').dataset.v='qs';save();show();$('b'+S.cur).scrollIntoView({block:'nearest'})};
-$('again').onclick=()=>{const{name,size}=S;S=Object.assign(fresh(),{name,size});$('name').value=name;save();show();scrollTo(0,0)};
-$('copy').onclick=async()=>{const t=report();try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопировано'}catch{$('copied').hidden=false;$('copied').value=t;$('copied').focus();$('copied').select()}};
-
-// маркер
-let sel=null;
-document.addEventListener('selectionchange',()=>{
- sel=null;const s=getSelection(),b=$('hl');
- if(S.view!=='test'||!s.rangeCount||s.isCollapsed){b.hidden=true;return}
- const r=s.getRangeAt(0),found=[];
- document.querySelectorAll('#text [data-p]').forEach(el=>{
-  if(!r.intersectsNode(el))return;
-  const pos=(node,off)=>{const x=document.createRange();x.selectNodeContents(el);x.setEnd(node,off);return x.toString().length};
-  const a=el.contains(r.startContainer)?pos(r.startContainer,r.startOffset):0,z=el.contains(r.endContainer)?pos(r.endContainer,r.endOffset):el.textContent.length;
-  if(z>a)found.push([el.dataset.p,a,z])});
- if(!found.length){b.hidden=true;return}
- sel=found;const box=r.getBoundingClientRect();b.hidden=false;
- b.style.left=Math.max(8,Math.min(innerWidth-120,box.left+box.width/2-50))+'px';
- b.style.top=(box.bottom+54<innerHeight?box.bottom+8:Math.max(8,box.top-52))+'px'});
-$('hl').addEventListener('pointerdown',e=>e.preventDefault());
-$('hl').onclick=()=>{(sel||[]).forEach(([k,a,z])=>{const m=[...(S.marks[k]||[]),[a,z]].sort((x,y)=>x[0]-y[0]),o=[];
- for(const[x,y]of m){const l=o[o.length-1];l&&x<=l[1]?l[1]=Math.max(l[1],y):o.push([x,y])}S.marks[k]=o});
- getSelection().removeAllRanges();$('hl').hidden=true;drawText();save()};
-$('text').addEventListener('click',e=>{const m=e.target.closest('mark');if(!m||over()||!getSelection().isCollapsed)return;
- const[k,i]=m.dataset.m.split(':');S.marks[k].splice(+i,1);drawText();save()});
-$('text').addEventListener('scroll',()=>$('hl').hidden=true);
-
-// ширина колонок
-let w=50;const width=v=>{w=Math.max(28,Math.min(72,v));$('split').style.setProperty('--w',w+'fr');$('split').style.setProperty('--v',100-w+'fr')};
-$('grip').addEventListener('pointerdown',e=>{e.preventDefault();$('grip').setPointerCapture(e.pointerId)});
-$('grip').addEventListener('pointermove',e=>{if($('grip').hasPointerCapture(e.pointerId)){const r=$('split').getBoundingClientRect();width((e.clientX-r.left)/r.width*100)}});
-$('grip').addEventListener('keydown',e=>{const d={ArrowLeft:-4,ArrowRight:4}[e.key];if(d){e.preventDefault();width(w+d)}});
-
-function boot(d){
- let old=d&&d.view?d:null;
- if(!old)try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(old&&old.view)S=Object.assign(fresh(),old);
- $('name').value=S.name;$('ntext').value=S.notes;show();
-}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-hot?.ready?hot.ready(boot):boot(hot?.data);
+];
+const O=['TRUE','FALSE','NOT GIVEN'];let n=0;
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Are the following statements true, false or not given according to the information in the passage above?</p>
+<ul><li><b>True</b> = the statement matches the information in the passage.</li><li><b>False</b> = the statement contradicts the information in the passage.</li><li><b>Not Given</b> = the information is not found in the passage.</li></ul>
+<ul class="st">${p.qs.map(q=>`<li><div class="s" id="s${q.n}"><b>${q.n}.</b><span>${q.q}</span></div><div class="o" role="radiogroup" aria-labelledby="s${q.n}">${O.map(o=>`<label><input type="radio" name="q${q.n}" value="${o}">${o}</label>`).join('')}</div></li>`).join('')}</ul>
+<h2>Answers</h2><p>Click below to reveal the answers.</p><button data-p="${i}" aria-expanded="false">Answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector(`[name=q${q.n}]:checked`)?.value;
+ if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.checked=false)}
+ if(open){const ok=p.qs.filter(q=>pick(q)===q.a).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.a}</b> <span class="${v===q.a?'y':'x'}">${v===q.a?'✓ Correct':v?'✗ Your answer: '+v:'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
 }
 </script></body></html>

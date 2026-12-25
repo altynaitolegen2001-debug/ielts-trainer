@@ -2,7 +2,7 @@
 
 Учебные тренажёры в формате компьютерного экзамена. Не связаны с организаторами IELTS.
 
-- `reading-01/`: Reading, 3 текста, 20 вопросов
+- `reading-01/`: Reading, 3 текста, 24 вопроса True / False / Not Given
 - `reading-02/`: Reading, 3 текста, 20 вопросов
 - `reading-03/`: Reading, The Crystal Palace, 8 вопросов True / False / Not Given
 - `reading-04/`: Reading, The First Ferris Wheel, 8 вопросов True / False / Not Given
