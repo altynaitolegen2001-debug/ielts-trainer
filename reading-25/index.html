@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 25</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+.hd{list-style:none;padding:14px 18px;margin:0 0 14px;border:1px solid var(--line);border-radius:8px}.hd li{display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:3px 0}
+.o label{padding-right:26px}
+input{accent-color:var(--act);width:20px;height:20px;margin:0}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "Tea in Three Countries",
+"cats": [
+"China",
+"Japan",
+"Britain"
+],
+"paras": [
+"According to an old story, tea was discovered in China almost 5,000 years ago, when some leaves fell into the emperor’s cup of hot water. Nobody knows if this is true, but the Chinese have certainly been drinking tea for longer than anyone else. They have hundreds of different kinds, and they usually drink them without milk or sugar. The cups are small, and the same leaves are often used several times. In fact, many people say that the second or third cup tastes better than the first.",
+"Monks who had studied in China brought tea home to Japan. There, preparing a cup of tea slowly turned into an art. In the tea ceremony, the host mixes green tea powder with hot water in a bowl, and every movement follows strict rules. It can take many years to master them all. Traditionally, the door of the tea room is so low that everybody has to bend down to go in, even the most important guests. Before they drink, the guests are usually given something sweet to eat, because the tea is rather bitter.",
+"Tea did not arrive in Britain until the 17th century, and at first only the rich could afford it. One reason for the high price was the tax, and so a large amount of tea was brought into the country secretly, often at night. In 1784, the government cut the tax, and soon factory workers were drinking tea as well as lords. Most British people like it with a little milk. And when something goes wrong, the first thing that many of them do is put the kettle on."
+],
+"vocab": [
+[
+"an emperor",
+"the ruler of a very large country or group of countries"
+],
+[
+"a monk",
+"a man who lives a religious life with other men"
+],
+[
+"to master",
+"to learn something so well that you can do it perfectly"
+],
+[
+"bitter",
+"with a strong taste that is not sweet, like black coffee"
+],
+[
+"a tax",
+"money that people must pay to the government"
+],
+[
+"a kettle",
+"a container that you use to boil water"
+]
+],
+"qs": [
+{
+"q": "Tea was once brought into the country illegally.",
+"a": "C",
+"ev": [
+"a large amount of tea was brought into the country secretly, often at night"
+],
+"notes": [
+"People did this because they did not want to pay the tax. It was against the law, so it was illegal.",
+"Tea was also brought to Japan, but the monks did this openly. The passage does not say that it was a secret."
+]
+},
+{
+"q": "People often make more than one drink with the same leaves.",
+"a": "A",
+"ev": [
+"the same leaves are often used several times"
+],
+"notes": [
+"“Several times” means more than two times.",
+"“The second or third cup” gives you the same information in the next sentence."
+]
+},
+{
+"q": "It takes a long time to learn how to make tea in the correct way.",
+"a": "B",
+"ev": [
+"It can take many years to master them all"
+],
+"notes": [
+"“Them” refers to the strict rules of the tea ceremony. “Master” is a verb here, and it means to learn something perfectly."
+]
+},
+{
+"q": "Drinking tea is connected with difficult moments.",
+"a": "C",
+"ev": [
+"when something goes wrong, the first thing that many of them do is put the kettle on"
+],
+"notes": [
+"“Go wrong” means that there is a problem.",
+"“Put the kettle on” means to boil water for tea. The passage does not use the word “tea” in this sentence, so you need to understand the expression."
+]
+}
+]
+}
+];
+const O=['A','B','C'];let n=0;
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Classify the information below as belonging to one of the following categories. Choose the correct letter, <b>A, B</b> or <b>C</b>. You may use any letter more than once.</p><ul class="hd">${p.cats.map((c,k)=>`<li><b>${O[k]}</b><span>${c}</span></li>`).join('')}</ul><p>The statements are not in the same order as the passage.</p>
+<ul class="st">${p.qs.map(q=>`<li><div class="s" id="s${q.n}"><b>${q.n}.</b><span>${q.q}</span></div><div class="o" role="radiogroup" aria-labelledby="s${q.n}">${O.map(o=>`<label><input type="radio" name="q${q.n}" value="${o}">${o}</label>`).join('')}</div></li>`).join('')}</ul>
+<h2>Vocabulary and Answers</h2><p>Click below for the vocabulary review and answers.</p><button data-p="${i}" aria-expanded="false">Vocabulary and answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector(`[name=q${q.n}]:checked`)?.value;
+ if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.checked=false)}
+ if(open){const ok=p.qs.filter(q=>pick(q)===q.a).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.a} &nbsp;${p.cats[O.indexOf(q.a)]}</b> <span class="${v===q.a?'y':'x'}">${v===q.a?'✓ Correct':v?'✗ Your answer: '+v:'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><h2>Vocab Builder</h2><ul>${p.vocab.map(([w,m])=>`<li><b>${w}</b>: ${m}</li>`).join('')}</ul></div><div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Vocabulary and answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>

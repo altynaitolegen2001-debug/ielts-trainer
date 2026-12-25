@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 24</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+.hd{list-style:none;padding:14px 18px;margin:0 0 14px;border:1px solid var(--line);border-radius:8px}.hd li{display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:3px 0}
+.o label{padding-right:26px}
+input{accent-color:var(--act);width:20px;height:20px;margin:0}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "Traditional Homes",
+"cats": [
+"Yurts",
+"Igloos",
+"Stilt houses"
+],
+"paras": [
+"For hundreds of years, the people of Central Asia moved from place to place with their animals, so they needed a home that could travel with them. The yurt was a clever solution. Its round wooden frame was covered with felt, a thick material made from sheep’s wool. A family could take the yurt down in an hour or two, put it on the backs of their camels and build it again somewhere else. At the top there was a round opening, which let in light and let out the smoke from the fire. In Kazakhstan, this part is called the shanyrak, and it is shown in the centre of the national emblem.",
+"Igloos were built in the far north of Canada and in parts of Greenland. Many people imagine that all the Inuit spent their whole lives in these houses of snow, but this is far from the truth. Only some groups built them, and only in the cold months. In summer, they lived in tents. Snow may seem a strange choice for a warm house. However, it is full of air, and air keeps the heat in. When it was minus 45 degrees outside, the temperature inside could be above zero, even if there was nothing to heat the igloo except the people themselves.",
+"In many parts of South-East Asia, it rains heavily for several months of the year. There, people built their houses on stilts, which are tall wooden poles. When the river rose, the water passed under the house and the family stayed dry. The poles also kept out snakes and other unwelcome guests. The walls and floors were often made of bamboo, with small gaps between the pieces, so the wind could cool the rooms. Nothing was wasted. In the shade under the floor, people kept their animals, stored their tools or simply had a rest."
+],
+"vocab": [
+[
+"a frame",
+"the main structure that gives something its shape"
+],
+[
+"far from the truth",
+"completely wrong"
+],
+[
+"a pole",
+"a long, thin piece of wood or metal"
+],
+[
+"a gap",
+"an empty space between two things"
+],
+[
+"unwelcome",
+"not wanted"
+],
+[
+"to store",
+"to keep something somewhere until you need it"
+]
+],
+"qs": [
+{
+"q": "A common belief about these homes is wrong.",
+"a": "B",
+"ev": [
+"Many people imagine that all the Inuit spent their whole lives in these houses of snow, but this is far from the truth"
+],
+"notes": [
+"“Many people imagine” matches “a common belief”.",
+"“Far from the truth” is an idiomatic expression. It means completely wrong."
+]
+},
+{
+"q": "It was easy to move these homes to another place.",
+"a": "A",
+"ev": [
+"put it on the backs of their camels and build it again somewhere else"
+],
+"notes": [
+"“It” refers to the yurt. “Somewhere else” means in another place.",
+"The Inuit also changed their homes in summer, but they did not take the igloo with them. They lived in tents."
+]
+},
+{
+"q": "There was a useful area below the rooms.",
+"a": "C",
+"ev": [
+"In the shade under the floor, people kept their animals, stored their tools or simply had a rest"
+],
+"notes": [
+"“Under the floor” means below the rooms. The sentence gives three ways in which people used this area.",
+"“Nothing was wasted” also helps you. It means that every part was useful."
+]
+},
+{
+"q": "The home was covered with a material that came from farm animals.",
+"a": "A",
+"ev": [
+"covered with felt, a thick material made from sheep’s wool"
+],
+"notes": [
+"Sheep are farm animals, and wool comes from sheep.",
+"If you do not know the word “felt”, read on. The passage explains it after the comma. Here it is a noun, not the past form of “feel”.",
+"Be careful: animals are also mentioned in the text about stilt houses, but there they lived under the house."
+]
+}
+]
+}
+];
+const O=['A','B','C'];let n=0;
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Classify the information below as belonging to one of the following categories. Choose the correct letter, <b>A, B</b> or <b>C</b>. You may use any letter more than once.</p><ul class="hd">${p.cats.map((c,k)=>`<li><b>${O[k]}</b><span>${c}</span></li>`).join('')}</ul><p>The statements are not in the same order as the passage.</p>
+<ul class="st">${p.qs.map(q=>`<li><div class="s" id="s${q.n}"><b>${q.n}.</b><span>${q.q}</span></div><div class="o" role="radiogroup" aria-labelledby="s${q.n}">${O.map(o=>`<label><input type="radio" name="q${q.n}" value="${o}">${o}</label>`).join('')}</div></li>`).join('')}</ul>
+<h2>Vocabulary and Answers</h2><p>Click below for the vocabulary review and answers.</p><button data-p="${i}" aria-expanded="false">Vocabulary and answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector(`[name=q${q.n}]:checked`)?.value;
+ if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.checked=false)}
+ if(open){const ok=p.qs.filter(q=>pick(q)===q.a).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.a} &nbsp;${p.cats[O.indexOf(q.a)]}</b> <span class="${v===q.a?'y':'x'}">${v===q.a?'✓ Correct':v?'✗ Your answer: '+v:'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><h2>Vocab Builder</h2><ul>${p.vocab.map(([w,m])=>`<li><b>${w}</b>: ${m}</li>`).join('')}</ul></div><div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Vocabulary and answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>
