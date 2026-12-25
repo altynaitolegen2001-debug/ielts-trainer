@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 10</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+input{font:inherit;font-weight:600;color:inherit;background:var(--bg);width:min(220px,100%);min-height:40px;padding:4px 10px;margin:2px;border:1px solid var(--act);border-radius:6px}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "City Foxes",
+"paras": [
+"Foxes have lived in British cities for many years, and today they are a familiar sight on quiet streets after dark. They come for the easy life. In the countryside, nearly all of a fox’s food is meat, but in town about half of its diet consists of household waste, which it finds in plastic bags and open bins. A fox that finds more than it can eat does not leave the rest behind. It buries it, often in somebody’s flower bed, and comes back for it when food is hard to find. Gardens also offer shelter. The home of a fox is called an earth, and in cities it is commonly located beneath a shed. The cubs are born there in March, and a month later they come out to play.",
+"Not everybody is fond of these neighbours. January is the start of the breeding season, and people are often woken by terrible screams. They may think that an animal is in pain, but it is only a female calling for a mate. Owners of small pets have a better reason to worry. Rabbits should be kept in a strong cage at night, because thin wire will not stop a hungry fox. Cats, on the other hand, are seldom attacked, since most of them are able to look after themselves. In fact, city life is far more dangerous for the foxes. On average, they survive for no more than three years, and the most common cause of death is road accidents. This may seem surprising for an animal that is famous for being clever. Its reputation has even given English a verb: “to outfox” somebody means to beat them by being smarter than they are."
+],
+"qs": [
+{
+"q": "In cities, about half of the food that foxes eat is ___.",
+"show": "(HOUSEHOLD) WASTE",
+"ok": [
+"waste",
+"household waste"
+],
+"ev": [
+"in town about half of its diet consists of household waste"
+],
+"notes": [
+"Your diet is the food that you usually eat. “Consist of” means to be made of something.",
+"“Meat” is wrong because this is the main food of foxes in the countryside. “But” shows the difference between the two places.",
+"The brackets show that this word is optional. Do not write brackets in your own answer."
+]
+},
+{
+"q": "When a fox has too much food, it ___ what is left.",
+"show": "BURIES",
+"ok": [
+"buries"
+],
+"ev": [
+"It buries it, often in somebody’s flower bed"
+],
+"notes": [
+"“To bury” means to put something in a hole in the ground and cover it. The words “flower bed” help you guess the meaning.",
+"After “it” you need a verb with -s. Copy the word exactly as it is in the passage: “buries”, not “bury”."
+]
+},
+{
+"q": "Foxes in cities often make their homes under a ___.",
+"show": "SHED",
+"ok": [
+"shed",
+"garden shed"
+],
+"ev": [
+"in cities it is commonly located beneath a shed"
+],
+"notes": [
+"“Beneath” means under, and “commonly” means often.",
+"A shed is a small building in a garden where people keep tools."
+]
+},
+{
+"q": "The noise that wakes people in January is made by a ___ that is looking for a partner.",
+"show": "FEMALE (FOX)",
+"ok": [
+"female",
+"female fox"
+],
+"ev": [
+"it is only a female calling for a mate"
+],
+"notes": [
+"“A mate” is the partner of an animal. The noise is the “terrible screams” in the sentence before.",
+"After “a” you need a singular noun. You can add “fox”, because it is clear from the passage."
+]
+},
+{
+"q": "It is unusual for foxes to attack ___.",
+"show": "CATS",
+"ok": [
+"cats"
+],
+"ev": [
+"Cats, on the other hand, are seldom attacked"
+],
+"notes": [
+"“Seldom” means not often, so it is unusual.",
+"“Rabbits” is wrong because rabbits are in danger. “On the other hand” shows that cats are different from rabbits."
+]
+},
+{
+"q": "The main reason why foxes die in cities is ___.",
+"show": "ROAD ACCIDENTS",
+"ok": [
+"road accidents"
+],
+"ev": [
+"the most common cause of death is road accidents"
+],
+"notes": [
+"“The most common cause” and “the main reason” have the same meaning. “Death” is the noun from the verb “die”.",
+"You need both words here, because “road” tells us what kind of accidents they are."
+]
+}
+],
+"vocab": [
+[
+"a familiar sight",
+"something that you often see"
+],
+[
+"shelter",
+"a safe place that protects you from bad weather or danger"
+],
+[
+"beneath",
+"under"
+],
+[
+"a cub",
+"a young fox, bear or lion"
+],
+[
+"to be fond of",
+"to like"
+],
+[
+"seldom",
+"not often"
+],
+[
+"to look after yourself",
+"to stay safe without help"
+],
+[
+"to outfox",
+"to beat someone by being smarter than they are"
+]
+]
+}
+];
+let n=0;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().replace(/(\d)[, ](?=\d{3})/g,'$1').replace(/[.,;:!?()"“”]/g,' ').replace(/\s+/g,' ').trim();
+const long=s=>norm(s).split(' ').filter(w=>w&&!/^\d+$/.test(w)).length>2;
+const right=(q,v)=>!long(v)&&q.ok.includes(norm(v).replace(/^(a|an|the) /,''));
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Complete the sentences below. Use <b>no more than two words and/or a number</b> from the passage for each answer.</p>
+<ul class="st">${p.qs.map(q=>`<li><div class="s" id="s${q.n}"><b>${q.n}.</b><span>${q.q.replace('___',`<input type="text" id="q${q.n}" aria-label="Answer ${q.n}" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`)}</span></div></li>`).join('')}</ul>
+<h2>Vocabulary and Answers</h2><p>Click below for the vocabulary review and answers.</p><button data-p="${i}" aria-expanded="false">Vocabulary and answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector('#q'+q.n).value.trim();
+ if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.value='')}
+ if(open){const ok=p.qs.filter(q=>right(q,pick(q))).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.show}</b> <span class="${right(q,v)?'y':'x'}">${right(q,v)?'✓ Correct':v?'✗ Your answer: '+esc(v)+(long(v)?' (too many words)':''):'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><h2>Vocab Builder</h2><ul>${p.vocab.map(([w,m])=>`<li><b>${w}</b>: ${m}</li>`).join('')}</ul></div><div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Vocabulary and answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>

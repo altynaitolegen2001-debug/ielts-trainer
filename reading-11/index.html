@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reading Trainer 11</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122a);--ink:light-dark(#1d1838,#efedfa);--line:light-dark(#d3cfe3,#3d3760);--act:light-dark(#4a36a8,#b9abff);--on:light-dark(#fff,#15122a);--tint:light-dark(#efecfa,#231e42);--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3202c,#ff9a9a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 16px}h2{font-size:21px;margin:32px 0 6px}
+section+section{margin-top:56px;padding-top:40px;border-top:2px solid var(--line)}
+p{margin:0 0 14px}ul{margin:0;padding-left:22px}
+.st{list-style:none;padding:0;margin:20px 0 0}.st>li{padding:14px 0;border-top:1px solid var(--line)}
+.s{display:flex;gap:10px}.s b{min-width:1.6em}
+.o{display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 1.9em}
+.o label{display:flex;gap:8px;align-items:center;min-height:44px;padding:4px 10px 4px 0;cursor:pointer}
+input{font:inherit;font-weight:600;color:inherit;background:var(--bg);width:min(220px,100%);min-height:40px;padding:4px 10px;margin:2px;border:1px solid var(--act);border-radius:6px}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:1px solid var(--act);border-radius:6px;background:var(--act);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ans{margin:20px 0 0;padding:4px 18px 18px;background:var(--tint);border-radius:8px}
+.ans>div{margin-top:18px}.ans ul{margin-top:4px;padding-left:40px}.ans li{margin-top:4px}
+.y{color:var(--ok)}.x{color:var(--bad)}.sc{font-weight:700;font-size:19px;margin:16px 0 0}
+</style></head><body><main></main>
+<script>
+{
+const P=[
+{
+"title": "Clever Crows",
+"paras": [
+"Crows have never been popular. For centuries, farmers have put up scarecrows to keep them away from their crops, and in horror films these black birds are a sign that something terrible is about to happen. Scientists, however, have a very different view of them. In a famous experiment at a university in Seattle, researchers put on a caveman mask before they caught seven crows. The birds were soon set free, but they did not forget. Every time somebody walked across the campus in the same mask, crows dived at them and called angrily. Years later, the mask still upsets the birds, although most of them had not even been born when the experiment took place. They have learned about the danger from other crows.",
+"Crows are skilled with their beaks too. On the islands of New Caledonia, they turn twigs into hooks, which they use to pull insects out of holes in trees. In other parts of the world, crows drop nuts onto a hard road in order to crack the shells. They even seem to hold funerals. When a crow notices a dead member of its group, it calls loudly and others gather around. It is tempting to believe that they are sad, but researchers think that the birds are warning each other to avoid the place. Strangely, the best-known English idiom about crows has nothing to do with their intelligence. “As the crow flies” is simply a way to talk about distance. If a town is ten kilometres away as the crow flies, this is the distance in a straight line. By road, the journey may be much longer."
+],
+"qs": [
+{
+"q": "Farmers use ___ to protect their crops from crows.",
+"show": "SCARECROWS",
+"ok": [
+"scarecrows"
+],
+"ev": [
+"farmers have put up scarecrows to keep them away from their crops"
+],
+"notes": [
+"“To keep something away from the crops” and “to protect the crops from something” have the same meaning here.",
+"If you do not know the word “scarecrow”, look at its two parts: “scare” (to frighten) and “crow”. Use the plural, as in the passage."
+]
+},
+{
+"q": "The crows in Seattle attacked people who were wearing a ___.",
+"show": "(CAVEMAN) MASK",
+"ok": [
+"mask",
+"caveman mask"
+],
+"ev": [
+"Every time somebody walked across the campus in the same mask, crows dived at them"
+],
+"notes": [
+"“In a mask” means wearing a mask. “Dive at somebody” means to fly down quickly towards them.",
+"The words “the same mask” send you back to the sentence about the caveman mask.",
+"The brackets show that this word is optional. Do not write brackets in your own answer."
+]
+},
+{
+"q": "Younger birds know that the mask is dangerous because they have learned this from ___.",
+"show": "OTHER CROWS",
+"ok": [
+"other crows"
+],
+"ev": [
+"They have learned about the danger from other crows"
+],
+"notes": [
+"“Most of them had not even been born” tells us that these birds are young. They did not see the experiment themselves.",
+"You need both words. “Crows” alone does not make it clear that some birds teach the others."
+]
+},
+{
+"q": "In New Caledonia, crows make ___ out of twigs in order to get food.",
+"show": "HOOKS",
+"ok": [
+"hooks"
+],
+"ev": [
+"they turn twigs into hooks"
+],
+"notes": [
+"“Turn A into B” means to make B out of A. A twig is a very small, thin branch of a tree.",
+"The food in this sentence is the insects. Read to the end of the sentence to understand why the birds need the hooks."
+]
+},
+{
+"q": "Crows drop nuts onto roads because they want to break the ___.",
+"show": "SHELLS",
+"ok": [
+"shells",
+"nut shells"
+],
+"ev": [
+"crows drop nuts onto a hard road in order to crack the shells"
+],
+"notes": [
+"“Crack” means to break something hard. “In order to” gives the reason, like “because they want to”.",
+"“Nuts” is wrong because this word is already in the sentence. The birds want to open the shell and eat what is inside."
+]
+},
+{
+"q": "The idiom “as the crow flies” describes a distance that is measured in a ___.",
+"show": "STRAIGHT LINE",
+"ok": [
+"straight line"
+],
+"ev": [
+"this is the distance in a straight line"
+],
+"notes": [
+"The idiom means the shortest distance between two places. The last sentence helps you: by road, the journey may be longer.",
+"You need both words, because a line can also go left and right."
+]
+}
+],
+"vocab": [
+[
+"a scarecrow",
+"a figure like a person that farmers put in a field to frighten birds"
+],
+[
+"crops",
+"plants that farmers grow for food"
+],
+[
+"to set free",
+"to let a person or an animal go"
+],
+[
+"to upset",
+"to make someone sad, worried or angry"
+],
+[
+"a twig",
+"a very small, thin branch"
+],
+[
+"to crack",
+"to break something hard"
+],
+[
+"to have nothing to do with",
+"to have no connection with"
+],
+[
+"as the crow flies",
+"(idiom) in a straight line"
+]
+]
+}
+];
+let n=0;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().replace(/(\d)[, ](?=\d{3})/g,'$1').replace(/[.,;:!?()"“”]/g,' ').replace(/\s+/g,' ').trim();
+const long=s=>norm(s).split(' ').filter(w=>w&&!/^\d+$/.test(w)).length>2;
+const right=(q,v)=>!long(v)&&q.ok.includes(norm(v).replace(/^(a|an|the) /,''));
+P.forEach(p=>p.qs.forEach(q=>q.n=++n));
+document.querySelector('main').innerHTML=P.map((p,i)=>`<section id="p${i}"><h1>${p.title}</h1>${p.paras.map(t=>`<p>${t}</p>`).join('')}
+<h2>Questions ${p.qs[0].n}–${p.qs.at(-1).n}</h2><p>Complete the sentences below. Use <b>no more than two words and/or a number</b> from the passage for each answer.</p>
+<ul class="st">${p.qs.map(q=>`<li><div class="s" id="s${q.n}"><b>${q.n}.</b><span>${q.q.replace('___',`<input type="text" id="q${q.n}" aria-label="Answer ${q.n}" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`)}</span></div></li>`).join('')}</ul>
+<h2>Vocabulary and Answers</h2><p>Click below for the vocabulary review and answers.</p><button data-p="${i}" aria-expanded="false">Vocabulary and answers</button><div class="ans" hidden></div></section>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const p=P[b.dataset.p],s=b.closest('section'),box=s.querySelector('.ans'),open=box.hidden,main=s.querySelector('button[aria-expanded]');
+ const pick=q=>s.querySelector('#q'+q.n).value.trim();
+ if(b.dataset.again){s.querySelectorAll('input').forEach(i=>i.value='')}
+ if(open){const ok=p.qs.filter(q=>right(q,pick(q))).length;
+  box.innerHTML=`<p class="sc">Your score: ${ok} / ${p.qs.length}</p>`+p.qs.map(q=>{const v=pick(q);return `<div><b>${q.n}. ${q.show}</b> <span class="${right(q,v)?'y':'x'}">${right(q,v)?'✓ Correct':v?'✗ Your answer: '+esc(v)+(long(v)?' (too many words)':''):'No answer'}</span><ul>${q.ev.length?`<li>${q.ev.map(t=>`“${t}”`).join(' … ')}</li>`:''}${q.notes.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')+`<div><h2>Vocab Builder</h2><ul>${p.vocab.map(([w,m])=>`<li><b>${w}</b>: ${m}</li>`).join('')}</ul></div><div><button class="alt" data-p="${b.dataset.p}" data-again="1">Try again</button></div>`}
+ box.hidden=!open;s.querySelectorAll('input').forEach(i=>i.disabled=open);main.textContent=open?'Hide answers':'Vocabulary and answers';main.setAttribute('aria-expanded',open);
+ if(b.dataset.again)s.querySelector('.st').scrollIntoView()});
+}
+</script></body></html>
