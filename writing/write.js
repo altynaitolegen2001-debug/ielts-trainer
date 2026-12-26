@@ -1,10 +1,10 @@
 // Страница «Write»: план, текст, чек-лист, образец после сдачи. Всё хранится только в браузере ученика.
 import {$,$$,words,store} from './app.js';
-// cfg: {key, tasks:[{q,m,plan?}], fields, checks, min (сколько нужно), gate (с какого числа слов открыт образец), exam? (своя подсказка о словах)}
+// cfg: {key, tasks:[{q,m,plan?,fig? (график)}], fields, checks, min (сколько нужно), gate (с какого числа слов открыт образец), exam? (своя подсказка о словах)}
 export function writer({key:K,tasks:T,fields:F,checks:C,min,gate,exam}){
   let k=0,d;const key=()=>`${K}-${k}`,save=()=>store.set(key(),d);
   const need=exam||`This task needs at least ${min}.`;
-  function load(){d={text:'',plan:[],ch:[],done:false,...store.get(key())};$('#q').textContent=T[k].q;$('#err').textContent='';
+  function load(){d={text:'',plan:[],ch:[],done:false,...store.get(key())};$('#q').textContent=T[k].q;if($('#fig'))$('#fig').innerHTML=T[k].fig;$('#err').textContent='';
     $('#plan').innerHTML=F.map(f=>`<label class="f">${f}<input type="text" lang="en" maxlength="200" autocomplete="off"></label>`).join('');
     $$('#plan input').forEach((e,i)=>{e.value=d.plan[i]||'';e.oninput=()=>{d.plan[i]=e.value;save()}});
     $('#ch').innerHTML=C.map(c=>`<label class="o"><input type="checkbox"><span>${c}</span></label>`).join('');

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 6. Line Graph. Language for Line Graphs</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Language for Line Graphs</h1>
+<p>You need words for three directions: up, down and no change.</p>
+<div class="wrap"><table><tr><th>Direction</th><th>Verb (past)</th><th>Noun</th></tr>
+<tr><td><b>Up</b></td><td>rose, increased, grew</td><td>a rise, an increase</td></tr>
+<tr><td><b>Down</b></td><td>fell, decreased, dropped</td><td>a fall, a decrease, a drop</td></tr>
+<tr><td><b>No change</b></td><td>remained stable, did not change</td><td>no change</td></tr>
+<tr><td><b>Highest point</b></td><td>reached a peak of 60%</td><td>a peak</td></tr></table></div>
+<h2>How big was the change?</h2>
+<div class="wrap"><table><tr><th>Change</th><th>Verb + adverb</th><th>Adjective + noun</th></tr>
+<tr><td>small</td><td>rose <b>slightly</b></td><td>a <b>slight</b> rise</td></tr>
+<tr><td>the same speed all the time</td><td>fell <b>steadily</b></td><td>a <b>steady</b> fall</td></tr>
+<tr><td>big and fast</td><td>increased <b>sharply</b></td><td>a <b>sharp</b> increase</td></tr></table></div>
+<p>Two ways to say the same thing: <em>The price <b>rose sharply</b>.</em> = <em>There was <b>a sharp rise in</b> the price.</em></p>
+<h2>Small words with numbers</h2>
+<ul><li>rose <b>from</b> 20 <b>to</b> 50</li><li>rose <b>by</b> 30 (50 − 20 = 30)</li><li>started <b>at</b> 20, remained stable <b>at</b> 50</li><li>reached a peak <b>of</b> 50</li><li>a rise <b>in</b> the number of students</li></ul>
+<h2>Be careful</h2>
+<ul><li><span class="x">rised, falled</span> → <b class="y">rose, fell</b>.</li><li><span class="x">The number of cars were</span> → <b class="y">The number of cars was</b>. The subject is <em>number</em>.</li><li><span class="x">increased sharp</span> → <b class="y">increased sharply</b>.</li><li><span class="x">Television fell.</span> → <b class="y">The figure for television fell.</b> The number falls, not the television.</li></ul>
+<h2>Exercise 1. Choose the word</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Write it in another way</h2><p>Write one sentence. Use the words in brackets.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'gap',[
+{q:'The number of visitors ___ from 200 to 900 in one year.',opts:['rose slightly','rose sharply','remained stable'],a:1,why:'From 200 to 900 in one year is a big and fast change.'},
+{q:'Sales fell ___ 50 to 30 cars a week.',opts:['from','by','at'],a:0,why:'Use <em>from … to …</em> for the start and the end.'},
+{q:'Between 2010 and 2015, the figure ___ at about 40%.',opts:['grew','reached','remained stable'],a:2,why:'There was no change, and we say <em>stable <b>at</b> 40%</em>.'},
+{q:'There was a ___ in the number of students.',opts:['rose sharply','sharp rise','sharply rise'],a:1,why:'After <em>a</em> we need an adjective and a noun: <em>a sharp rise</em>.'},
+{q:'The temperature reached a peak ___ 35 degrees in July.',opts:['by','from','of'],a:2,why:'The phrase is <em>a peak of</em> + number.'},
+{q:'The number of tourists fell ___ 100, from 500 to 400.',opts:['by','to','at'],a:0,why:'<em>By</em> shows the difference: 500 − 400 = 100.'}]);
+exercise($('#b'),'join',[
+{q:'The number of cyclists rose. The number of drivers fell. <b>(while)</b>',ok:['The number of cyclists rose, while the number of drivers fell.','The number of cyclists rose while the number of drivers fell.','While the number of cyclists rose, the number of drivers fell.','The number of drivers fell, while the number of cyclists rose.','The number of drivers fell while the number of cyclists rose.','While the number of drivers fell, the number of cyclists rose.'],why:'<em>While</em> shows two different changes in one sentence.'},
+{q:'There was a sharp rise in the price. <b>(rose sharply)</b>',ok:['The price rose sharply.'],why:'Adjective + noun becomes verb + adverb.'},
+{q:'The number of readers fell slightly. <b>(There was)</b>',ok:['There was a slight fall in the number of readers.','There was a slight decrease in the number of readers.','There was a slight drop in the number of readers.'],why:'Verb + adverb becomes adjective + noun. Do not forget <em>in</em>.'},
+{q:'Sales fell in March. They rose again in April. <b>(but)</b>',ok:['Sales fell in March, but they rose again in April.','Sales fell in March but they rose again in April.','Sales fell in March, but rose again in April.','Sales fell in March but rose again in April.'],why:'The second change is different from the first one.'},
+{q:'The figure reached 70% in 2015. This was the highest point. <b>(which)</b>',ok:['The figure reached 70% in 2015, which was the highest point.','The figure reached 70% in 2015 which was the highest point.'],why:'<em>Which</em> takes the place of <em>this</em>. Put a comma before it.'}]);
+</script></body></html>

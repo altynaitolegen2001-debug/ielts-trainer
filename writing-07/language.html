@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 7. Bar Chart, Pie Chart and Table. Language for Comparing</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Language for Comparing</h1>
+<p>These phrases help you to compare numbers in different ways.</p>
+<div class="wrap"><table><tr><th>What you want to say</th><th>Phrase</th></tr>
+<tr><td>Number one</td><td><b>the most popular</b> sport, <b>the highest</b> figure</td></tr>
+<tr><td>The last one</td><td><b>the least popular</b> sport, <b>the lowest</b> figure</td></tr>
+<tr><td>× 2, × 3</td><td><b>twice as many</b> students <b>as</b> …<br><b>three times as high as</b> …</td></tr>
+<tr><td>Two groups in one sentence</td><td>60% of men, <b>compared with</b> 20% of women<br>Men prefer football, <b>while</b> women prefer tennis.</td></tr>
+<tr><td>A small or a big difference</td><td><b>slightly</b> higher than …<br><b>much</b> higher than …</td></tr>
+<tr><td>No difference</td><td><b>the same</b> number of … <b>as</b> …<br>The figures are <b>equal</b>.</td></tr></table></div>
+<h2>Number, amount or percentage?</h2>
+<div class="wrap"><table><tr><th>Word</th><th>Use it with</th><th>Example</th></tr>
+<tr><td><b>the number of</b></td><td>things that you can count</td><td>the number of cars</td></tr>
+<tr><td><b>the amount of</b></td><td>things that you cannot count</td><td>the amount of water</td></tr>
+<tr><td><b>the percentage of</b></td><td>a part of 100</td><td>the percentage of women</td></tr></table></div>
+<h2>Be careful</h2>
+<ul><li><span class="x">more higher</span> → <b class="y">higher</b>, <b class="y">much higher</b>.</li><li><span class="x">twice more students than</span> → <b class="y">twice as many students as</b>.</li><li><span class="x">The percentage of women are</span> → <b class="y">The percentage of women is</b>.</li><li><span class="x">Compare with men, women</span> → <b class="y">Compared with men, women</b>.</li></ul>
+<h2>Exercise 1. Choose the word</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Compare in one sentence</h2><p>Write one sentence. Use the words in brackets.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'gap',[
+{q:'Tea is ___ drink in this country.',opts:['the most popular','more popular','most popular'],a:0,why:'For number one in a group, use <em>the most</em>.'},
+{q:'The laptop costs twice ___ the phone.',opts:['more as','as many as','as much as'],a:2,why:'We cannot count money without a word like “dollars”, so we use <em>as much as</em>.'},
+{q:'Boys read for three hours a week, ___ girls read for five.',opts:['because','while','so'],a:1,why:'<em>While</em> compares two groups.'},
+{q:'25% of the students, or ___, walk to school.',opts:['half','a third','a quarter'],a:2,why:'100 : 4 = 25.'},
+{q:'The ___ of tourists in the city is 40,000 a year.',opts:['number','amount','percentage'],a:0,why:'We can count tourists, and 40,000 is not a part of 100.'},
+{q:'70% of adults have a car, ___ 30% of students.',opts:['compare to','compared with','than'],a:1,why:'<em>Compared with</em> puts the second number next to the first one.'}]);
+exercise($('#b'),'join',[
+{q:'The north is cold. The south is warm. <b>(while)</b>',ok:['The north is cold, while the south is warm.','The north is cold while the south is warm.','While the north is cold, the south is warm.','The south is warm, while the north is cold.','The south is warm while the north is cold.','While the south is warm, the north is cold.'],why:'<em>While</em> shows the difference between two places.'},
+{q:'Ann works 40 hours. Tom works 20 hours. <b>(twice as many hours as)</b>',ok:['Ann works twice as many hours as Tom.','Ann works twice as many hours as Tom does.'],why:'20 × 2 = 40. Hours can be counted, so use <em>many</em>.'},
+{q:'The train is fast. The plane is faster. <b>(than)</b>',ok:['The plane is faster than the train.','The plane is faster than the train is.'],why:'Do not write <em>more faster</em>.'},
+{q:'The bus costs 2 dollars. The taxi costs 10 dollars. <b>(five times as much as)</b>',ok:['The taxi costs five times as much as the bus.','The taxi costs five times as much as the bus does.'],why:'2 × 5 = 10. The bigger number comes first.'},
+{q:'Football is popular. No other sport is more popular. <b>(the most)</b>',ok:['Football is the most popular sport.'],why:'Nothing is higher, so football is <em>the most</em> popular.'}]);
+</script></body></html>
