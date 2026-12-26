@@ -4,3 +4,7 @@ audio{display:block;width:100%;max-width:560px;margin:6px 0 14px}
 .task ul{margin:6px 0 8px}.task p{margin:0}
 .big{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;min-width:2.6em}
 .try{border-top:1px solid var(--line);padding:16px 0 0;margin:0 0 8px}.try h3{margin:0 0 4px}.try p{margin:0 0 8px}
+.voc{list-style:none;padding:0;margin:12px 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:28px}
+.voc li{border-top:1px solid var(--line);padding:10px 0;margin:0}.voc b{display:block;color:var(--act);font-size:18px}.voc span{display:block}.voc em{color:var(--soft)}
+.qa p{margin:0 0 6px}.qa .e{font-weight:600}.qa .c{margin:0 0 18px}
+#iv .n{font-weight:600;color:var(--soft)}#iv .qt{font-size:21px;font-weight:600;min-height:1.6em}

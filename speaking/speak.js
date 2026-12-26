@@ -34,3 +34,27 @@ export function speaker(cfg){
   $$('#tabs button').forEach((b,i)=>b.onclick=()=>{k=i;$$('#tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));$('#a').pause();load()});
   load();
 }
+// Part 1: вопросы экзаменатора подряд. Вопрос звучит, его текст открывается по кнопке, ответ идёт под таймер. Голос не записывается.
+// cfg: {key, short, long (секунды), sets:[[{q, a (mp3), m (образец)}]], sample:[mp3], checks}
+export function interview(cfg){
+  const {key:K,sets:S}=cfg;let k=0,i=-1,d,iv=0,now=0,run=0;const au=new Audio();
+  const save=()=>store.set(`${K}-${k}`,d),halt=()=>{clearInterval(iv);run++;au.pause()};
+  const list=()=>{const Q=S[k];$('#out').innerHTML=d.times.length===Q.length?`<h3>Your answers</h3><ul>${Q.map((x,j)=>{const s=d.times[j];return `<li>${x.q} <b>${s} sec.</b> <span class="soft">${s<cfg.short?'Too short. Add a reason or an example.':s>cfg.long?'A bit long for Part 1.':'Good length.'}</span></li>`}).join('')}</ul>`:'';
+    $('#res').hidden=!d.done;$('#m').innerHTML=Q.map(x=>`<p class="e">${x.q}</p><p class="c">${x.m}</p>`).join('');$('#a').src=cfg.sample[k]};
+  const idle=()=>{i=-1;$('#n').textContent=`${S[k].length} questions`;$('#qt').textContent='Press Start and listen to the first question.';$('#clock').textContent='0:00';$('#go').textContent=d.times.length?'Start again':'Start';$('#show').hidden=$('#rep').hidden=true};
+  const ask=()=>{halt();const me=run,x=S[k][i];now=0;$('#clock').textContent='0:00';$('#n').textContent=`Question ${i+1} of ${S[k].length}`;$('#qt').textContent='Listen …';$('#show').hidden=$('#rep').hidden=false;
+    $('#go').textContent=i<S[k].length-1?'Next question':'Finish';let on=false;
+    const talk=()=>{if(on||me!==run)return;on=true;if($('#qt').textContent==='Listen …')$('#qt').textContent='Speak now.';const t0=Date.now();iv=setInterval(()=>{now=Math.floor((Date.now()-t0)/1000);$('#clock').textContent=mmss(now)},200)};
+    au.src=x.a;au.onended=talk;const bad=()=>{if(me!==run)return;$('#qt').textContent=x.q;talk()};au.onerror=bad;au.play().catch(bad)};
+  function load(){halt();d={times:[],ch:[],done:false,...store.get(`${K}-${k}`)};idle();list();$('#err').textContent='';
+    $('#ch').innerHTML=cfg.checks.map(c=>`<label class="o"><input type="checkbox"><span>${c}</span></label>`).join('');
+    $$('#ch input').forEach((e,j)=>{e.checked=!!d.ch[j];e.onchange=()=>{d.ch[j]=e.checked;save()}})}
+  let got=[];
+  $('#go').onclick=()=>{$('#err').textContent='';if(i<0){got=[];i=0;return ask()}
+    got.push(now);if(++i<S[k].length)return ask();halt();d.times=got;save();idle();$('#qt').textContent='Well done. Look at your times below, then try the same questions again.';list()};
+  $('#show').onclick=()=>{$('#qt').textContent=S[k][i].q};
+  $('#rep').onclick=()=>{$('#show').hidden=false;au.onended=null;au.currentTime=0;au.play().catch(()=>{});if(!now)ask()};
+  $('#done').onclick=()=>{if(!d.times.length){$('#err').textContent='Answer all the questions first. Then the sample answers open.';return}d.done=true;save();list();$('#res').scrollIntoView()};
+  $$('#tabs button').forEach((b,j)=>b.onclick=()=>{k=j;$$('#tabs button').forEach((x,h)=>x.setAttribute('aria-pressed',h===j));$('#a').pause();load()});
+  load();
+}

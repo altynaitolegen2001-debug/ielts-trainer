@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="../speaking/style.css">
 </head><body><main>
 <h1>Practice</h1>
-<p>Four short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
 <div class="task"><p><b>Describe a classmate you like working with.</b></p><p>You should say:</p><ul><li>who this person is</li><li>when you started working together</li><li>what you do together</li></ul><p>and explain why you like working with this person.</p></div>
 <h2>1. Choose the best answer</h2><div id="a"></div>
 <h2>2. Put the talk in order</h2><p>Use the points on the card. Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
 <h2>3. Make it longer</h2><p>Each answer is too short. Choose the sentence that continues it best.</p><div id="c"></div>
-<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
 <h2>Now say it</h2><p>Close your eyes and tell the story from exercise 2 aloud in your own words.</p>
 </main>
 <script type="module">
@@ -24,9 +25,9 @@ exercise($('#a'),'choice',[
 {q:'You finished all four points after 35 seconds. What can you do?',opts:['Say “That’s all” and wait.','Add an example about the last point.','Start again from the beginning.'],a:1,why:'A short story or example is the easiest way to continue.'}]);
 exercise($('#b'),'order',{items:[
 'I’d like to talk about my classmate Madina, who sits next to me in biology.',
-'We started working together last autumn, when our teacher gave us a project about plants.',
+'We started working together last autumn, and we hit it off straight away.',
 'Now we do most projects together: she draws the pictures, and I write the text.',
-'The main reason I like working with her is that she’s very patient.',
+'The main reason I like working with her is that she’s very patient, so we never fall out.',
 'For example, once she explained the same diagram to me four times, and she never got angry.',
 'So that’s why I always ask her first when we have a new project.'],start:[3,1,5,0,4,2],
 why:['(who)','(when you started)','(what you do together)','(why)','(example)','(the end)']});
@@ -34,6 +35,11 @@ exercise($('#c'),'choice',[
 {q:'“We met at a chess club.”',opts:['Chess is a game for two people.','I lost our first game in five minutes, and he showed me my mistake.','We met there.'],a:1,why:'It continues the story with a detail about the two of you. The first sentence is about chess, not about your friend.'},
 {q:'“We usually go cycling together.”',opts:['Last Sunday, for example, we rode to the lake and had lunch there.','Cycling is good.','We go cycling, and we like cycling, and it is cycling.'],a:0,why:'A real example adds time. Repeating the same word does not.'},
 {q:'“I like her because she’s honest.”',opts:['She’s honest, so I like her.','Honest people are honest.','When I got a bad haircut, she was the only person who told me the truth.'],a:2,why:'The example shows what <em>honest</em> means in real life.'}]);
+exercise($('#e'),'choice',[
+{q:'“We became friends very quickly.”',opts:['We hit it off straight away.','We lost touch straight away.','We became good good friends.'],a:0,why:'<em>Lose touch</em> has the opposite meaning.'},
+{q:'“We like the same things.”',opts:['We like like the same things.','We see things in common.','We have a lot in common.'],a:2,why:'The verb is <em>have</em>: we <b>have</b> a lot in common.'},
+{q:'“Sometimes we don’t agree.”',opts:['Sometimes we aren’t agree.','We don’t always see eye to eye.','We don’t see each other’s eyes.'],a:1,why:'<em>We aren’t agree</em> is a grammar mistake: <em>agree</em> is a verb.'},
+{q:'“She listens to me when I’m sad.”',opts:['She’s a shoulder to cry on.','She cries on my shoulder.','She’s through thick and thin.'],a:0,why:'In the second sentence, she is the person who is sad. The third needs more words: <em>She’s been my friend through thick and thin</em>.'}]);
 exercise($('#d'),'choice',[
 {q:'My friend he is very easy-going.',opts:['My friend he','is very','easy-going'],a:0,why:'<b>My friend is</b> very easy-going. Do not say <em>he</em> after <em>my friend</em>.'},
 {q:'We know each other since 2020.',opts:['since 2020','each other','We know'],a:2,why:'<b>We’ve known</b> each other since 2020.'},
