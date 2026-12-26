@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 3. Part 2: Notes and a Clear Start. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Four short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p><b>Describe a classmate you like working with.</b></p><p>You should say:</p><ul><li>who this person is</li><li>when you started working together</li><li>what you do together</li></ul><p>and explain why you like working with this person.</p></div>
+<h2>1. Choose the best answer</h2><div id="a"></div>
+<h2>2. Put the talk in order</h2><p>Use the points on the card. Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Make it longer</h2><p>Each answer is too short. Choose the sentence that continues it best.</p><div id="c"></div>
+<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Close your eyes and tell the story from exercise 2 aloud in your own words.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[
+{q:'You have one minute. Which notes are the best?',opts:['Madina is my classmate and I like working with her because she is clever.','clever, nice, good, friendly, school','Madina, 9th grade / biology project / draws, I write / patient: explained cells'],a:2,why:'These notes have a few words for every point and an example at the end. The first notes are one long sentence. The second ones do not follow the card.'},
+{q:'Which start is the best?',opts:['I’d like to talk about my classmate Madina. We sit together in biology.','Hello. My topic is describe a classmate you like working with.','She is very good, and I like her very much.'],a:0,why:'It says who the person is and adds one fact. The second start reads the card. The third does not say who <em>she</em> is.'},
+{q:'You forgot an English word in the middle of your talk. What is the best thing to do?',opts:['Stop and think until you remember it.','Say it in Russian or Kazakh.','Explain it with other words and continue.'],a:2,why:'For example, if you forget “patient”, say “she never gets angry when I don’t understand”. The examiner wants to hear you speak, and explaining is a useful skill.'},
+{q:'You finished all four points after 35 seconds. What can you do?',opts:['Say “That’s all” and wait.','Add an example about the last point.','Start again from the beginning.'],a:1,why:'A short story or example is the easiest way to continue.'}]);
+exercise($('#b'),'order',{items:[
+'I’d like to talk about my classmate Madina, who sits next to me in biology.',
+'We started working together last autumn, when our teacher gave us a project about plants.',
+'Now we do most projects together: she draws the pictures, and I write the text.',
+'The main reason I like working with her is that she’s very patient.',
+'For example, once she explained the same diagram to me four times, and she never got angry.',
+'So that’s why I always ask her first when we have a new project.'],start:[3,1,5,0,4,2],
+why:['(who)','(when you started)','(what you do together)','(why)','(example)','(the end)']});
+exercise($('#c'),'choice',[
+{q:'“We met at a chess club.”',opts:['Chess is a game for two people.','I lost our first game in five minutes, and he showed me my mistake.','We met there.'],a:1,why:'It continues the story with a detail about the two of you. The first sentence is about chess, not about your friend.'},
+{q:'“We usually go cycling together.”',opts:['Last Sunday, for example, we rode to the lake and had lunch there.','Cycling is good.','We go cycling, and we like cycling, and it is cycling.'],a:0,why:'A real example adds time. Repeating the same word does not.'},
+{q:'“I like her because she’s honest.”',opts:['She’s honest, so I like her.','Honest people are honest.','When I got a bad haircut, she was the only person who told me the truth.'],a:2,why:'The example shows what <em>honest</em> means in real life.'}]);
+exercise($('#d'),'choice',[
+{q:'My friend he is very easy-going.',opts:['My friend he','is very','easy-going'],a:0,why:'<b>My friend is</b> very easy-going. Do not say <em>he</em> after <em>my friend</em>.'},
+{q:'We know each other since 2020.',opts:['since 2020','each other','We know'],a:2,why:'<b>We’ve known</b> each other since 2020.'},
+{q:'She always help me with English.',opts:['with English','always help','She'],a:1,why:'She always <b>helps</b> me with English.'},
+{q:'He is a person which makes me laugh.',opts:['makes me','He is a person','which'],a:2,why:'He is a person <b>who</b> makes me laugh.'},
+{q:'When we were children, we play football every day.',opts:['we play','When we were','every day'],a:0,why:'When we were children, we <b>played</b> football every day.'}]);
+</script></body></html>

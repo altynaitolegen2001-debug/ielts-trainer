@@ -1,0 +1,6 @@
+@import "../writing/style.css";
+audio{display:block;width:100%;max-width:560px;margin:6px 0 14px}
+.say{list-style:none;padding:0;margin:12px 0 0}.say li{border-top:1px solid var(--line);padding:12px 0 0;margin:0}.say p{margin:0;font-size:18px}.say i{font-style:normal;color:var(--act);font-weight:700;padding:0 3px}
+.task ul{margin:6px 0 8px}.task p{margin:0}
+.big{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;min-width:2.6em}
+.try{border-top:1px solid var(--line);padding:16px 0 0;margin:0 0 8px}.try h3{margin:0 0 4px}.try p{margin:0 0 8px}

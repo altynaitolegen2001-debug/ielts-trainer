@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 3. Part 2: Notes and a Clear Start. Language for Describing a Friend</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Language for Describing a Friend</h1>
+<p>Learn these phrases and use them with your own ideas.</p>
+<div class="wrap"><table><tr><th>What you want to do</th><th>Phrase</th></tr>
+<tr><td>Start</td><td><b>I’d like to talk about</b> my friend …<br><b>The person I’ve chosen is</b> …</td></tr>
+<tr><td>Say how you met</td><td><b>We met about</b> three <b>years ago</b> at …<br><b>We’ve known each other since</b> 2021.<br><b>We’ve known each other for</b> five years.</td></tr>
+<tr><td>Describe character</td><td><b>He’s the kind of person who</b> always helps.<br><b>She can be a bit</b> shy, but …</td></tr>
+<tr><td>Say what you do</td><td><b>We usually</b> go to …<br><b>We both like</b> football.</td></tr>
+<tr><td>Explain why</td><td><b>What I like most about her is that</b> …<br><b>The main reason is that</b> …</td></tr></table></div>
+<h2>Better words than “good” and “nice”</h2>
+<div class="wrap"><table><tr><th>Word</th><th>This person …</th></tr>
+<tr><td><b>reliable</b></td><td>does what they promise</td></tr><tr><td><b>honest</b></td><td>tells the truth</td></tr><tr><td><b>generous</b></td><td>likes to give and share</td></tr><tr><td><b>easy-going</b></td><td>is calm and does not worry much</td></tr><tr><td><b>outgoing</b></td><td>likes meeting new people</td></tr></table></div>
+<h2>Be careful</h2>
+<ul><li><span class="x">My friend she is funny</span> → <b class="y">My friend is funny</b>. Say <em>my friend</em> or <em>she</em>, not both.</li><li><span class="x">He has sixteen years</span> → <b class="y">He is sixteen</b>.</li><li><span class="x">I know him since 2021</span> → <b class="y">I’ve known him since 2021</b>.</li><li><span class="x">She help me</span> → <b class="y">She helps me</b>. Say the <em>-s</em> clearly.</li></ul>
+<h2>Pronunciation: pauses</h2>
+<p>Good speakers do not stop after every word. They say a group of words together and make a short pause between groups. Listen, then say each sentence aloud twice.</p>
+<ol class="say"><li><p>My best friend is a girl <i>/</i> who lives next door.</p><audio controls preload="none" src="one.mp3" aria-label="Sentence 1"></audio></li><li><p>We met <i>/</i> about five years ago <i>/</i> at a summer camp.</p><audio controls preload="none" src="two.mp3" aria-label="Sentence 2"></audio></li><li><p>We usually go to the park <i>/</i> or watch a film at home.</p><audio controls preload="none" src="three.mp3" aria-label="Sentence 3"></audio></li><li><p>What I like most about her <i>/</i> is that she always tells the truth.</p><audio controls preload="none" src="four.mp3" aria-label="Sentence 4"></audio></li><li><p>When I have a problem, <i>/</i> she’s the first person <i>/</i> I call.</p><audio controls preload="none" src="five.mp3" aria-label="Sentence 5"></audio></li></ol>
+<h2>Exercise 1. Choose the phrase</h2><div id="a"></div>
+<h2>Exercise 2. Join the sentences with “who”</h2><p>Write one sentence.</p><div id="b"></div>
+<h2>Exercise 3. Where is the pause?</h2><p>Say each version aloud. Which one sounds natural?</p><div id="c"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'gap',[
+{q:'___ my cousin Dana.',opts:['I’d like to talk about','I’d like talk about','I like to talk'],a:0,why:'<em>I’d like</em> + <em>to</em> + verb. <em>I like to talk</em> means that talking is your hobby.'},
+{q:'We’ve known each other ___ six years.',opts:['since','for','from'],a:1,why:'Use <em>for</em> with a period: for six years. Use <em>since</em> with the start: since 2020.'},
+{q:'He’s the kind of person ___ never gets angry.',opts:['which','what','who'],a:2,why:'Use <em>who</em> for people.'},
+{q:'She always gives her books to other students. She’s very ___.',opts:['generous','reliable','outgoing'],a:0,why:'A generous person likes to give and share.'},
+{q:'If he says he’ll come at five, he comes at five. He’s ___.',opts:['easy-going','reliable','honest'],a:1,why:'A reliable person does what they promise.'},
+{q:'___ about him is that he listens to me.',opts:['What I like most','The most I like','I like most what'],a:0,why:'Learn it as one phrase: <em>What I like most about him is that</em> …'}]);
+exercise($('#b'),'join',[
+{q:'I have a friend. She speaks three languages.',ok:['I have a friend who speaks three languages.'],why:'<em>Who</em> takes the place of <em>she</em>, so do not say both.'},
+{q:'He’s a person. He always tells the truth.',ok:['He’s a person who always tells the truth.','He is a person who always tells the truth.'],why:'One person = <em>tells</em>, with -s.'},
+{q:'Timur is the boy. He helped me on my first day.',ok:['Timur is the boy who helped me on my first day.'],why:'The past form does not change after <em>who</em>.'},
+{q:'I like people. They make me laugh.',ok:['I like people who make me laugh.'],why:'<em>People</em> is plural, so the verb is <em>make</em>, without -s.'}]);
+exercise($('#c'),'choice',[
+{q:'We met at school when we were seven.',opts:['We met at / school when we / were seven.','We met at school / when we were seven.','We / met / at / school / when / we / were / seven.'],a:1,why:'The pause is between two ideas: where you met and when you met.'},
+{q:'She’s the kind of person who helps everyone.',opts:['She’s the kind of person / who helps everyone.','She’s the / kind of person who / helps everyone.','She’s the kind / of / person who helps / everyone.'],a:0,why:'A short pause before <em>who</em> is natural.'},
+{q:'After school, we usually go to the park.',opts:['After / school we / usually go to the park.','After school we usually / go to / the park.','After school, / we usually go to the park.'],a:2,why:'In this sentence, the comma shows where to pause.'}]);
+</script></body></html>
