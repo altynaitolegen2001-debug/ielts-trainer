@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 4. Problem and Solution Essay. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Four short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. Build a paragraph</h2>
+<div class="task">In many countries, people throw away a lot of food. What are the causes of this problem? What can be done to solve it?</div>
+<p>This is the paragraph about solutions. Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="a"></div>
+<h2>2. Choose the best answer</h2><p>Think about causes and solutions.</p><div id="b"></div>
+<h2>3. Add the linking words</h2><p>These sentences make one paragraph. Choose the best phrase for each gap.</p>
+<div class="task">Many people in big cities feel lonely. What are the causes of this problem? What can be done to solve it?</div><div id="c"></div>
+<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'order',{items:[
+'The best way to solve this problem is to plan meals before going to the shop.',
+'If people write a list, they will buy only the food that they need.',
+'For example, my mother started to write a menu for the week, and now she throws away almost nothing.',
+'Another solution is for shops to sell old bread and fruit at a lower price in the evening.',
+'In this way, shops will not lose all their money, and people with a low income can buy cheap food.'],start:[2,4,1,3,0],
+why:['(first solution: plan meals)','(how it helps)','(example of a plan)','(second solution: shops)','(how the second solution helps)']});
+exercise($('#b'),'choice',[
+{q:'<b>Task:</b> Many children eat too many sweets. What are the causes? What can be done?<br>Which sentence is a <b>cause</b>?',opts:['Children who eat many sweets have problems with their teeth.','Sweets are cheap, and shops put them near the cash desk.','Schools should sell fruit in the cafe.'],a:1,why:'It explains why children buy sweets. The first sentence is a result, and the third one is a solution.'},
+{q:'Which solution is the best?',opts:['People should do something about it.','Children should not eat sweets.','Shops should move sweets away from the cash desk, so children will not see them while they are waiting.'],a:2,why:'It says who should act, what they should do and how it will help. The other two are too general.'},
+{q:'<b>Cause:</b> Many old people do not use online banks because the websites are difficult.<br>Which solution fits this cause?',opts:['Banks should make simple websites with big buttons.','Banks should open more offices for young people.','Old people should save more money.'],a:0,why:'The cause is difficult websites, so the solution must make them easier.'},
+{q:'Which introduction is the best for the task about sweets?',opts:['Sweets are very tasty, and children all over the world love them.','These days, a lot of children eat sweets every day. The main cause is that sweets are cheap and easy to buy, but parents and shops can help to change this.','Many children eat too many sweets. What are the causes? What can be done? This essay will answer.'],a:1,why:'It gives the problem in new words and answers both questions in a few words. The first one says nothing about a problem, and the third one copies the task.'}]);
+exercise($('#c'),'gap',[
+{q:'___ loneliness in big cities is that people are always busy.',opts:['The main cause is','The main cause of','The best way to solve'],a:1,why:'After the gap there is a noun, <em>loneliness</em>, so we need <em>of</em>.'},
+{q:'Many of them come home at eight in the evening, ___ they have no energy to meet friends.',opts:['because','although','so'],a:2,why:'Having no energy is the result of coming home late.'},
+{q:'___ neighbours often do not know each other.',opts:['Another cause is that','Another solution is to','As a result'],a:0,why:'This is the second reason why people feel lonely.'},
+{q:'___, I have lived in my building for five years, but I know only one family there.',opts:['In conclusion','For example','However'],a:1,why:'This is one real case.'},
+{q:'___, people can feel alone even when there are thousands of people around them.',opts:['As a result','For example','On the other hand'],a:0,why:'This is the result of the two causes in the paragraph.'}]);
+exercise($('#d'),'choice',[
+{q:'The government should to build more hospitals.',opts:['The government','should to build','more hospitals'],a:1,why:'The government <b>should build</b> more hospitals.'},
+{q:'If schools will give free lunches, children will eat better.',opts:['will give','free lunches','will eat better'],a:0,why:'If schools <b>give</b> free lunches, children will eat better.'},
+{q:'Many people are late because of the buses are slow.',opts:['Many people','are late','because of'],a:2,why:'Many people are late <b>because</b> the buses are slow. After it we have a full sentence, so we do not need <em>of</em>.'},
+{q:'The main cause of this problem are low salaries for doctors.',opts:['The main cause','are','for doctors'],a:1,why:'The main cause of this problem <b>is</b> low salaries for doctors. The subject is <em>cause</em>, and it is singular.'},
+{q:'Parents should encourage their children reading books.',opts:['should encourage','their children','reading books'],a:2,why:'Parents should encourage their children <b>to read</b> books.'},
+{q:'There are too much cars in the city centre.',opts:['There are','too much','in the city centre'],a:1,why:'There are too <b>many</b> cars in the city centre. We can count cars, so use <em>many</em>.'}]);
+</script></body></html>

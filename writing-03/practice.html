@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 3. Advantages and Disadvantages Essay. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Four short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. Build a paragraph</h2>
+<div class="task">In many families, every adult has a car. What are the advantages and disadvantages of this?</div>
+<p>This is the paragraph about disadvantages. Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="a"></div>
+<h2>2. Choose the best answer</h2><p>Think about both sides of the question.</p><div id="b"></div>
+<h2>3. Add the linking words</h2><p>These sentences make one paragraph. Choose the best phrase for each gap.</p>
+<div class="task">More and more students go to another country to study. What are the advantages and disadvantages of this?</div><div id="c"></div>
+<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'order',{items:[
+'On the other hand, the main disadvantage of having several cars is the cost.',
+'Each car needs petrol, repairs and a place to park, and all of this is expensive.',
+'For example, my uncle’s family has three cars and spends a large part of its money on them.',
+'Another problem is that cars make the air in cities dirty.',
+'Because of this dirty air, some people who live near busy roads have health problems.'],start:[4,2,0,3,1],
+why:['(the bad side starts here: cost)','(explanation: why it is expensive)','(example of the cost)','(second disadvantage: the air)','(result of the dirty air)']});
+exercise($('#b'),'choice',[
+{q:'<b>Task:</b> Many people live far from their work. What are the advantages and disadvantages of this?<br>Which introduction is the best?',opts:['I live far from my work and I do not like it.','These days, a lot of people travel for an hour or more to get to work. They can live in a cheaper or quieter place, but they have less free time.','Many people live far from their work. What are the advantages and disadvantages of this? I will tell you.'],a:1,why:'It gives the topic in new words and shows both sides. The first one is only about the writer, and the third one copies the question.'},
+{q:'Which question asks for your opinion?',opts:['What are the advantages and disadvantages of living in a hot country?','What are the benefits and drawbacks of living in a hot country?','Do the advantages of living in a hot country outweigh the disadvantages?'],a:2,why:'<em>Outweigh</em> means that you must say which side is stronger. The first two questions mean the same: explain both sides.'},
+{q:'Which plan is the best for the task about living far from work?',opts:['Advantages: cheaper homes, clean air. Disadvantages: less free time, cost of travel.','Advantages: cheaper homes, clean air, quiet streets, bigger gardens, nice neighbours. Disadvantages: none.','Advantages: a good job. Disadvantages: a bad manager.'],a:0,why:'It has two ideas for each side, and all of them answer the question. The second plan has only one side. The third one is about jobs, not about distance.'},
+{q:'Which conclusion is the best for “What are the advantages and disadvantages?”',opts:['In conclusion, I have written about two sides.','In conclusion, another advantage is that people can read on the train.','In conclusion, people who live far from work can have a better home, but they lose time and money on the road.'],a:2,why:'It repeats both sides in a few words. The first one says nothing about the topic, and the second one adds a new idea.'}]);
+exercise($('#c'),'gap',[
+{q:'___ studying abroad is that students learn a language quickly.',opts:['The main advantage of','The main advantage is','On the other hand,'],a:0,why:'After this gap we have <em>studying abroad</em>, so we need <em>of</em>.'},
+{q:'They have to use it every day ___ people around them do not speak their own language.',opts:['although','so','because'],a:2,why:'This is the reason why they use the new language.'},
+{q:'___, my cousin studied in Poland and could speak Polish well after one year.',opts:['In conclusion','For example','However'],a:1,why:'The cousin is one real case.'},
+{q:'___ students learn to look after themselves.',opts:['Another advantage is that','Another problem is that','The main disadvantage is that'],a:0,why:'This is one more good thing.'},
+{q:'They cook, clean and pay their bills without help. ___, they become more independent.',opts:['For example','As a result','On the other hand'],a:1,why:'Becoming independent is the result of doing everything alone.'}]);
+exercise($('#d'),'choice',[
+{q:'The main advantage of live in a village is the clean air.',opts:['The main advantage','of live','the clean air'],a:1,why:'The main advantage of <b>living</b> in a village is the clean air.'},
+{q:'There are many advantage of learning to drive.',opts:['There are','many advantage','learning to drive'],a:1,why:'There are many <b>advantages</b> of learning to drive.'},
+{q:'In the other hand, small shops are often more expensive.',opts:['In the other hand','small shops','more expensive'],a:0,why:'<b>On</b> the other hand, small shops are often more expensive.'},
+{q:'Living alone is more cheaper in a small town.',opts:['Living alone','more cheaper','in a small town'],a:1,why:'Living alone is <b>cheaper</b> in a small town. Do not use <em>more</em> with <em>-er</em>.'},
+{q:'Working at night make people tired.',opts:['Working','at night','make people'],a:2,why:'Working at night <b>makes</b> people tired. The subject is one action, so the verb needs -s.'},
+{q:'Although flying is fast, but it is bad for the environment.',opts:['Although','fast, but it','the environment'],a:1,why:'Although flying is fast, <b>it</b> is bad for the environment.'}]);
+</script></body></html>

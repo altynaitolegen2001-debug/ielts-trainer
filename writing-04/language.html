@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 4. Problem and Solution Essay. Language for Problems and Solutions</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Language for Problems and Solutions</h1>
+<p>You need three groups of phrases: for causes, for results and for solutions.</p>
+<div class="wrap"><table><tr><th>What you want to do</th><th>Phrase</th></tr>
+<tr><td>Name a cause</td><td><b>The main cause of</b> this problem <b>is</b> …<br><b>Another cause is that</b> …</td></tr>
+<tr><td>Show a result</td><td>This <b>leads to</b> …<br><b>As a result,</b> …</td></tr>
+<tr><td>Give a solution</td><td><b>The best way to solve this problem is to</b> …<br><b>Another solution is to</b> …</td></tr>
+<tr><td>Say who should act</td><td><b>The government should</b> …<br><b>Parents could</b> …</td></tr>
+<tr><td>Show how it helps</td><td><b>If</b> schools do this<b>,</b> children <b>will</b> …</td></tr></table></div>
+<h2>Useful pairs of words</h2>
+<div class="wrap"><table><tr><th>Verb</th><th>Example</th></tr>
+<tr><td><b>solve</b> a problem</td><td>We can solve this problem together.</td></tr>
+<tr><td><b>reduce</b> = make smaller</td><td>The city should reduce the number of cars.</td></tr>
+<tr><td><b>improve</b> = make better</td><td>The school wants to improve its lunches.</td></tr>
+<tr><td><b>encourage</b> somebody <b>to do</b> something</td><td>Teachers should encourage students to ask questions.</td></tr></table></div>
+<h2>Be careful</h2>
+<ul><li><span class="x">The government should to build</span> → <b class="y">The government should build</b>.</li><li><span class="x">If people will use buses, the air will be cleaner.</span> → <b class="y">If people use buses, the air will be cleaner.</b></li><li><span class="x">This leads that people are ill.</span> → <b class="y">This leads to illness.</b> After <em>leads to</em>, use a noun.</li><li><span class="x">Because of people are busy</span> → <b class="y">Because people are busy</b>. Use <em>because of</em> before a noun: <em>because of the rain</em>.</li></ul>
+<h2>Exercise 1. Choose the phrase</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Join the sentences</h2><p>Write one sentence. Use the word in brackets, and do not change the other words if you do not need to.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'gap',[
+{q:'The match was cancelled ___ the heavy rain.',opts:['because','because of','so'],a:1,why:'<em>The heavy rain</em> is a noun without a verb, so use <em>because of</em>.'},
+{q:'Too much sugar can ___ health problems.',opts:['lead to','lead','lead that'],a:0,why:'The phrase is <em>lead to</em> + noun.'},
+{q:'The best way to solve this problem is ___ more trees.',opts:['plant','that plant','to plant'],a:2,why:'After <em>The best way … is</em>, use <em>to</em> + verb.'},
+{q:'Schools should encourage children ___ more fruit.',opts:['to eat','eat','eating'],a:0,why:'<em>Encourage</em> somebody <em>to do</em> something.'},
+{q:'If the library ___ until nine, more students will use it.',opts:['will open','is open','will be open'],a:1,why:'After <em>if</em>, use the present. The future comes in the other part.'},
+{q:'Some offices waste a lot of paper. Managers could ___ this problem with electronic documents.',opts:['encourage','improve','solve'],a:2,why:'We <em>solve</em> a problem. We <em>improve</em> something that we want to make better, for example a service.'}]);
+exercise($('#b'),'join',[
+{q:'The city builds more bicycle roads. More people will cycle. <b>(if)</b>',ok:['If the city builds more bicycle roads, more people will cycle.','More people will cycle if the city builds more bicycle roads.'],why:'Use the present after <em>if</em> and <em>will</em> in the other part.'},
+{q:'Many workers feel tired. They sit all day. <b>(because)</b>',ok:['Many workers feel tired because they sit all day.','Because they sit all day, many workers feel tired.','Because many workers sit all day, they feel tired.'],why:'Sitting all day is the cause.'},
+{q:'Fruit is expensive. Many families do not buy it. <b>(so)</b>',ok:['Fruit is expensive, so many families do not buy it.','Fruit is expensive so many families do not buy it.'],why:'The cause comes first, and the result comes after <em>so</em>.'},
+{q:'Schools should help students. They have low marks. <b>(who)</b>',ok:['Schools should help students who have low marks.'],why:'<em>Who</em> takes the place of <em>they</em>, that is, the students.'},
+{q:'The river is dirty. People still swim in it. <b>(although)</b>',ok:['Although the river is dirty, people still swim in it.','People still swim in the river although it is dirty.','People still swim in the river, although it is dirty.','Although it is dirty, people still swim in the river.'],why:'Do not add <em>but</em>.'}]);
+</script></body></html>
