@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 8. Process. Language for Processes</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Language for Processes</h1>
+<h2 style="margin-top:0">The passive</h2>
+<p>Use <b>is / are + the third form</b> of the verb. Look at the noun: one thing takes <em>is</em>, many things take <em>are</em>.</p>
+<div class="wrap"><table><tr><th>Verb</th><th>Third form</th><th>Example</th></tr>
+<tr><td>wash, heat, collect, mix</td><td>washed, heated, collected, mixed</td><td>The milk <b>is heated</b>.</td></tr>
+<tr><td>put</td><td>put</td><td>The apples <b>are put</b> into boxes.</td></tr>
+<tr><td>cut</td><td>cut</td><td>The paper <b>is cut</b> into sheets.</td></tr>
+<tr><td>make</td><td>made</td><td>The bottles <b>are made</b> of glass.</td></tr>
+<tr><td>take</td><td>taken</td><td>The boxes <b>are taken</b> to shops.</td></tr>
+<tr><td>keep, leave</td><td>kept, left</td><td>The cheese <b>is kept</b> in a cold room.</td></tr></table></div>
+<h2>Words for order</h2>
+<div class="wrap"><table><tr><th>Where in the process</th><th>Words</th></tr>
+<tr><td>the beginning</td><td>at the first stage, first, to begin with</td></tr>
+<tr><td>the middle</td><td>next, then, after that, at the next stage</td></tr>
+<tr><td>two things at one time</td><td>at the same time, while</td></tr>
+<tr><td>the end</td><td>finally, at the last stage</td></tr></table></div>
+<p>Do not start every sentence with <em>Then</em>. You can also join two stages: <em><b>After</b> the milk is heated, it is put into bottles.</em></p>
+<h2>Say why, how and how long</h2>
+<ul><li><b>to + verb</b> shows the purpose: The fruit is washed <b>to remove</b> the dirt.</li><li><b>by</b> shows who or what does it: The bread is cut <b>by a machine</b>.</li><li><b>for</b> shows how long: It is baked <b>for 30 minutes</b>.</li><li><b>at / to</b> with temperature: It is kept <b>at</b> 4°C. It is heated <b>to</b> 90°C.</li><li><b>which</b> joins two ideas: The juice is put into bottles, <b>which</b> are kept in a cold room.</li></ul>
+<h2>Natural processes</h2>
+<p>In nature nobody does the work, so use the active: <em>The seed <b>falls</b> into the soil. The plant <b>grows</b>. The flower <b>opens</b>. The cycle <b>begins</b> again.</em></p>
+<h2>Be careful</h2>
+<ul><li><span class="x">The oranges washed.</span> → <b class="y">The oranges are washed.</b></li><li><span class="x">The milk is heat.</span> → <b class="y">The milk is heated.</b></li><li><span class="x">The plant is grown bigger.</span> → <b class="y">The plant grows bigger.</b></li></ul>
+<h2>Exercise 1. Choose the words</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Write it in another way</h2><p>Write one sentence. Use the words in brackets.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'gap',[
+{q:'At the first stage, the apples ___ by hand.',opts:['picked','are picked','is picked'],a:1,why:'<em>Apples</em> are many things, so we need <em>are</em> + third form.'},
+{q:'The milk ___ to 80°C.',opts:['is heated','is heat','heats'],a:0,why:'Somebody heats the milk, so we use the passive: <em>is</em> + <em>heated</em>.'},
+{q:'The cheese is kept in a cold room ___ three weeks.',opts:['at','by','for'],a:2,why:'<em>For</em> shows how long.'},
+{q:'The potatoes are washed ___ the dirt.',opts:['to remove','for remove','removed'],a:0,why:'<em>To</em> + verb shows the purpose.'},
+{q:'After a few weeks, the small bird ___ the nest.',opts:['is left','leaves','are leaving'],a:1,why:'This is a natural process. The bird does it, so we use the active.'},
+{q:'___, the boxes are taken to shops. This is the end of the process.',opts:['To begin with','At the same time','Finally'],a:2,why:'<em>Finally</em> shows the last stage.'}]);
+exercise($('#b'),'join',[
+{q:'A machine cuts the bread. <b>(is cut)</b>',ok:['The bread is cut by a machine.'],why:'The bread is now the subject. <em>By</em> shows what does the work.'},
+{q:'Workers put the bottles into boxes. <b>(are put)</b>',ok:['The bottles are put into boxes.','The bottles are put into boxes by workers.'],why:'The third form of <em>put</em> is <em>put</em>. You do not need to say <em>by workers</em>.'},
+{q:'The milk is heated. Then it is put into bottles. <b>(After)</b>',ok:['After the milk is heated, it is put into bottles.','After the milk is heated it is put into bottles.','The milk is put into bottles after it is heated.'],why:'<em>After</em> joins two stages in one sentence.'},
+{q:'The tea is put into bags. The bags are taken to shops. <b>(which)</b>',ok:['The tea is put into bags, which are taken to shops.','The tea is put into bags which are taken to shops.'],why:'<em>Which</em> takes the place of <em>the bags</em>.'},
+{q:'They wash the fruit. They want to remove the dirt. <b>(is washed to)</b>',ok:['The fruit is washed to remove the dirt.'],why:'<em>To</em> + verb shows why this stage is necessary.'}]);
+</script></body></html>

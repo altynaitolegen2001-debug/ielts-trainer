@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 9. Map. Language for Maps</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Language for Maps</h1>
+<h2 style="margin-top:0">Verbs for changes</h2>
+<div class="wrap"><table><tr><th>What happened</th><th>Today (has / have been)</th><th>In the past (was / were)</th></tr>
+<tr><td>something new</td><td>A school <b>has been built</b>.</td><td>A school <b>was built</b>.</td></tr>
+<tr><td>something disappeared</td><td>The shops <b>have been demolished</b>.</td><td>The shops <b>were demolished</b>.</td></tr>
+<tr><td>A → B</td><td>The farm <b>has been replaced by</b> a hotel.</td><td>The farm <b>was replaced by</b> a hotel.</td></tr>
+<tr><td>the same building, a new use</td><td>The factory <b>has been turned into</b> flats.</td><td>The factory <b>was turned into</b> flats.</td></tr>
+<tr><td>bigger or longer</td><td>The road <b>has been extended</b>.</td><td>The road <b>was extended</b>.</td></tr>
+<tr><td>trees disappeared</td><td>The trees <b>have been cut down</b>.</td><td>The trees <b>were cut down</b>.</td></tr></table></div>
+<p>For a plan, use <b>will be</b>: <em>A new library <b>will be built</b>.</em></p>
+<p>For something that is the same, write: <em>The park <b>has not changed</b>. There <b>is still</b> a lake in the centre.</em></p>
+<h2>Where is it?</h2>
+<div class="wrap"><table><tr><th>Phrase</th><th>Meaning</th></tr>
+<tr><td><b>in the north of</b> the town</td><td>inside the town, at the top of the map</td></tr>
+<tr><td><b>to the north of</b> the town</td><td>outside the town, above it</td></tr>
+<tr><td><b>in the south-west</b></td><td>at the bottom, on the left</td></tr>
+<tr><td><b>next to</b> the river</td><td>very near it</td></tr>
+<tr><td><b>opposite</b> the school</td><td>on the other side of the street</td></tr>
+<tr><td><b>between</b> the bank and the park</td><td>one on the left, one on the right</td></tr></table></div>
+<h2>Be careful</h2>
+<ul><li><span class="x">A school has built.</span> → <b class="y">A school has been built.</b> The school did not build itself.</li><li><span class="x">in north of the town</span> → <b class="y">in the north of the town</b>.</li><li><span class="x">The farm was replaced to a hotel.</span> → <b class="y">The farm was replaced by a hotel.</b></li><li><span class="x">In 1990 there is a farm.</span> → <b class="y">In 1990 there was a farm.</b></li></ul>
+<h2>Exercise 1. Choose the words</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Write it in another way</h2><p>Write one sentence. Use the words in brackets.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'gap',[
+{q:'Since 2000, a new hospital ___ in the town centre.',opts:['has built','has been built','is built'],a:1,why:'<em>Since 2000</em> means from 2000 to now: <em>has been</em> + third form.'},
+{q:'Between 1980 and 1995, the old factory ___.',opts:['was demolished','has been demolished','demolished'],a:0,why:'Both years are in the past, so we use <em>was</em> + third form.'},
+{q:'The market has been replaced ___ a car park.',opts:['to','with to','by'],a:2,why:'The phrase is <em>replaced by</em>.'},
+{q:'Next year, the road ___ to the airport.',opts:['was extended','will be extended','has been extended'],a:1,why:'<em>Next year</em> is the future: <em>will be</em> + third form.'},
+{q:'The bank is ___ the school and the park.',opts:['between','opposite','next'],a:0,why:'There are two places, one on each side: <em>between … and …</em>'},
+{q:'In 1990, there ___ a small farm next to the river.',opts:['is','has been','was'],a:2,why:'1990 is in the past: <em>there was</em>.'}]);
+exercise($('#b'),'join',[
+{q:'They have built a new bridge. <b>(has been built)</b>',ok:['A new bridge has been built.'],why:'We do not know who built it, so we use the passive.'},
+{q:'There was a farm. Now there is a hotel in the same place. <b>(has been replaced by)</b>',ok:['The farm has been replaced by a hotel.','A farm has been replaced by a hotel.'],why:'The old thing comes first, and the new thing comes after <em>by</em>.'},
+{q:'They cut down the trees in 2005. <b>(were cut down)</b>',ok:['The trees were cut down in 2005.','In 2005, the trees were cut down.','In 2005 the trees were cut down.'],why:'2005 is in the past, and <em>trees</em> are many things: <em>were</em>.'},
+{q:'The factory is now a museum. It is the same building. <b>(has been turned into)</b>',ok:['The factory has been turned into a museum.'],why:'<em>Turned into</em> means that the building is the same, but its use is new.'},
+{q:'The park has changed. The lake is the same. <b>(but)</b>',ok:['The park has changed, but the lake is the same.','The park has changed but the lake is the same.','The park has changed, but the lake has not changed.','The park has changed, but the lake has not.'],why:'<em>But</em> joins a change and something that did not change.'}]);
+</script></body></html>
