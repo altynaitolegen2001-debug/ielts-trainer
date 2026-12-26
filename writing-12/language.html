@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 12. Common Mistakes and Full Test. Ten Common Mistakes</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Ten Common Mistakes</h1>
+<p>Students at your level often make these mistakes. Find the three that <b>you</b> make most often and write them on a piece of paper.</p>
+<div class="wrap"><table><tr><th></th><th>Mistake</th><th>Correct</th></tr>
+<tr><td>1</td><td class="x">My brother work in a bank.</td><td>My brother <b>works</b> in a bank.</td></tr>
+<tr><td>2</td><td class="x">Children should to read more.</td><td>Children <b>should read</b> more.</td></tr>
+<tr><td>3</td><td class="x">Last year I go to London.</td><td>Last year I <b>went</b> to London.</td></tr>
+<tr><td>4</td><td class="x">Although it is cheap, but it is good.</td><td><b>Although</b> it is cheap, it is good.</td></tr>
+<tr><td>5</td><td class="x">Many student like sport.</td><td>Many <b>students</b> like sport.</td></tr>
+<tr><td>6</td><td class="x">She gave me an advice.</td><td>She gave me <b>some advice</b>.</td></tr>
+<tr><td>7</td><td class="x">Is important to sleep well.</td><td><b>It is</b> important to sleep well.</td></tr>
+<tr><td>8</td><td class="x">Trains are more faster than buses.</td><td>Trains are <b>faster</b> than buses.</td></tr>
+<tr><td>9</td><td class="x">Because buses are slow. People drive.</td><td><b>Because buses are slow, people</b> drive.</td></tr>
+<tr><td>10</td><td class="x">Peoples in my city is friendly.</td><td><b>People</b> in my city <b>are</b> friendly.</td></tr></table></div>
+<h2>Words that have no plural</h2>
+<p>Do not use <em>a</em>, <em>an</em> or <em>-s</em> with these words: <b>advice, information, homework, money, knowledge, traffic, furniture, equipment</b>. Write <em>some information</em>, <em>a lot of homework</em>, <em>a lot of traffic</em>.</p>
+<h2>Three questions for each sentence</h2>
+<ul><li><b>Who?</b> Every sentence needs a subject: <em>it is</em>, <em>there are</em>, <em>people think</em>.</li><li><b>One or many?</b> A student <em>has</em>, students <em>have</em>.</li><li><b>When?</b> Yesterday, last year, in 2010: past. Every day, usually: present.</li></ul>
+<h2>Exercise 1. Choose the words</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Correct the sentence</h2><p>Each sentence has <b>one</b> mistake. Write the whole sentence without the mistake.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'gap',[
+{q:'This website gives useful ___ about universities.',opts:['informations','an information','information'],a:2,why:'<em>Information</em> has no plural, and we do not use <em>an</em> with it.'},
+{q:'___ difficult to find a cheap flat in the centre.',opts:['Is','It is','There is'],a:1,why:'Every sentence needs a subject. Here it is <em>it</em>.'},
+{q:'Three years ago, my family ___ to a new city.',opts:['moved','moves','has moved'],a:0,why:'<em>Three years ago</em> is finished time, so we use the past simple.'},
+{q:'A person who ___ enough water feels better.',opts:['drink','drinking','drinks'],a:2,why:'<em>A person</em> is one, so we need -s.'},
+{q:'There ___ many old trees in this park.',opts:['is','are','have'],a:1,why:'<em>Trees</em> are many: <em>there are</em>.'},
+{q:'This exercise is ___ than the first one.',opts:['easier','more easier','more easy'],a:0,why:'<em>Easy</em> becomes <em>easier</em>, without <em>more</em>.'}]);
+exercise($('#b'),'join',[
+{q:'Many teacher use computers in class.',ok:['Many teachers use computers in class.'],why:'After <em>many</em>, use the plural.'},
+{q:'Although the film was long, but we enjoyed it.',ok:['Although the film was long, we enjoyed it.','The film was long, but we enjoyed it.'],why:'Use <em>although</em> or <em>but</em>, not both.'},
+{q:'My father drive to work every day.',ok:['My father drives to work every day.'],why:'<em>My father</em> = he, so we need -s.'},
+{q:'You must to arrive on time.',ok:['You must arrive on time.'],why:'There is no <em>to</em> after <em>must</em>.'},
+{q:'Our teacher gives us a lot of homeworks.',ok:['Our teacher gives us a lot of homework.'],why:'<em>Homework</em> has no plural.'},
+{q:'Because it was cold. We stayed at home.',ok:['Because it was cold, we stayed at home.','We stayed at home because it was cold.','It was cold, so we stayed at home.'],why:'The part with <em>because</em> is not a full sentence. Join it to the next one with a comma.'}]);
+</script></body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 11. Two-part Question. How to Answer a Two-part Question</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>How to Answer a Two-part Question</h1>
+<p>Some Task 2 questions do not ask you to agree or to discuss two views. They give a short fact and then ask <b>two direct questions</b>. You answer both.</p>
+<div class="task">Today many people do not know their neighbours. Why does this happen? Do you think it is important to know the people who live near you?</div>
+<h2>Step 1. Find the two questions</h2>
+<ul><li><b>Fact:</b> many people do not know their neighbours. You do not need to prove it.</li><li><b>Question 1:</b> Why does this happen?</li><li><b>Question 2:</b> Is it important to know them?</li></ul>
+<p>The questions can be different every time. Look at the first words, because they tell you what to write.</p>
+<div class="wrap"><table><tr><th>Question</th><th>What you write</th></tr>
+<tr><td><b>Why</b> do people do this? <b>What are the reasons?</b></td><td>two reasons with explanations</td></tr>
+<tr><td><b>Do you think</b> …? <b>Is it</b> important?</td><td>your opinion and why you think so</td></tr>
+<tr><td><b>Is this a good or a bad thing?</b></td><td>choose one side and explain it</td></tr>
+<tr><td><b>How</b> does it affect people?</td><td>what happens to people because of it</td></tr></table></div>
+<h2>Step 2. Make a plan</h2>
+<p>One question = one paragraph. First write a short answer to each question, and then add reasons and examples.</p>
+<div class="wrap"><table><tr><th></th><th>Short answer</th><th>Reasons and examples</th></tr>
+<tr><td>Question 1</td><td>people are not at home and move often</td><td>work all day; students in my building</td></tr>
+<tr><td>Question 2</td><td>yes, it is important</td><td>quick help: water from the ceiling; a safer place</td></tr></table></div>
+<h2>Step 3. Write the introduction</h2>
+<p>A good introduction gives the topic and <b>both short answers</b>. Press the button and watch the beginning of the essay grow.</p>
+<div class="essay" id="grow" aria-live="polite"></div>
+<div class="row"><button id="next">Show the topic</button></div>
+<h2>Step 4. Read the whole essay</h2>
+<p>Press a button to see each part in the text.</p>
+<div class="row key"><button class="op" aria-pressed="true">Direct answers</button><button class="ts" aria-pressed="false">Main ideas</button><button class="ln" aria-pressed="false">Linking words</button><button class="cx" aria-pressed="false">Complex sentences</button></div>
+<div class="essay on-op" id="model"><p><small>Introduction: the topic and two short answers</small>In the past, people often knew everyone in their street, but today many of us do not even know the names of our neighbours. <mark class="op">This happens because people are busy and move often</mark>, but <mark class="op">I believe that it is still important to know the people next door.</mark></p>
+<p><small>Answer to question 1: why?</small><mark class="ts"><mark class="ln">The main reason is that</mark> people spend very little time near their homes.</mark> <mark class="cx">Many adults leave early in the morning and come back in the evening, when they only want to rest.</mark> <mark class="cx">They may see a neighbour in the lift, but they just say hello.</mark> <mark class="ln">Another reason is that</mark> people change their homes more often than before. <mark class="ln">For example</mark>, <mark class="cx">in my building many flats are rented to students who stay only for one year.</mark> <mark class="ln">As a result</mark>, <mark class="cx">nobody has time to become friends, and the other families do not try to meet them.</mark></p>
+<p><small>Answer to question 2: is it important?</small><mark class="ln">As for the second question</mark>, <mark class="op">I think that it is very important to know your neighbours.</mark> <mark class="ts"><mark class="ln">First of all</mark>, they can help quickly in a difficult situation.</mark> <mark class="ln">For instance</mark>, <mark class="cx">when water started to come through our ceiling last winter, a neighbour had the key to the flat above and stopped it in five minutes.</mark> Our relatives live in another town and could not help. <mark class="ln">In addition</mark>, good neighbours make a place safer. <mark class="cx">If people know each other, they notice when a stranger tries to open a door.</mark> <mark class="cx">Older people who live alone also feel better when somebody next door asks how they are.</mark></p>
+<p><small>Conclusion: both answers in other words</small><mark class="ln">In conclusion</mark>, people do not know their neighbours <mark class="cx">because they are often away from home and do not stay in one place for long.</mark> <mark class="op">However, I believe that we should meet them</mark>, <mark class="cx">because they can give us help and make our homes safer.</mark></p></div>
+<h2>Remember</h2>
+<ul><li>Write at least <b>250 words</b> in about <b>40 minutes</b>.</li><li>Answer <b>both</b> questions. The two paragraphs should have a similar length.</li><li>Start each paragraph with a direct answer.</li><li>The conclusion repeats both answers in other words.</li></ul>
+</main>
+<script type="module">
+import {grow,keys} from '../writing/write.js';
+grow([['The topic','In the past, people often knew everyone in their street, but today many of us do not even know the names of our neighbours.'],['Short answer to question 1','This happens because people are busy and move often,'],['Short answer to question 2','but I believe that it is still important to know the people next door.'],['Start of the first paragraph','The main reason is that people spend very little time near their homes.']]);keys();
+</script></body></html>

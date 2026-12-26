@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 10. Discussion Essay. How to Build a Discussion Essay</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>How to Build a Discussion Essay</h1>
+<p>In a discussion essay the question gives <b>two opinions</b>. You explain both of them, and then you say what <b>you</b> think.</p>
+<div class="task">Some people think that it is better to study in a group. Others prefer to study alone. Discuss both views and give your own opinion.</div>
+<h2>Step 1. Read the question</h2>
+<p>There are three jobs in this question. If you forget one of them, you lose marks.</p>
+<ol><li>Explain why some people like to study in a group.</li><li>Explain why others prefer to study alone.</li><li>Give your own opinion.</li></ol>
+<div class="wrap"><table><tr><th>Type</th><th>How many opinions are in the question?</th><th>What do you do?</th></tr>
+<tr><td>Opinion essay</td><td>one</td><td>agree or disagree with it</td></tr>
+<tr><td>Discussion essay</td><td>two</td><td>explain both, then give your own</td></tr></table></div>
+<h2>Step 2. Make a plan</h2>
+<div class="wrap"><table><tr><th></th><th>Why do people think so?</th><th>Example</th></tr>
+<tr><td>View 1: group</td><td>friends can help; it is not boring</td><td>a friend explains physics</td></tr>
+<tr><td>View 2: alone</td><td>your own speed; nobody talks</td><td>my sister and her four friends</td></tr>
+<tr><td>My opinion</td><td>first alone, then in a group</td><td>nobody can help you in the exam</td></tr></table></div>
+<p>Your opinion can be the same as one of the views, or it can take something from both. It must be <b>clear</b>.</p>
+<h2>Step 3. Explain an opinion that is not yours</h2>
+<p>In the first two paragraphs you explain what <b>other people</b> think. Press the button and watch the first paragraph grow. Before each press, try to say the next part yourself.</p>
+<div class="essay" id="grow" aria-live="polite"></div>
+<div class="row"><button id="next">Show the first view</button></div>
+<h2>Step 4. Read the whole essay</h2>
+<p>Press a button to see each part in the text.</p>
+<div class="row key"><button class="op" aria-pressed="true">Opinion</button><button class="ts" aria-pressed="false">Main ideas</button><button class="ln" aria-pressed="false">Linking words</button><button class="cx" aria-pressed="false">Complex sentences</button></div>
+<div class="essay on-op" id="model"><p><small>Introduction: the topic, both views and your opinion</small>Before an important exam, some students close the door and study alone, while others meet their friends and prepare together. Both ways can work, but <mark class="op">I believe that studying alone is better for most of the time.</mark></p>
+<p><small>View 1: study in a group</small><mark class="ts"><mark class="ln">Some people think that</mark> it is better to study in a group.</mark> <mark class="ln">They believe that</mark> students can help each other when something is difficult. <mark class="ln">For example</mark>, <mark class="cx">if one student does not understand a topic in physics, a friend can explain it in simple words.</mark> The friend also learns, <mark class="cx">because we remember things better when we explain them.</mark> <mark class="ln">In addition</mark>, a group makes studying less boring, <mark class="cx">so students do not stop after twenty minutes.</mark></p>
+<p><small>View 2: study alone</small><mark class="ln">On the other hand</mark>, <mark class="ts">many students prefer to work alone.</mark> <mark class="ln">The main reason is that</mark> they can choose their own speed and spend more time on their weak points. In a group, people often talk about films or weekend plans and forget about their books. <mark class="ln">For instance</mark>, <mark class="cx">when my sister prepared for a chemistry exam with four friends, they finished only one page in two hours.</mark> <mark class="cx">The next day she studied at home and finished the whole chapter.</mark></p>
+<p><small>Your opinion and why</small><mark class="op">In my opinion, students should learn new material alone and meet a group later.</mark> <mark class="cx">In an exam nobody can help you, so you need to practise thinking without other people.</mark> <mark class="ln">However</mark>, one meeting before the exam is useful for difficult questions.</p>
+<p><small>Conclusion: both views and the same opinion</small><mark class="ln">In conclusion</mark>, a group gives help and energy, while studying alone gives students more control over their time. <mark class="op">I think that working alone should come first</mark>, <mark class="cx">although a short meeting with friends can also help.</mark></p></div>
+<h2>Remember</h2>
+<ul><li>Write at least <b>250 words</b> in about <b>40 minutes</b>.</li><li>Give each view its own paragraph. The two paragraphs should have a similar length.</li><li>Show whose opinion it is: <em>Some people think</em> … or <em>I believe</em> …</li><li>Give your opinion in the introduction and in the conclusion, and explain it once in the essay.</li></ul>
+</main>
+<script type="module">
+import {grow,keys} from '../writing/write.js';
+grow([['The view','Some people think that it is better to study in a group.'],['Why do they think so?','They believe that students can help each other when something is difficult.'],['Example','For example, if one student does not understand a topic in physics, a friend can explain it in simple words.'],['Explanation','The friend also learns, because we remember things better when we explain them.'],['Second reason','In addition, a group makes studying less boring, so students do not stop after twenty minutes.']]);keys();
+</script></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 10. Discussion Essay. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Four short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. Build a paragraph</h2>
+<div class="task">Some people think that children should go to sports or music clubs every day after school. Others believe that children need more free time. Discuss both views and give your own opinion.</div>
+<p>This is the paragraph about the second view. Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="a"></div>
+<h2>2. Choose the best answer</h2><p>Think about what the examiner wants to see.</p><div id="b"></div>
+<h2>3. Add the linking words</h2><p>These sentences make one paragraph. Choose the best word for each gap.</p>
+<div class="task">Some people like to read paper books. Others prefer to read on a screen. Discuss both views and give your own opinion.</div><div id="c"></div>
+<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'order',{items:[
+'On the other hand, others believe that children need more free time.',
+'The main reason is that children get tired after six or seven lessons.',
+'If they go to a club every evening, they have no time to rest.',
+'For example, my neighbour’s son had football, piano and English after school, and he often fell asleep over his homework.',
+'When his parents stopped two of these activities, he became calmer and got better marks.'],start:[3,1,4,0,2],
+why:['(the second view)','(why they think so)','(“they” = the children; the reason continues)','(example)','(“these activities” = football, piano and English)']});
+exercise($('#b'),'choice',[
+{q:'<b>Task:</b> Some people think that students should wear a uniform. Others believe that they should choose their own clothes. Discuss both views and give your own opinion.<br>Which introduction is the best?',opts:['Many schools have a uniform, but not everyone likes this rule. Some people want students to choose their clothes. I believe that a uniform is a better choice for most schools.','I hate school uniforms because they are ugly and uncomfortable.','Some people think that students should wear a uniform. Others believe that they should choose their own clothes. I will discuss both views and give my own opinion.'],a:0,why:'It shows both views in the writer’s own words and gives a clear opinion. The second one forgets one view, and the third one copies the question.'},
+{q:'Which sentence is the best start for the paragraph about <b>the first view</b>?',opts:['For example, my school has a blue uniform.','Some people support uniforms because all students look equal.','In my opinion, students should choose their clothes.'],a:1,why:'It says whose view it is and gives the main idea. The first sentence is an example, and the third one is your opinion about the other view.'},
+{q:'A student wrote 120 words about view 1 and 25 words about view 2. What is the problem?',opts:['The essay needs a third view.','View 2 is not explained enough.','There is no problem.'],a:1,why:'The task says <em>discuss <b>both</b> views</em>, so both need an explanation and an example.'},
+{q:'The writer supports uniforms in the introduction. Which conclusion is the best?',opts:['In conclusion, both sides have different opinions, and it is difficult to choose.','In conclusion, students should be free to wear anything they like.','In conclusion, although students like to choose their clothes, I believe that a uniform is better because it makes everyone equal.'],a:2,why:'It repeats both views and gives the same opinion as the introduction. The first one has no opinion, and the second one changes it.'}]);
+exercise($('#c'),'gap',[
+{q:'___ prefer to read on a screen.',opts:['On the other hand, some people','For example, people','In conclusion, people'],a:0,why:'This is the start of the paragraph about the other view.'},
+{q:'___ one small tablet can hold hundreds of books.',opts:['As a result,','The main reason is that','However,'],a:1,why:'This sentence explains why people like screens.'},
+{q:'___, a student can carry all the books for the year in one bag.',opts:['However','In conclusion','For example'],a:2,why:'The student is one example of the idea before.'},
+{q:'___, electronic books are often cheaper than paper books.',opts:['In addition','On the other hand','For instance'],a:0,why:'This is one more reason for the same view, so we need <em>in addition</em>.'},
+{q:'___ a screen can make your eyes tired, many readers think that it is more convenient.',opts:['Because','Although','However,'],a:1,why:'There are two opposite ideas in one sentence.'}]);
+exercise($('#d'),'choice',[
+{q:'Some people like tea, but others people like coffee.',opts:['Some people','others people','like coffee'],a:1,why:'Some people like tea, but <b>others</b> like coffee. You can also write <b>other people</b>.'},
+{q:'In my opinion, I think that both views are right.',opts:['In my opinion, I think that','both views','are right'],a:0,why:'<b>In my opinion,</b> both views are right. One phrase is enough.'},
+{q:'Many people prefers to live near a park.',opts:['to live','near a park','people prefers'],a:2,why:'Many <b>people prefer</b> to live near a park.'},
+{q:'Those which work at home save time on travel.',opts:['Those which','at home','save time'],a:0,why:'<b>Those who</b> work at home save time on travel. Use <em>who</em> for people.'},
+{q:'My parents enjoy to work in the garden.',opts:['My parents','enjoy to work','in the garden'],a:1,why:'My parents <b>enjoy working</b> in the garden.'},
+{q:'On the another hand, big cities have more jobs.',opts:['big cities','more jobs','On the another hand'],a:2,why:'<b>On the other hand,</b> big cities have more jobs.'}]);
+</script></body></html>

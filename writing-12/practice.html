@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 12. Common Mistakes and Full Test. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Four short exercises before the full test. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. Plan your 40 minutes</h2>
+<p>This is what a good student does in Task 2. Tap the steps in the right order. Tap a step again to remove it.</p><div id="a"></div>
+<h2>2. Which essay is it?</h2><p>Read the question and choose the right plan.</p><div id="b"></div>
+<h2>3. Correct the paragraph</h2><p>These sentences make one paragraph. Choose the correct words.</p>
+<div class="task">Some people think that students should have a long summer holiday. Do you agree or disagree?</div><div id="c"></div>
+<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'order',{items:[
+'Read the question and find out what type of essay it is.',
+'Write a short plan with two main ideas and examples.',
+'Write the introduction with your answer to the question.',
+'Write the main paragraphs, one idea in each.',
+'Write a short conclusion that repeats your answer.',
+'Read the text three times: task, verbs, small words.'],start:[3,0,5,2,4,1],
+why:['(1 minute)','(4 minutes)','(about 5 minutes)','(about 20 minutes)','(about 5 minutes)','(5 minutes)']});
+exercise($('#b'),'choice',[
+{q:'Some people think that museums should be free. Others believe that visitors should pay. Discuss both views and give your own opinion.',opts:['two advantages and two disadvantages of museums','view 1, view 2, my opinion','causes and solutions'],a:1,why:'<em>Discuss both views</em> is a discussion essay (Writing 10).'},
+{q:'In many countries, children eat too much sugar. What are the causes of this? What can be done about it?',opts:['causes, then solutions','my opinion: agree or disagree','view 1, view 2, my opinion'],a:0,why:'This is a problem and solution essay (Writing 4).'},
+{q:'Every student should study history at school. Do you agree or disagree?',opts:['the reasons for history lessons and their future','advantages, then disadvantages','my opinion and two reasons'],a:2,why:'This is an opinion essay (Writing 5). Choose one side and keep it.'},
+{q:'Many people collect things, for example coins or toys. Why do they do this? Is it a useful hobby?',opts:['causes, then solutions','an answer to question 1, then an answer to question 2','view 1, view 2, my opinion'],a:1,why:'This is a two-part question (Writing 11). There is no problem to solve here.'},
+{q:'Some families move to another country. What are the advantages and disadvantages of this?',opts:['advantages, then disadvantages','my opinion and two reasons','only the disadvantages'],a:0,why:'Explain both sides (Writing 3).'}]);
+exercise($('#c'),'gap',[
+{q:'I agree with this idea because students ___ time to rest.',opts:['needs','need','are need'],a:1,why:'<em>Students</em> are many, so there is no -s.'},
+{q:'During the year, a typical student ___ to school five days a week and does homework in the evening.',opts:['go','goes','went'],a:1,why:'<em>A student</em> is one, and it happens every week: present simple with -s.'},
+{q:'In summer, they can ___ sleep, play sport and see their relatives.',opts:['finally','to','be'],a:0,why:'After <em>can</em>, use the verb without <em>to</em>. <em>Finally</em> can stand between them.'},
+{q:'For example, last summer I ___ two months with my grandparents and learned to fish.',opts:['spend','spent','have spent'],a:1,why:'<em>Last summer</em> is finished time.'},
+{q:'I came back to school with ___ energy.',opts:['many','a lot of','an'],a:1,why:'<em>Energy</em> has no plural, so we cannot use <em>many</em> or <em>an</em>.'}]);
+exercise($('#d'),'choice',[
+{q:'Every children should have a hobby.',opts:['Every children','should have','a hobby'],a:0,why:'<b>Every child</b> should have a hobby. After <em>every</em>, use one person or thing.'},
+{q:'In my city is a big problem with traffic.',opts:['In my city is','a big problem','with traffic'],a:0,why:'In my city, <b>there is</b> a big problem with traffic.'},
+{q:'The number of tourists were higher last year.',opts:['The number','were higher','last year'],a:1,why:'The number of tourists <b>was</b> higher last year.'},
+{q:'Young people spend too much time in the internet.',opts:['Young people','too much time','in the internet'],a:2,why:'Young people spend too much time <b>on the internet</b>.'},
+{q:'Paper is recycle in many countries.',opts:['Paper','is recycle','in many countries'],a:1,why:'Paper <b>is recycled</b> in many countries.'},
+{q:'If it will rain, we will stay at home.',opts:['If it will rain','we will stay','at home'],a:0,why:'<b>If it rains</b>, we will stay at home. After <em>if</em>, use the present.'},
+{q:'The government should spend money for hospitals.',opts:['The government','should spend','money for hospitals'],a:2,why:'The government should spend money <b>on</b> hospitals.'},
+{q:'My sister is interesting in science.',opts:['My sister','is interesting','in science'],a:1,why:'My sister <b>is interested</b> in science. Science is interesting, and she is interested.'}]);
+</script></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 10. Discussion Essay. Language for Discussion Essays</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Language for Discussion Essays</h1>
+<p>The reader must always know <b>whose</b> opinion you are writing about.</p>
+<div class="wrap"><table><tr><th>What you want to do</th><th>Phrase</th></tr>
+<tr><td>Give the first view</td><td><b>Some people think that</b> …<br><b>They believe that</b> …</td></tr>
+<tr><td>Give the second view</td><td><b>On the other hand, others argue that</b> …<br><b>Many people prefer to</b> …</td></tr>
+<tr><td>Explain a view</td><td><b>The main reason is that</b> …<br><b>In addition,</b> …</td></tr>
+<tr><td>Give your opinion</td><td><b>In my opinion,</b> …<br><b>I believe that</b> …</td></tr>
+<tr><td>Put both views together</td><td><b>While</b> some people like …<b>,</b> others prefer …<br><b>Both views</b> have good points, <b>but</b> …</td></tr></table></div>
+<h2>People in general</h2>
+<div class="wrap"><table><tr><th>Phrase</th><th>Example</th></tr>
+<tr><td><b>some people</b></td><td>Some people like noisy places.</td></tr>
+<tr><td><b>others</b> = other people</td><td>Others need silence.</td></tr>
+<tr><td><b>those who</b> = people who</td><td>Those who live near work can walk.</td></tr></table></div>
+<h2>Verbs after prefer, enjoy, would like</h2>
+<ul><li><b>prefer to do</b> or <b>prefer doing</b>: I prefer to walk. I prefer walking.</li><li><b>enjoy doing</b>: They enjoy working together.</li><li><b>would like to do</b>: She would like to study abroad.</li></ul>
+<h2>Be careful</h2>
+<ul><li><span class="x">Others people think</span> → <b class="y">Other people think</b> or <b class="y">Others think</b>.</li><li><span class="x">In my opinion, I think that</span> → <b class="y">In my opinion,</b> or <b class="y">I think that</b>. One phrase is enough.</li><li><span class="x">Some people thinks</span> → <b class="y">Some people think</b>. <em>People</em> are many.</li><li><span class="x">On the another hand</span> → <b class="y">On the other hand</b>.</li></ul>
+<h2>Exercise 1. Choose the phrase</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Join the sentences</h2><p>Write one sentence. Use the word in brackets, and do not change the other words if you do not need to.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'gap',[
+{q:'Some students like morning classes, while ___ prefer the evening.',opts:['others','other','others people'],a:0,why:'<em>Others</em> means <em>other people</em>. Do not add <em>people</em> after it.'},
+{q:'Some people ___ that money makes us happy.',opts:['believes','believe','are believe'],a:1,why:'<em>People</em> are many, so there is no -s.'},
+{q:'___ , a small class is better for language lessons.',opts:['In my opinion I think','According to me','In my opinion'],a:2,why:'One phrase is enough. We do not say <em>according to me</em>.'},
+{q:'Many families enjoy ___ dinner together.',opts:['to have','having','have'],a:1,why:'After <em>enjoy</em>, use -ing.'},
+{q:'A small shop is friendly. ___, a supermarket is cheaper.',opts:['On the other hand','For example','As a result'],a:0,why:'The second sentence shows the other side.'},
+{q:'___ who get up early have more time in the morning.',opts:['That','Others','Those'],a:2,why:'<em>Those who</em> means <em>people who</em>.'}]);
+exercise($('#b'),'join',[
+{q:'Some people like hot weather. Others prefer snow. <b>(while)</b>',ok:['Some people like hot weather, while others prefer snow.','Some people like hot weather while others prefer snow.','While some people like hot weather, others prefer snow.','While others prefer snow, some people like hot weather.'],why:'<em>While</em> puts two different views in one sentence.'},
+{q:'Cats are easy to look after. I prefer dogs. <b>(although)</b>',ok:['Although cats are easy to look after, I prefer dogs.','I prefer dogs, although cats are easy to look after.','I prefer dogs although cats are easy to look after.'],why:'<em>Although</em> shows that you understand the other view.'},
+{q:'Some people work at night. They need to sleep in the day. <b>(who)</b>',ok:['Some people who work at night need to sleep in the day.','People who work at night need to sleep in the day.'],why:'<em>Who</em> takes the place of <em>they</em>.'},
+{q:'Both views have good points. I agree with the second one. <b>(but)</b>',ok:['Both views have good points, but I agree with the second one.','Both views have good points but I agree with the second one.'],why:'This is a useful sentence before your own opinion.'},
+{q:'Some parents read to their children. They want to teach them new words. <b>(because)</b>',ok:['Some parents read to their children because they want to teach them new words.','Because they want to teach them new words, some parents read to their children.'],why:'<em>Because</em> explains why people do something.'}]);
+</script></body></html>

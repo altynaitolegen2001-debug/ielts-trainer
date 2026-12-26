@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 12. Common Mistakes and Full Test. How to Check Your Own Text</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>How to Check Your Own Text</h1>
+<p>In the exam nobody corrects your text before the examiner reads it. In this lesson you will learn how to find your own mistakes in the last five minutes.</p>
+<h2>Step 1. Know your time</h2>
+<p>The Writing test takes <b>60 minutes</b>. Task 2 gives twice as many marks as Task 1, so it needs more time.</p>
+<div class="wrap"><table><tr><th></th><th>Think and plan</th><th>Write</th><th>Check</th></tr>
+<tr><td><b>Task 1</b>, 20 minutes</td><td>3 minutes</td><td>14 minutes</td><td>3 minutes</td></tr>
+<tr><td><b>Task 2</b>, 40 minutes</td><td>5 minutes</td><td>30 minutes</td><td>5 minutes</td></tr></table></div>
+<h2>Step 2. Know your question</h2>
+<p>A good text about the wrong question gets a low mark. Look at the last sentence of the task.</p>
+<div class="wrap"><table><tr><th>The question says</th><th>Your job</th><th>Chapter</th></tr>
+<tr><td>What are the advantages and disadvantages?</td><td>explain both sides</td><td>Writing 3</td></tr>
+<tr><td>What are the causes? What can be done?</td><td>causes and solutions</td><td>Writing 4</td></tr>
+<tr><td>Do you agree or disagree?</td><td>your opinion and reasons</td><td>Writing 5</td></tr>
+<tr><td>Discuss both views and give your own opinion.</td><td>two views and your opinion</td><td>Writing 10</td></tr>
+<tr><td>Two other questions</td><td>a direct answer to each one</td><td>Writing 11</td></tr></table></div>
+<h2>Step 3. Read your text three times</h2>
+<p>If you look for all mistakes together, you miss most of them. Read three times and look for <b>one thing</b> each time.</p>
+<ol><li><b>Task.</b> Does every sentence help to answer the question?</li><li><b>Verbs.</b> Is the tense right? Is there -s after he, she and it? Is there an extra <em>to</em>?</li><li><b>Small words.</b> Look at <em>a, the, in, at, on</em> and at your linking words.</li></ol>
+<h2>Step 4. Try it</h2>
+<div class="task">Some people think that every family with children should have a pet. Do you agree or disagree?</div>
+<p>This is one paragraph from a student’s essay. It has <b>nine</b> problems: one sentence that does not answer the question, five verbs and three small words. Try to find them. Then press the buttons to see where they are.</p>
+<div class="row key"><button class="op" aria-pressed="false">Task</button><button class="cx" aria-pressed="false">Verbs</button><button class="ln" aria-pressed="false">Small words</button></div>
+<div class="essay" id="model"><p>I agree that pets are good for children. The main reason is that pets teach children to be responsible. A dog <mark class="cx">need</mark> food and a walk every day, and a child <mark class="cx">can to help</mark> with this. For example, my cousin <mark class="cx">get</mark> a rabbit when he was seven. At first he <mark class="cx">forget</mark> to clean its box, but <mark class="ln">after month</mark> he did it without his mother. <mark class="ln">In the addition</mark>, pets are good friends for children who <mark class="cx">has</mark> no brothers or sisters. <mark class="op">Parrots are very beautiful birds, and they can live for fifty years.</mark> As a result, children feel less lonely <mark class="ln">in the home</mark>.</p></div>
+<h2>Step 5. Correct it</h2>
+<p>Press the button and compare your corrections with ours.</p>
+<div class="essay" id="grow" aria-live="polite"></div>
+<div class="row"><button id="next">Show the first reading: task</button></div>
+<h2>Remember</h2>
+<ul><li>Keep the last <b>three to five minutes</b> for checking. Do not write until the last second.</li><li>Learn <b>your</b> three most common mistakes and look for them first.</li><li>Count your words: at least 150 in Task 1 and 250 in Task 2.</li><li>Do not start again and do not change good sentences. Correct small things.</li></ul>
+</main>
+<script type="module">
+import {grow,keys} from '../writing/write.js';
+grow([['The first reading: task','The sentence about parrots does not help to answer the question. <b>Take it out.</b>'],['The second reading: verbs','A dog <b>needs</b> food. A child <b>can help</b>. My cousin <b>got</b> a rabbit. At first he <b>forgot</b>. Children who <b>have</b> no brothers or sisters.'],['The third reading: small words','After <b>a month</b>. <b>In addition</b>. Children feel less lonely <b>at home</b>.'],['The corrected paragraph','I agree that pets are good for children. The main reason is that pets teach children to be responsible. A dog needs food and a walk every day, and a child can help with this. For example, my cousin got a rabbit when he was seven. At first he forgot to clean its box, but after a month he did it without his mother. In addition, pets are good friends for children who have no brothers or sisters. As a result, children feel less lonely at home.']]);keys();
+</script></body></html>

@@ -37,3 +37,4 @@ figure.dia{--g:light-dark(#c9e6bf,#2f5a2d);--w:light-dark(#b9ddf6,#1f4d6e);--r:l
 figure.dia .lb{fill:var(--ink);font-size:13.5px}figure.dia .no{fill:var(--act);font-size:16px;font-weight:700}
 figure.maps{max-width:680px}figure.maps .lb{font-size:12.5px}.mp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;font-weight:600}.mp svg{margin-top:4px}.mp text{font-weight:400}
 .north{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--soft);margin:8px 0 0}.north svg{width:18px;height:18px;flex:none}
+.clock{position:sticky;top:0;background:var(--bg);padding:8px 0;margin:8px 0;z-index:1}.clock .count{font-size:20px;min-width:3.2em}

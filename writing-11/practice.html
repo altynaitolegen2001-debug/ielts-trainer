@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 11. Two-part Question. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Four short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. Build a paragraph</h2>
+<div class="task">Many adults start to learn something new after they finish university, for example a language or a musical instrument. Why do they do this? Do you think it is a good idea?</div>
+<p>This paragraph answers the first question. Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="a"></div>
+<h2>2. Choose the best answer</h2><p>Think about what the examiner wants to see.</p><div id="b"></div>
+<h2>3. Add the missing words</h2><p>These sentences make one paragraph. They answer the <b>second</b> question. Choose the best words for each gap.</p>
+<div class="task">Many people watch films at home and do not go to the cinema. What are the reasons for this? Do you think that cinemas will disappear in the future?</div><div id="c"></div>
+<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'order',{items:[
+'There are two main reasons why adults start to learn something new.',
+'Firstly, some of them need a new skill for their job.',
+'For example, my father started English lessons at forty because his company began to work with foreign partners.',
+'Secondly, other adults study simply for pleasure.',
+'They finally have the time and money for a hobby that they wanted to try as children.'],start:[4,2,0,3,1],
+why:['(a direct answer: two reasons)','(reason 1)','(example of a skill for a job)','(reason 2)','(“they” = the adults who study for pleasure)']});
+exercise($('#b'),'choice',[
+{q:'<b>Task:</b> Many people like to take photos of their food. Why do they do this? Is it a good or a bad thing?<br>Which introduction is the best?',opts:['Food is an important part of our life, and there are many kinds of food in the world.','Some people think that photos of food are good, while others disagree. I will discuss both views.','In cafes, we often see people with a phone above their plate. They do this to share their life with friends, and I think that it is a harmless hobby.'],a:2,why:'It gives the topic and short answers to both questions. The first one is too general, and the second one answers a different type of question.'},
+{q:'Which sentence is the best start for the paragraph about the <b>second</b> question?',opts:['As for the second question, I believe that this habit is not dangerous.','The main reason is that food looks beautiful.','Is it a good or a bad thing?'],a:0,why:'It is a direct answer to question 2. The second sentence answers question 1. Do not repeat the question.'},
+{q:'A student wrote a good essay, but only about the first question. What will happen?',opts:['Nothing, because the essay is good.','The mark for task response will be lower.','The examiner will not read it.'],a:1,why:'The task has two parts. If one part is missing, the answer is not complete.'},
+{q:'Which conclusion is the best for the same essay?',opts:['In conclusion, people take photos of food to share them with friends, and I do not see any harm in this.','In conclusion, people should eat more vegetables.','In conclusion, there are two questions in this essay, and I answered them.'],a:0,why:'It repeats both answers in a short form. The second one has a new idea, and the third one gives no answers.'}]);
+exercise($('#c'),'gap',[
+{q:'As for the second question, I ___ that cinemas will disappear.',opts:['think not','do not think','am not think'],a:1,why:'The usual form is <em>I do not think that</em> …'},
+{q:'The main reason ___ a cinema gives a different experience.',opts:['is because of','that','is that'],a:2,why:'<em>The main reason is that</em> + full sentence.'},
+{q:'___, a big screen and loud sound make an action film more exciting.',opts:['For example','However','In conclusion'],a:0,why:'This sentence shows what is different, so it is an example.'},
+{q:'In addition, people like to go out ___ they want to spend time with friends.',opts:['although','because','so'],a:1,why:'The second part explains why people go out.'},
+{q:'___, some small cinemas may close if tickets become too expensive.',opts:['As a result','For instance','However'],a:2,why:'This is the opposite idea: cinemas will not disappear, but some may close.'}]);
+exercise($('#d'),'choice',[
+{q:'I do not understand why do people smoke.',opts:['I do not understand','why do people','smoke'],a:1,why:'I do not understand <b>why people</b> smoke. This is not a question.'},
+{q:'The reason is because children copy their parents.',opts:['The reason is because','children copy','their parents'],a:0,why:'<b>The reason is that</b> children copy their parents.'},
+{q:'Bad weather makes some people to feel sad.',opts:['Bad weather makes','some people','to feel sad'],a:2,why:'Bad weather makes some people <b>feel sad</b>.'},
+{q:'Stress has a bad affect on our sleep.',opts:['Stress has','a bad affect','on our sleep'],a:1,why:'Stress has a bad <b>effect</b> on our sleep. After <em>a bad</em> we need a noun.'},
+{q:'In the past, families are bigger than today.',opts:['In the past','families are','than today'],a:1,why:'In the past, <b>families were</b> bigger than today.'},
+{q:'I think it is important help older neighbours.',opts:['I think','older neighbours','important help'],a:2,why:'I think it is <b>important to help</b> older neighbours.'}]);
+</script></body></html>

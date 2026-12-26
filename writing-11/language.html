@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 11. Two-part Question. Language for Two-part Questions</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Language for Two-part Questions</h1>
+<p>You already know phrases for reasons and opinions. Here you learn how to <b>move from one question to the other</b>.</p>
+<div class="wrap"><table><tr><th>What you want to do</th><th>Phrase</th></tr>
+<tr><td>Give the topic</td><td><b>In the past,</b> …, <b>but today</b> …<br><b>More and more people</b> …</td></tr>
+<tr><td>Answer “Why?”</td><td><b>This happens because</b> …<br><b>There are two main reasons for this.</b></td></tr>
+<tr><td>Go to question 2</td><td><b>As for the second question,</b> …</td></tr>
+<tr><td>Give your opinion</td><td><b>I think that it is important to</b> …<br><b>I believe that this is a good thing because</b> …</td></tr>
+<tr><td>Say what it does to people</td><td><b>This affects</b> …<br><b>This makes people</b> tired / happy / nervous.</td></tr></table></div>
+<h2>Turn the question into your answer</h2>
+<p>You can use the words of the question to start a paragraph. Change the word order: an answer is not a question.</p>
+<div class="wrap"><table><tr><th>Question</th><th>Start of the answer</th></tr>
+<tr><td>Why do people keep old things?</td><td>People keep old things <b>because</b> …</td></tr>
+<tr><td>Is it important to read news?</td><td>I think that <b>it is</b> important to read news.</td></tr>
+<tr><td>How does noise affect children?</td><td>Noise <b>affects</b> children in two ways.</td></tr></table></div>
+<h2>Be careful</h2>
+<ul><li><span class="x">I will explain why do people move.</span> → <b class="y">I will explain why people move.</b></li><li><span class="x">The reason is because</span> → <b class="y">The reason is that</b>.</li><li><span class="x">It makes people to feel tired.</span> → <b class="y">It makes people feel tired.</b> No <em>to</em> after <em>make somebody</em>.</li><li><span class="x">This effects our health.</span> → <b class="y">This affects our health.</b> <em>Affect</em> is a verb, <em>an effect</em> is a noun.</li></ul>
+<h2>Exercise 1. Choose the words</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Join the sentences</h2><p>Write one sentence. Use the words in brackets, and do not change the other words if you do not need to.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'gap',[
+{q:'It is easy to understand why ___ fast food.',opts:['do people like','people like','like people'],a:1,why:'This is not a question, so we use normal word order: <em>people like</em>.'},
+{q:'The main reason is ___ tickets are cheap.',opts:['because','that','because of'],a:1,why:'We say <em>the reason is that</em> …'},
+{q:'Loud music makes it difficult to study. It ___ our work.',opts:['effects','affects','affect'],a:1,why:'<em>Affect</em> is a verb, and after <em>it</em> we need -s.'},
+{q:'A long journey makes children ___ tired.',opts:['feel','to feel','feeling'],a:0,why:'<em>Make somebody do</em> something, without <em>to</em>.'},
+{q:'___ the second question, I believe that this is a bad thing.',opts:['About of','For','As for'],a:2,why:'<em>As for</em> shows that you go to the next question.'},
+{q:'In the past, people ___ letters, but today they send messages.',opts:['write','wrote','have written'],a:1,why:'<em>In the past</em> needs the past simple.'}]);
+exercise($('#b'),'join',[
+{q:'People wrote letters in the past. They use phones today. <b>(but)</b>',ok:['People wrote letters in the past, but they use phones today.','People wrote letters in the past but they use phones today.','In the past, people wrote letters, but today they use phones.','In the past people wrote letters, but today they use phones.','People wrote letters in the past, but today they use phones.'],why:'This is a simple way to start an introduction.'},
+{q:'Many people buy small cars. They are easy to park. <b>(The main reason is that)</b><br>Start with: Many people buy small cars.',ok:['Many people buy small cars. The main reason is that they are easy to park.'],why:'After <em>The main reason is that</em>, write a full sentence.'},
+{q:'I had a dog. I met many people in the park. <b>(when)</b>',ok:['When I had a dog, I met many people in the park.','I met many people in the park when I had a dog.'],why:'<em>When</em> is useful for examples from your life.'},
+{q:'Some people live alone. They often feel lonely. <b>(who)</b>',ok:['Some people who live alone often feel lonely.','People who live alone often feel lonely.'],why:'<em>Who</em> takes the place of <em>they</em>.'},
+{q:'You learn something new every day. Your brain stays young. <b>(if)</b>',ok:['If you learn something new every day, your brain stays young.','If you learn something new every day, your brain will stay young.','Your brain stays young if you learn something new every day.','Your brain will stay young if you learn something new every day.'],why:'After <em>if</em>, use the present.'}]);
+</script></body></html>
