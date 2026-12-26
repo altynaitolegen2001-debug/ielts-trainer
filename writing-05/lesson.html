@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 5. Opinion Essay. How to Build an Opinion Essay</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>How to Build an Opinion Essay</h1>
+<p>In this lesson you will see how one essay is made: from the question to the plan, and from the plan to the text.</p>
+<div class="task">Some people think that schools should stop giving homework to children. Do you agree or disagree?</div>
+<h2>Step 1. Read the question</h2>
+<ul><li><b>Topic:</b> homework for schoolchildren.</li><li><b>Idea:</b> schools should stop giving it.</li><li><b>Your job:</b> say if you agree or disagree, and explain why.</li></ul>
+<p>There is no right or wrong opinion. The examiner wants a <b>clear</b> opinion with good reasons. The easiest way is to choose one side and keep it to the end.</p>
+<h2>Step 2. Make a plan</h2>
+<p>Our opinion: <b>disagree</b>. We need two reasons. Each reason needs an explanation and an example.</p>
+<div class="wrap"><table><tr><th></th><th>Reason</th><th>Why?</th><th>Example</th></tr>
+<tr><td>1</td><td>helps to remember</td><td>we forget new things if we do not use them</td><td>ten English words</td></tr>
+<tr><td>2</td><td>teaches children to work alone</td><td>they plan their time</td><td>my brother’s history project</td></tr>
+<tr><td>Other side</td><td>children get tired</td><td>only if there is too much</td><td>half an hour a day is enough</td></tr></table></div>
+<h2>Step 3. Turn the plan into a paragraph</h2>
+<p>Press the button and watch how reason 1 becomes a paragraph. Before each press, try to say the next sentence yourself.</p>
+<div class="essay" id="grow" aria-live="polite"></div>
+<div class="row"><button id="next">Show the first sentence</button></div>
+<h2>Step 4. Read the whole essay</h2>
+<p>Press a button to see each part in the text.</p>
+<div class="row key"><button class="op" aria-pressed="true">Opinion</button><button class="ts" aria-pressed="false">Main idea of the paragraph</button><button class="ln" aria-pressed="false">Linking words</button><button class="cx" aria-pressed="false">Complex sentences</button></div>
+<div class="essay on-op" id="model">
+<p><small>Introduction: topic and opinion</small>In many countries, children do homework every evening. Some people believe that schools should stop giving it. <mark class="op">I disagree with this view</mark> <mark class="cx">because homework helps children to remember their lessons and teaches them to work alone.</mark></p>
+<p><small>Reason 1</small><mark class="ts"><mark class="ln">The main reason is that</mark> homework helps children to remember what they learn.</mark> <mark class="cx">Lessons are short, and children often forget new information when they do not use it again.</mark> <mark class="ln">For example</mark>, a student who learns ten English words in class may forget most of them in a few days. <mark class="ln">However</mark>, <mark class="cx">if she writes sentences with these words at home, she will remember them for much longer.</mark> <mark class="ln">As a result</mark>, the next lesson is easier for her.</p>
+<p><small>Reason 2</small><mark class="ts"><mark class="ln">Another reason is that</mark> homework teaches children to work without a teacher.</mark> At home, they have to plan their time, find information and check their own answers. <mark class="ln">For instance</mark>, <mark class="cx">when my brother had a history project, he made a plan and wrote one page every evening.</mark> Nobody told him what to do. <mark class="cx">This skill is very useful later because university students and workers must organise their own time.</mark></p>
+<p><small>The other side and your answer</small><mark class="ts"><mark class="ln">Some people say that</mark> homework makes children tired and leaves them no time for sport or friends.</mark> <mark class="cx">This can be true if teachers give too much.</mark> <mark class="ln">However</mark>, <mark class="op">the answer is to give less homework, not to stop it completely.</mark> Half an hour a day still leaves enough free time.</p>
+<p><small>Conclusion: the same opinion in other words</small><mark class="ln">In conclusion</mark>, <mark class="op">I do not agree that schools should stop giving homework.</mark> <mark class="cx">Although it takes some free time, it helps children to remember their lessons and prepares them for adult life.</mark></p></div>
+<h2>Remember</h2>
+<ul><li>Write at least <b>250 words</b>. You have about <b>40 minutes</b>.</li><li>Give your opinion in the introduction and in the conclusion. It must be the <b>same</b> opinion.</li><li>One paragraph = one main idea + explanation + example.</li><li>The paragraph about the other side is useful, but not necessary. Your two reasons are more important.</li></ul>
+</main>
+<script type="module">
+import {$,$$} from '../writing/app.js';
+const S=[['Main idea','The main reason is that homework helps children to remember what they learn.'],['Explanation: why?','Lessons are short, and children often forget new information when they do not use it again.'],['Example','For example, a student who learns ten English words in class may forget most of them in a few days. However, if she writes sentences with these words at home, she will remember them for much longer.'],['Result','As a result, the next lesson is easier for her.']];
+let n=0;$('#next').onclick=()=>{if(n===S.length){n=0;$('#grow').innerHTML=''}
+ const p=document.createElement('p');p.innerHTML=`<small>${S[n][0]}</small>${S[n][1]}`;$('#grow').append(p);n++;
+ $('#next').textContent=n<S.length?'Next sentence: '+S[n][0].toLowerCase().replace(': why?',''):'Start again'};
+$$('.key button').forEach(b=>b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);$('#model').classList.toggle('on-'+b.className,v)});
+</script></body></html>

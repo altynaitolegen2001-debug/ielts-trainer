@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 5. Opinion Essay. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Four short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. Build a paragraph</h2>
+<div class="task">Some people think that children should learn to play a musical instrument at school. Do you agree or disagree?</div>
+<p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="a"></div>
+<h2>2. Choose the best answer</h2><p>Think about what the examiner wants to see.</p><div id="b"></div>
+<h2>3. Add the linking words</h2><p>These sentences make one paragraph. Choose the best word for each gap.</p>
+<div class="task">Some people think that zoos should be closed. Do you agree or disagree?</div><div id="c"></div>
+<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'order',{items:[
+'The main reason is that music teaches children to be patient.',
+'Nobody can play a song well on the first day, so they have to practise a little every week.',
+'For example, my cousin needed three months to learn one short song on the guitar.',
+'At first she wanted to stop, but in the end she played it at a school concert.',
+'As a result, she now believes that she can learn other difficult things too.'],start:[2,4,0,3,1],
+why:['(main idea)','(explanation: why patience is necessary)','(example)','(the example continues: “she” is the cousin)','(result)']});
+exercise($('#b'),'choice',[
+{q:'<b>Task:</b> Some people think that all shops should close on Sundays. Do you agree or disagree?<br>Which sentence is the best opinion for the introduction?',opts:['This essay will discuss shops on Sundays.','I disagree with this idea because many people only have time to shop at the weekend.','There are advantages and disadvantages of this idea.'],a:1,why:'It answers the question and gives a reason. The first sentence gives no opinion. The third one answers a different type of question.'},
+{q:'Which sentence is the best start for a paragraph in the same essay?',opts:['For example, my mother works until 8 p.m.','Shops are very popular in my city, and I like them.','The main reason is that many people work from Monday to Saturday.'],a:2,why:'The first sentence of a paragraph gives the main idea. An example comes later. The second sentence does not support the opinion.'},
+{q:'The writer <b>disagrees</b> in the introduction. Which conclusion is the best?',opts:['In conclusion, I do not think that shops should close on Sundays, because working people need them.','In conclusion, everyone has a different opinion about shops.','In conclusion, shops should close on Sundays so that workers can rest.'],a:0,why:'The opinion is the same as in the introduction. The second conclusion has no opinion, and the third one changes it.'},
+{q:'Which introduction uses the writer’s own words?',opts:['Some people think that all shops should close on Sundays. I disagree.','In some countries, shops do not open on Sundays. Some people would like every country to do the same, but I disagree.','I disagree. All shops should close on Sundays is a bad idea.'],a:1,why:'Do not copy the question. Say the same idea in other words. The third introduction also has a grammar problem.'}]);
+exercise($('#c'),'gap',[
+{q:'___ zoos protect animals that are in danger.',opts:['The main reason is that','As a result,','In conclusion,'],a:0,why:'This is the main idea of the paragraph.'},
+{q:'In nature, some animals have lost their homes ___ people cut down forests.',opts:['although','because','so'],a:1,why:'Cutting down forests is the cause.'},
+{q:'___, there were only a few wild horses of one kind left in the last century, and they lived in zoos.',opts:['However','For example','In conclusion'],a:1,why:'The horses are one example of animals in danger.'},
+{q:'Zoos cared for them and helped them to have babies. ___, these horses now live in nature again.',opts:['For example','However','As a result'],a:2,why:'This happened because of the work of the zoos.'},
+{q:'___ some zoos are too small, good zoos save animals.',opts:['Because','Although','However,'],a:1,why:'There are two opposite ideas in one sentence, so we need <em>although</em>. <em>However</em> starts a separate sentence.'}]);
+exercise($('#d'),'choice',[
+{q:'I am agree that students should learn two languages.',opts:['I am agree','should learn','two languages'],a:0,why:'I <b>agree</b> that students should learn two languages.'},
+{q:'Parents should to spend more time with their children.',opts:['Parents','should to spend','their children'],a:1,why:'Parents <b>should spend</b> more time with their children.'},
+{q:'Although cars are useful, but they make the air dirty.',opts:['are useful','but they','make the air dirty'],a:1,why:'Although cars are useful, <b>they</b> make the air dirty. Use <em>although</em> or <em>but</em>, not both.'},
+{q:'A child who read every day knows more words.',opts:['who read','every day','knows more words'],a:0,why:'A child who <b>reads</b> every day knows more words. One child = he or she, so we need -s.'},
+{q:'People which live in big cities often feel stressed.',opts:['People which','in big cities','often feel'],a:0,why:'People <b>who</b> live in big cities often feel stressed. Use <em>who</em> for people.'},
+{q:'If the city will build more parks, people will walk more.',opts:['will build','more parks','will walk'],a:0,why:'If the city <b>builds</b> more parks, people will walk more. After <em>if</em>, use the present.'}]);
+</script></body></html>

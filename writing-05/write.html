@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 5. Opinion Essay. Write Your Essay</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Write Your Essay</h1>
+<p>Now write a full essay. There is no timer in this chapter: take your time and do it well.</p>
+<div class="row key" id="tabs"><button aria-pressed="true">Task 1. Phones</button><button aria-pressed="false">Task 2. Transport (extra)</button></div>
+<div class="task" id="q"></div>
+<h2>1. Plan</h2><p>Choose one side. Write short notes, not full sentences.</p>
+<div id="plan"></div>
+<h2>2. Write</h2><p>At least 250 words. Your text is saved in this browser.</p>
+<textarea id="t" rows="16" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Your essay"></textarea>
+<div class="row"><span class="count" id="n" role="status"></span></div>
+<h2>3. Check</h2><p>Read your essay again and tick each point.</p><div id="ch"></div>
+<div class="row"><button id="done">Finish and see a sample answer</button><button class="alt" id="copy">Copy my essay</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Sample answer</h2><p>Your essay can be very different. Compare the structure, not the opinion.</p><div class="essay" id="m"></div>
+<h2>Now improve your essay</h2><ol><li>Find your weakest paragraph. Does it have a main idea, an explanation and an example?</li><li>Write that paragraph again in the box above.</li><li>Join two short sentences with <em>because</em>, <em>although</em>, <em>when</em> or <em>which</em>.</li></ol></div>
+</main>
+<script type="module">
+import {$,$$,words,store} from '../writing/app.js';
+const T=[
+{
+"q": "Some people think that schools should ban mobile phones. Do you agree or disagree?",
+"m": "Most students today bring a mobile phone to school every day. Some people think that schools should not allow this. I agree with this view because phones make it harder to study and stop students from talking to each other.\nThe main reason is that phones take students’ attention away from the lesson. When a message arrives, most teenagers want to read it immediately, even if the teacher is speaking. For example, a student who checks a message during a maths lesson may miss one important step and then not understand the whole topic. If phones stay in a locker, this problem disappears. As a result, students can follow the lesson and finish more work in class.\nAnother reason is that phones change the way students spend their breaks. In many schools, friends sit next to each other but look at their own screens. When my school asked us to leave our phones in a box, the first week was boring. After that, we started to play volleyball and talk more, and new students found friends faster. For this reason, I think a ban is good for friendship as well as for marks.\nSome parents say that they need to contact their children during the day. This is important, but it does not mean that every student needs a phone in class. Parents can call the school office, and students can use their phones after the last lesson.\nIn conclusion, I agree that schools should ban mobile phones. Although phones are useful in daily life, students learn better and make friends more easily without them."
+},
+{
+"q": "Some people think that public transport should be free for everyone. Do you agree or disagree?",
+"m": "In many cities, people pay for buses and trains every day. Some people believe that these services should cost nothing. I disagree with this idea because it would be too expensive and would not make the service better.\nThe main reason is the cost. Buses need fuel, drivers and repairs, and somebody has to pay for all of this. If passengers do not buy tickets, the government will have to use money from taxes. For example, a city may have to spend less on hospitals or schools in order to keep its buses free. This is not fair to people who live in villages and never use city buses.\nAnother reason is that free transport can become crowded and slow. When something is free, people use it even if they do not need it. For instance, many students in my city would take a bus for one stop instead of walking for five minutes. As a result, workers who really need the bus would have to wait for the next one. If the city keeps the money from tickets, it can buy more buses and make them cleaner and safer.\nSome people say that free buses would help poor families. This is true, but the city can help them in another way. It can give free tickets to children, older people and families with a low income, while other passengers continue to pay.\nIn conclusion, I do not agree that public transport should be free for everyone. A better plan is to help the people who need it most and use the ticket money to improve the service."
+}
+];
+const F=['My opinion','Reason 1','Why? Example','Reason 2','Why? Example','The other side (extra)'];
+const C=['My opinion is clear in the introduction.','The conclusion gives the same opinion in other words.','Each main paragraph has one idea, an explanation and an example.','I used linking words: The main reason is that, For example, However, As a result.','I have at least three complex sentences.','I checked verbs: he/she + -s, no “to” after should, must, can.','I wrote at least 250 words.'];
+let k=0,d;const key=()=>'writing-05-'+k,save=()=>store.set(key(),d);
+function load(){d={text:'',plan:[],ch:[],done:false,...store.get(key())};$('#q').textContent=T[k].q;$('#err').textContent='';
+ $('#plan').innerHTML=F.map(f=>`<label class="f">${f}<input type="text" lang="en" maxlength="200" autocomplete="off"></label>`).join('');
+ $$('#plan input').forEach((e,i)=>{e.value=d.plan[i]||'';e.oninput=()=>{d.plan[i]=e.value;save()}});
+ $('#ch').innerHTML=C.map(c=>`<label class="o"><input type="checkbox"><span>${c}</span></label>`).join('');
+ $$('#ch input').forEach((e,i)=>{e.checked=!!d.ch[i];e.onchange=()=>{d.ch[i]=e.checked;save()}});
+ $('#t').value=d.text;count();res()}
+function count(){const n=words($('#t').value);$('#n').textContent=`Words: ${n} / 250`;$('#n').classList.toggle('y',n>=250)}
+function res(){$('#res').hidden=!d.done;$('#m').innerHTML=T[k].m.split('\n').map(p=>`<p>${p}</p>`).join('')}
+$('#t').oninput=()=>{d.text=$('#t').value;save();count()};
+$('#done').onclick=()=>{const n=words(d.text);if(n<200){$('#err').textContent=`You have ${n} words. Write at least 200 to see the sample. In the exam you need 250.`;return $('#t').focus()}
+ $('#err').textContent=n<250?`You have ${n} words. In the exam you must write at least 250 words.`:'';d.done=true;save();res();$('#res').scrollIntoView()};
+$('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(T[k].q+'\n\n'+d.text);b.textContent='Copied'}catch{$('#t').focus();$('#t').select();b.textContent='Text selected. Press Ctrl+C or ⌘C'}setTimeout(()=>b.textContent='Copy my essay',2500)};
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>{k=i;$$('#tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));load()});
+load();
+</script></body></html>

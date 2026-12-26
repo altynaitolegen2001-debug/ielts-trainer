@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 5. Opinion Essay. Language for Opinion Essays</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Language for Opinion Essays</h1>
+<p>You do not need many phrases. Learn these ten and use them correctly.</p>
+<div class="wrap"><table><tr><th>What you want to do</th><th>Phrase</th></tr>
+<tr><td>Give your opinion</td><td><b>I agree with this view because</b> …<br><b>I disagree with this idea because</b> …<br><b>I believe that</b> …</td></tr>
+<tr><td>Start a reason</td><td><b>The main reason is that</b> …<br><b>Another reason is that</b> …</td></tr>
+<tr><td>Give an example</td><td><b>For example,</b> …</td></tr>
+<tr><td>Show a result</td><td><b>As a result,</b> …</td></tr>
+<tr><td>Show the other side</td><td><b>Some people say that</b> …<br><b>However,</b> …</td></tr>
+<tr><td>Finish the essay</td><td><b>In conclusion,</b> …</td></tr></table></div>
+<h2>Be careful</h2>
+<ul><li><span class="x">I am agree</span> → <b class="y">I agree</b>. <em>Agree</em> is a verb.</li><li><span class="x">According to me</span> → <b class="y">In my opinion</b>.</li><li><span class="x">Schools should to ban</span> → <b class="y">Schools should ban</b>. No <em>to</em> after <em>should, must, can</em>.</li><li><em>However</em>, <em>For example</em> and <em>As a result</em> start a new sentence. Put a comma after them.</li></ul>
+<h2>Exercise 1. Choose the phrase</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Join the sentences</h2><p>Write one sentence. Use the word in brackets, and do not change the other words if you do not need to.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'gap',[
+{q:'___ this view because young people need more sleep.',opts:['I am agree with','I agree with','I agree that'],a:1,why:'<em>Agree</em> is a verb, so we do not say “I am agree”. Use <em>agree with</em> + noun and <em>agree that</em> + sentence.'},
+{q:'___ sport makes children healthy.',opts:['The main reason is that','The main reason because','Main reason'],a:0,why:'After <em>The main reason is that</em> we write a full sentence.'},
+{q:'Many teenagers go to bed late. ___, they are tired in the morning.',opts:['For example','However','As a result'],a:2,why:'Being tired is the result of going to bed late.'},
+{q:'Some people say that museums are boring. ___, modern museums have games and films.',opts:['However','As a result','In conclusion'],a:0,why:'The second sentence gives the opposite idea.'},
+{q:'Reading helps us to learn new words. ___, I learned the word “anchor” from a book about ships.',opts:['However','For example','In conclusion'],a:1,why:'The second sentence is one real case, so it is an example.'},
+{q:'___, I believe that every city needs more parks.',opts:['In conclusion','For example','Because'],a:0,why:'This sentence gives the opinion again at the end of the essay.'}]);
+exercise($('#b'),'join',[
+{q:'Many people drive to work. Buses are slow. <b>(because)</b>',ok:['Many people drive to work because buses are slow.','Because buses are slow, many people drive to work.'],why:'If you start with <em>because</em>, put a comma in the middle.'},
+{q:'Children play outside. They sleep better. <b>(when)</b>',ok:['When children play outside, they sleep better.','Children sleep better when they play outside.','They sleep better when children play outside.'],why:'The time part can be first or second. If it is first, use a comma.'},
+{q:'Fast food is cheap. It is bad for our health. <b>(although)</b>',ok:['Although fast food is cheap, it is bad for our health.','Fast food is bad for our health although it is cheap.','Fast food is bad for our health, although it is cheap.','Although it is cheap, fast food is bad for our health.'],why:'Do not write <em>but</em> in a sentence with <em>although</em>.'},
+{q:'Schools give less homework. Students have more free time. <b>(if)</b>',ok:['If schools give less homework, students will have more free time.','If schools give less homework, students have more free time.','Students will have more free time if schools give less homework.','Students have more free time if schools give less homework.'],why:'After <em>if</em> use the present: <em>if schools give</em>, not <em>if schools will give</em>.'},
+{q:'Some students live far from school. They need a phone. <b>(who)</b>',ok:['Students who live far from school need a phone.','Some students who live far from school need a phone.'],why:'<em>Who</em> takes the place of <em>they</em>, so do not write both.'}]);
+</script></body></html>
