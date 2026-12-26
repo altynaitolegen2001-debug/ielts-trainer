@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 1. Sentences and Paragraphs. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Four short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. Build a paragraph</h2>
+<div class="task">Why do many people like to have a pet?</div>
+<p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="a"></div>
+<h2>2. Choose the best answer</h2><p>Think about sentences and main ideas.</p><div id="b"></div>
+<h2>3. Add the joining words</h2><p>These sentences make one paragraph. Choose the best word for each gap.</p>
+<div class="task">Why is breakfast important for students?</div><div id="c"></div>
+<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'order',{items:[
+'Many people like to have a pet because an animal is a good friend.',
+'People who live alone can feel sad when they come home to an empty flat.',
+'For example, my grandmother was very lonely when she moved to a new city.',
+'Then we gave her a small dog, and she began to walk with it every morning.',
+'As a result, she met other dog owners and now has many friends.'],start:[3,1,4,0,2],
+why:['(main idea)','(explanation: why people need a friend)','(example)','(the example continues: “her” is the grandmother)','(result)']});
+exercise($('#b'),'choice',[
+{q:'Which sentence is correct?',opts:['Is important to drink water.','It is important to drink water.','Important to drink water.'],a:1,why:'The subject is <em>it</em> and the verb is <em>is</em>. The other two have no subject.'},
+{q:'<b>Task:</b> Why is it good to live near your school?<br>Which sentence is the best main idea?',opts:['My school has three floors.','Living near your school saves a lot of time.','For example, my friend walks to school.'],a:1,why:'It answers the question and can be explained. The first sentence is only a fact, and the third one is an example.'},
+{q:'<b>Main idea:</b> Living near your school saves a lot of time.<br>Which sentence does <b>not</b> belong in this paragraph?',opts:['Students can leave home ten minutes before the first lesson.','They do not wait for a bus in the morning.','Some schools have very good teachers.'],a:2,why:'Good teachers are important, but this sentence is not about time.'},
+{q:'Which text uses joined sentences correctly?',opts:['I like my town. It is quiet. It is green. It has a river.','I like my town because it is quiet and green, and it has a river.','I like my town, it is quiet, it is green, it has a river.'],a:1,why:'The first text is correct but sounds like a list. The third one joins sentences with only commas, which is a mistake.'}]);
+exercise($('#c'),'gap',[
+{q:'Breakfast is important ___ it gives students energy for the morning.',opts:['because','but','although'],a:0,why:'Energy is the reason. This is the main idea of the paragraph.'},
+{q:'___ students do not eat in the morning, they often feel tired and think about food.',opts:['Although','When','But'],a:1,why:'<em>When</em> shows the time or situation.'},
+{q:'___, my brother never ate breakfast last year.',opts:['As a result','However','For example'],a:2,why:'The brother is one real case, so this is an example.'},
+{q:'He was hungry during the second lesson, ___ he could not listen to the teacher.',opts:['so','because','who'],a:0,why:'Not listening is the result of being hungry.'},
+{q:'Now he eats an egg and some bread every morning. ___, he can work well until lunch.',opts:['For example','As a result','Although'],a:1,why:'Working well is the result of eating breakfast.'}]);
+exercise($('#d'),'choice',[
+{q:'In my street many small shops.',opts:['In my street','many small shops','there is no verb'],a:2,why:'<b>There are</b> many small shops in my street.'},
+{q:'Because the ticket was expensive, so we did not go.',opts:['Because','so we','did not go'],a:1,why:'Because the ticket was expensive, <b>we</b> did not go. Use one joining word, not two.'},
+{q:'My sister work in a bank and she likes it.',opts:['work','in a bank','she likes'],a:0,why:'My sister <b>works</b> in a bank and she likes it.'},
+{q:'The film was long, we were tired.',opts:['was long','long, we','were tired'],a:1,why:'The film was long, <b>so</b> we were tired. A comma cannot join two sentences alone.'},
+{q:'I have a friend which lives in London.',opts:['have a friend','which lives','in London'],a:1,why:'I have a friend <b>who</b> lives in London.'},
+{q:'People is very friendly in small towns.',opts:['People is','very friendly','small towns'],a:0,why:'People <b>are</b> very friendly in small towns. <em>People</em> is plural.'}]);
+</script></body></html>

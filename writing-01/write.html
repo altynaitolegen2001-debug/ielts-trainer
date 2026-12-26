@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 1. Sentences and Paragraphs. Write Your Paragraph</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Write Your Paragraph</h1>
+<p>Now write one paragraph. There is no timer: take your time and do it well.</p>
+<div class="row key" id="tabs"><button aria-pressed="true">Task 1. Languages</button><button aria-pressed="false">Task 2. Travelling (extra)</button></div>
+<div class="task" id="q"></div>
+<h2>1. Plan</h2><p>Write short notes, not full sentences.</p>
+<div id="plan"></div>
+<h2>2. Write</h2><p>One paragraph, 70–100 words. Your text is saved in this browser.</p>
+<textarea id="t" rows="9" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Your text"></textarea>
+<div class="row"><span class="count" id="n" role="status"></span></div>
+<h2>3. Check</h2><p>Read your text again and tick each point.</p><div id="ch"></div>
+<div class="row"><button id="done">Finish and see a sample answer</button><button class="alt" id="copy">Copy my paragraph</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Sample answer</h2><p>Your answer can be very different. Compare the structure, not the ideas.</p><div class="essay" id="m"></div>
+<h2>Now improve your paragraph</h2><ol><li>Find a sentence that does not help your main idea. Take it out or change it.</li><li>Find two short sentences and join them.</li><li>Is your example clear? Add one detail: who, when or what happened next.</li></ol></div>
+</main>
+<script type="module">
+import {writer} from '../writing/write.js';
+writer({"key": "writing-01", "min": 70, "gate": 50, "tasks": [{"q": "Why is it useful to learn a foreign language?", "m": "It is useful to learn a foreign language because it helps people to find a better job. Many companies work with partners from other countries, so they need people who can write emails and speak on the phone in English or Chinese. If two people have the same experience, the manager will usually choose the one who knows a foreign language. For example, my sister worked in a small shop, but she studied English every evening. After a year, she got a job in an international hotel. As a result, she earns more money and meets interesting people every day."}, {"q": "Why do many people enjoy travelling?", "m": "Many people enjoy travelling because they can see how other people live. At home, every day is often the same, and we eat the same food and talk to the same people. When we visit a new place, we notice different houses, clothes and traditions. For example, last summer my family stayed in a small village in the mountains. We helped our hosts to make bread, and they told us old stories about their village. As a result, I learned more in one week than I usually learn from books, and I still write to my new friends."}], "fields": ["My main idea (only one!)", "Why is it true?", "Example: who, what, what happened?", "Result"], "checks": ["The first sentence gives my main idea.", "All the other sentences help this idea.", "I explained the idea and gave an example.", "Every sentence has a subject and a verb.", "I have at least two complex sentences: because, when, if, although, who, which.", "I did not join sentences with only a comma.", "I wrote at least 70 words."]});
+</script></body></html>

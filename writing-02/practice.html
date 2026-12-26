@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 2. Planning and Introductions. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Four short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. What does the question ask?</h2><p>Read each question and choose what you must do.</p><div id="a"></div>
+<h2>2. Put the plan in order</h2>
+<div class="task">Some people think that everyone should learn to swim. Do you agree or disagree?</div>
+<p>Tap the notes in the right order. Tap a note again to remove it.</p><div id="b"></div>
+<h2>3. Choose the best introduction</h2><p>Look for the topic in the writer’s own words and a clear answer.</p><div id="c"></div>
+<h2>4. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'choice',[
+{q:'More and more people eat in restaurants. What are the advantages and disadvantages of this?',opts:['Say if you agree or disagree.','Write about the good and the bad sides.','Say how to solve the problem.'],a:1,why:'Advantages are good sides, and disadvantages are bad sides. You need both.'},
+{q:'Many teenagers sleep less than seven hours. Why does this happen? What can be done about it?',opts:['Explain the causes and give solutions.','Write only about the causes.','Discuss two opinions.'],a:0,why:'There are two questions. “Why” asks about causes, and “What can be done” asks about solutions. Answer both.'},
+{q:'Some people think that all museums should be free. Do you agree or disagree?',opts:['Write the history of museums.','Write about both sides and give no opinion.','Give your opinion and support it with reasons.'],a:2,why:'“Do you agree or disagree?” asks for your opinion.'},
+{q:'Some people like to live in a house, while others prefer a flat. Discuss both views and give your own opinion.',opts:['Write only about the view that you like.','Explain both views and say what you think.','Explain both views. Your opinion is not necessary.'],a:1,why:'The instruction has two parts: both views <b>and</b> your opinion.'}]);
+exercise($('#b'),'order',{items:[
+'Opinion: agree',
+'First reason: swimming can save your life',
+'Example: a boy fell into a river and swam to the side',
+'Second reason: it is a healthy sport for every age',
+'Example: my grandfather swims twice a week',
+'Conclusion: agree, everyone needs this skill'],start:[4,1,5,2,0,3],
+why:['(answer the question first)','(first idea)','(this example is about danger, so it goes with the first reason)','(second idea)','(this example is about age and health)','(the same opinion again)']});
+exercise($('#c'),'choice',[
+{q:'<b>Task:</b> Some people think that people should use bicycles instead of cars in cities. Do you agree or disagree?',opts:['Some people think that people should use bicycles instead of cars in cities. I will write about it.','These days, most people drive to work. Some believe that it would be better to cycle, and I agree because it is cheaper and does not make the air dirty.','I have a bicycle. It is blue and I ride it every day with my friend.'],a:1,why:'It gives the topic in new words, a clear opinion and two reasons. The first introduction copies the question and has no opinion. The third one is a personal story.'},
+{q:'<b>Task:</b> Many people do their shopping on Sundays. What are the advantages and disadvantages of this?',opts:['Today, a lot of people go to shops on Sundays. This is convenient for families, but shop workers have less time to rest.','I agree that people should do their shopping on Sundays.','Shopping is a very interesting topic. Everyone likes shopping.'],a:0,why:'It shows one good side and one bad side. The second introduction answers a different question, and the third one says almost nothing.'},
+{q:'<b>Task:</b> In many cities, there is too much traffic. What are the causes? What can be done?',opts:['Traffic is bad. I hate traffic because I was late yesterday and my teacher was angry.','In many cities, there is too much traffic. What are the causes and what can be done?','These days, the roads in large cities are full of cars. The main cause is poor public transport, and the best solution is to make buses faster and cheaper.'],a:2,why:'It answers both parts of the question. The second introduction only copies the task.'}]);
+exercise($('#d'),'choice',[
+{q:'In nowadays, many people work from home.',opts:['In nowadays','many people','work from home'],a:0,why:'<b>Nowadays</b>, many people work from home. There is no <em>in</em> before <em>nowadays</em>.'},
+{q:'Some people believes that exams are not useful.',opts:['Some people','believes','are not useful'],a:1,why:'Some people <b>believe</b> that exams are not useful. <em>People</em> is plural.'},
+{q:'I am disagree with this idea because it is unfair.',opts:['I am disagree','this idea','it is unfair'],a:0,why:'I <b>disagree</b> with this idea because it is unfair. <em>Disagree</em> is a verb.'},
+{q:'Kids should read more books at school.',opts:['Kids','should read','at school'],a:0,why:'<b>Children</b> should read more books at school. <em>Kids</em> is too informal for an essay.'},
+{q:'I agree with this view because of it saves money.',opts:['agree with','because of it saves','money'],a:1,why:'I agree with this view <b>because it saves</b> money. Use <em>because</em> + sentence and <em>because of</em> + noun.'}]);
+</script></body></html>

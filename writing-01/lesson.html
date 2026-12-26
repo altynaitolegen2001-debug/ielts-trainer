@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 1. Sentences and Paragraphs. From Sentence to Paragraph</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>From Sentence to Paragraph</h1>
+<p>An essay is made of paragraphs, and a paragraph is made of sentences. In this lesson you will learn how to build both.</p>
+<h2>Step 1. Every sentence needs a subject and a verb</h2>
+<p>The <b>subject</b> says who or what. The <b>verb</b> says what happens. If one of them is missing, the sentence is wrong.</p>
+<div class="wrap"><table><tr><th>Wrong</th><th>Correct</th><th>What was missing?</th></tr>
+<tr><td class="x">My city very old.</td><td class="y">My city is very old.</td><td>the verb <em>is</em></td></tr>
+<tr><td class="x">Is easy to find a job there.</td><td class="y">It is easy to find a job there.</td><td>the subject <em>it</em></td></tr>
+<tr><td class="x">In the park many people.</td><td class="y">There are many people in the park.</td><td><em>there are</em></td></tr></table></div>
+<h2>Step 2. Join your sentences</h2>
+<p>If all your sentences are short, the text sounds like a list. Good writers mix three kinds of sentences.</p>
+<div class="wrap"><table><tr><th>Kind</th><th>Example</th></tr>
+<tr><td><b>Simple:</b> one idea</td><td>Many people like parks.</td></tr>
+<tr><td><b>Compound:</b> two equal ideas with <em>and, but, so</em></td><td>Parks are free, <b>so</b> many families go there.</td></tr>
+<tr><td><b>Complex:</b> a main idea and an extra part with <em>because, when, if, although, who, which</em></td><td>Many people like parks <b>because</b> they can rest there.</td></tr></table></div>
+<h2>Step 3. Build a paragraph</h2>
+<div class="task">Why are parks important in a big city?</div>
+<p>A good paragraph has <b>one main idea</b> and explains it. Press the button and watch the paragraph grow. Before each press, try to say the next part yourself.</p>
+<div class="essay" id="grow" aria-live="polite"></div>
+<div class="row"><button id="next">Show the main idea</button></div>
+<h2>Step 4. Read the whole paragraph</h2>
+<p>Press a button to see each part in the text.</p>
+<div class="row key"><button class="ts" aria-pressed="true">Main idea</button><button class="ln" aria-pressed="false">Linking words</button><button class="cx" aria-pressed="false">Complex sentences</button></div>
+<div class="essay on-ts" id="model"><p><mark class="ts">Parks are important because they help people to stay healthy.</mark> In big cities, many people sit in offices all day and do not move enough. <mark class="cx">When there is a park near their home, they can walk, run or ride a bicycle for free.</mark> <mark class="ln">For example</mark>, my neighbour started to walk in the park every evening after work. <mark class="ln">After two months</mark>, he slept better and felt less tired. <mark class="ln">As a result</mark>, he now goes there with his whole family.</p></div>
+<h2>Step 5. One paragraph, one idea</h2>
+<p>Look at this sentence: <em>Parks also have cafes where you can buy ice cream.</em> It is about parks, but it is not about health. It does not belong in this paragraph.</p>
+<h2>Remember</h2>
+<ul><li>Subject + verb in every sentence.</li><li>Mix short and long sentences.</li><li>Main idea → explanation → example → result.</li><li>Every sentence in the paragraph helps the main idea.</li></ul>
+</main>
+<script type="module">
+import {grow,keys} from '../writing/write.js';
+grow([['Main idea','Parks are important because they help people to stay healthy.'],['Explanation','In big cities, many people sit in offices all day and do not move enough. When there is a park near their home, they can walk, run or ride a bicycle for free.'],['Example','For example, my neighbour started to walk in the park every evening after work. After two months, he slept better and felt less tired.'],['Result','As a result, he now goes there with his whole family.']]);keys();
+</script></body></html>

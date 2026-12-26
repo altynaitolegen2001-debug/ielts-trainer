@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 1. Sentences and Paragraphs. Words That Join Sentences</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Words That Join Sentences</h1>
+<p>These eight words are enough to make good compound and complex sentences.</p>
+<div class="wrap"><table><tr><th>Word</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>and</b></td><td>one more idea</td><td>The shop is small, and it has only two workers.</td></tr>
+<tr><td><b>but</b></td><td>a different idea</td><td>The flat is small, but it is very warm.</td></tr>
+<tr><td><b>so</b></td><td>result</td><td>It was late, so we took a taxi.</td></tr>
+<tr><td><b>because</b></td><td>reason</td><td>We took a taxi because it was late.</td></tr>
+<tr><td><b>when</b></td><td>time</td><td>When it rains, the children play at home.</td></tr>
+<tr><td><b>if</b></td><td>condition</td><td>If you read every day, you learn many words.</td></tr>
+<tr><td><b>although</b></td><td>a surprising idea</td><td>Although he was tired, he finished his work.</td></tr>
+<tr><td><b>who / which</b></td><td>more about a person / a thing</td><td>I have a friend who speaks four languages.</td></tr></table></div>
+<h2>Be careful</h2>
+<ul><li>Do not join two sentences with only a comma: <span class="x">It was cold, we stayed at home.</span> → <b class="y">It was cold, so we stayed at home.</b></li><li>Use one joining word, not two: <span class="x">Because it was cold, so we stayed at home.</span> → <b class="y">Because it was cold, we stayed at home.</b></li><li>A part with <em>because</em> cannot stand alone in an essay: <span class="x">I like my job. Because it is interesting.</span> → <b class="y">I like my job because it is interesting.</b></li><li>If <em>when, if, because</em> or <em>although</em> comes first, put a comma in the middle.</li></ul>
+<h2>Exercise 1. Choose the word</h2><p>Complete each sentence.</p><div id="a"></div>
+<h2>Exercise 2. Join the sentences</h2><p>Write one sentence. Use the word in brackets, and do not change the other words if you do not need to.</p><div id="b"></div>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'gap',[
+{q:'The bus was late, ___ I walked to school.',opts:['because','so','although'],a:1,why:'Walking is the result of the late bus.'},
+{q:'I like winter ___ I can ski.',opts:['because','but','so'],a:0,why:'Skiing is the reason.'},
+{q:'___ the exam was difficult, most students passed it.',opts:['Because','If','Although'],a:2,why:'It is surprising that they passed a difficult exam.'},
+{q:'My aunt is a doctor ___ works at night.',opts:['which','who','she'],a:1,why:'Use <em>who</em> for people.'},
+{q:'The hotel is cheap, ___ the rooms are not clean.',opts:['but','so','because'],a:0,why:'The second idea is different: one is good, the other is bad.'},
+{q:'___ you sleep well, you will feel better.',opts:['Although','But','If'],a:2,why:'Good sleep is the condition for feeling better.'}]);
+exercise($('#b'),'join',[
+{q:'The museum is free. Many tourists visit it. <b>(so)</b>',ok:['The museum is free, so many tourists visit it.','The museum is free so many tourists visit it.'],why:'Put a comma before <em>so</em>.'},
+{q:'She learns Korean. She wants to study in Seoul. <b>(because)</b>',ok:['She learns Korean because she wants to study in Seoul.','Because she wants to study in Seoul, she learns Korean.'],why:'Wanting to study in Seoul is the reason.'},
+{q:'The weather is bad. We stay at home. <b>(when)</b>',ok:['When the weather is bad, we stay at home.','We stay at home when the weather is bad.'],why:'If <em>when</em> comes first, use a comma.'},
+{q:'The phone is old. It works well. <b>(although)</b>',ok:['Although the phone is old, it works well.','The phone works well although it is old.','The phone works well, although it is old.','Although it is old, the phone works well.'],why:'Do not add <em>but</em>.'},
+{q:'I know a boy. He plays chess very well. <b>(who)</b>',ok:['I know a boy who plays chess very well.'],why:'<em>Who</em> takes the place of <em>he</em>, so do not write both.'}]);
+</script></body></html>

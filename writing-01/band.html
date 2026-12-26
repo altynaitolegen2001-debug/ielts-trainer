@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 1. Sentences and Paragraphs. Band 5 or Band 6?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Band 5 or Band 6?</h1>
+<p>Two students wrote a paragraph for the same question. One is about Band 5, the other is about Band 6. Read both and decide which is which.</p>
+<div class="task">Why do many people like living in a big city?</div>
+<div class="two"><section><h2>Answer A</h2><div class="essay"><p>Many people like big city. Because in big city is many jobs. Also there are many shops and cinema, people can go there. In village is no work and is boring. Big city have good transport but the traffic is bad and the air is not clean. Food is expensive too. For example, my uncle live in big city and he is happy. So big city is good and people like it.</p></div></section><section><h2>Answer B</h2><div class="essay"><p>Many people like living in a big city because it is easier to find a good job there. In a small town, there are only a few companies, so people often have to do work that they do not enjoy. In a city, there are hundreds of offices, shops and factories, and new jobs appear every week. For example, my cousin studied design but could not find a job in our town. When she moved to the capital, she got work in two weeks. As a result, she now have a good salary and more chances for the future.</p></div></section></div>
+<h2>Your decision</h2><p>Questions 2–5 are about the four things that IELTS examiners mark.</p><div id="a"></div>
+<div id="more" hidden><h2>How Answer A can become Band 6</h2>
+<ol><li><b>Choose one idea:</b> jobs. Take out the sentences about cinema, traffic, air and food.</li><li><b>Explain it:</b> why is it easier to find work in a city?</li><li><b>Make the example useful:</b> what job did the uncle find, and how did it change his life?</li><li><b>Check subjects and verbs:</b> <em>there are</em> many jobs, a city <em>has</em>, my uncle <em>lives</em>.</li></ol>
+<h3>One sentence, before and after</h3>
+<p><span class="x">✗</span> Many people like big city. Because in big city is many jobs.</p><p><span class="y">✓</span> Many people like living in a big city because there are many jobs.</p>
+<h2>Answer B is not perfect</h2>
+<ul><li>she now <span class="x">have</span> a good salary → she now <b class="y">has</b> a good salary</li></ul>
+<p>One small mistake does not make the paragraph difficult to understand.</p></div>
+<p class="soft">Both answers were written for this course. The bands are our estimate, not official IELTS scores. In the exam, you get a band for the whole text, not for one paragraph.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'choice',[
+{q:'Which answer is about Band 6?',opts:['Answer A','Answer B'],a:1,why:'B has one clear idea and explains it. Look at the details below.'},
+{q:'<b>Task response.</b> What is the problem with the ideas in Answer A?',opts:['There are too many ideas, and none is explained.','The answer is about a village only.','There is no example.'],a:0,why:'Jobs, shops, cinema, transport, traffic, air, food: each one gets only a few words. There is an example, but it does not explain why the uncle is happy.'},
+{q:'<b>Coherence and cohesion.</b> What is the main idea of Answer B?',opts:['Small towns are boring.','It is easier to find a good job in a city.','The capital is a beautiful place.'],a:1,why:'The first sentence says it, and every other sentence helps to explain it.'},
+{q:'<b>Lexical resource (vocabulary).</b> Which words show that Answer B uses more exact vocabulary?',opts:['big city, good, people','happy, boring, bad','companies, offices, salary, chances'],a:2,why:'These words are all about work, so they fit the main idea. A repeats “big city” five times.'},
+{q:'<b>Grammar.</b> What is wrong with “Because in big city is many jobs.”?',opts:['It is not a full sentence, and it needs “there are”.','The word “jobs” is wrong.','It is too long.'],a:0,why:'A part with <em>because</em> must be joined to the main sentence: “… because there are many jobs in a big city.”'}]);
+const o=new MutationObserver(()=>{$('#more').hidden=!$('#a .fb:not([hidden])')});o.observe($('#a'),{subtree:true,attributes:true,childList:true});
+</script></body></html>

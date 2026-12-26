@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing 2. Planning and Introductions. Band 5 or Band 6?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Band 5 or Band 6?</h1>
+<p>Two students made a plan and wrote an introduction for the same question. One is about Band 5, the other is about Band 6. Read both and decide which is which.</p>
+<div class="task">Some people think that people should eat less meat. Do you agree or disagree?</div>
+<div class="two"><section><h2>Answer A</h2><div class="essay"><p><small>Plan</small>Meat, health, animals, money, I like chicken</p><p><small>Introduction</small>Some people think that people should eat less meat. This is a very interesting topic nowadays. Meat is food and many people like it. For example, my family eat meat every day and my mother cook very good. In this essay I will write about meat.</p></div></section><section><h2>Answer B</h2><div class="essay"><p><small>Plan</small>Agree. 1) health: too much red meat is bad for the heart, my uncle. 2) nature: farms need a lot of water and land. Conclusion: agree, two or three days a week is enough.</p><p><small>Introduction</small>In many families, meat is on the table every day. Some people believe that we should eat it less often. I agree with this view because too much meat can damage our health and farms use a lot of land and waters.</p></div></section></div>
+<h2>Your decision</h2><p>Questions 2–5 are about the four things that IELTS examiners mark. They do not see your plan, but a good plan helps you to write a clear essay.</p><div id="a"></div>
+<div id="more" hidden><h2>How Answer A can become Band 6</h2>
+<ol><li><b>Answer the question:</b> “I agree with this view because …”</li><li><b>Change the first sentence:</b> do not copy the task.</li><li><b>Move the family example</b> to a main paragraph, or take it out.</li><li><b>Take out empty sentences:</b> “This is a very interesting topic” and “In this essay I will write about meat”.</li><li><b>Plan in pairs:</b> one reason and one example for it.</li></ol>
+<h3>One sentence, before and after</h3>
+<p><span class="x">✗</span> Meat is food and many people like it.</p><p><span class="y">✓</span> In many families, meat is on the table every day.</p>
+<h2>Answer B is not perfect</h2>
+<ul><li>a lot of land and <span class="x">waters</span> → a lot of land and <b class="y">water</b></li></ul>
+<p><em>Water</em> has no plural here, but the meaning is still clear.</p></div>
+<p class="soft">Both answers were written for this course. The bands are our estimate, not official IELTS scores. In the exam, you get a band for the whole essay, not for the introduction.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+
+exercise($('#a'),'choice',[
+{q:'Which answer is about Band 6?',opts:['Answer A','Answer B'],a:1,why:'B answers the question and gives two reasons in only three sentences. Look at the details below.'},
+{q:'<b>Task response.</b> What is missing in the introduction of Answer A?',opts:['a clear opinion','the word “meat”','a long example'],a:0,why:'The question is “Do you agree or disagree?”, but the reader does not know what the writer thinks.'},
+{q:'<b>Coherence and cohesion.</b> Why is the plan in Answer B more useful?',opts:['It has more words.','Each reason has its own support, and the opinion is clear.','It is written in full sentences.'],a:1,why:'With this plan, the writer knows what to put in each paragraph. Plan A is only a list of words.'},
+{q:'<b>Lexical resource (vocabulary).</b> Which sentence is copied from the task?',opts:['In many families, meat is on the table every day.','Some people believe that we should eat it less often.','Some people think that people should eat less meat.'],a:2,why:'Answer A starts with a copy of the task. Copied words do not show your own English.'},
+{q:'<b>Grammar.</b> What is wrong with “my mother cook very good”?',opts:['The order of the words is wrong.','It should be “my mother cooks very well”.','It should be “my mother is cook very good”.'],a:1,why:'One mother = she, so we need -s. After a verb, use <em>well</em>, not <em>good</em>.'}]);
+const o=new MutationObserver(()=>{$('#more').hidden=!$('#a .fb:not([hidden])')});o.observe($('#a'),{subtree:true,attributes:true,childList:true});
+</script></body></html>
