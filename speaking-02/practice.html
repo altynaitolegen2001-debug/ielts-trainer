@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 2. Part 1: Habits and Preferences. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. Habit, preference or one trip?</h2><p>What does the examiner want to hear about?</p><div id="a"></div>
+<h2>2. Put the answer in order</h2><div class="task">Do you prefer to travel alone or with other people?</div><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Say it another way</h2><p>Write the sentence again. Use the words in brackets.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Answer aloud: <b>Do you prefer to travel alone or with other people?</b> Say your preference, a reason and an exception.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[
+{q:'<b>How often do you go on holiday?</b>',opts:['A habit: “We usually go away once a year.”','One trip: “I went to Turkey.”','A preference: “I prefer the sea.”'],a:0,why:'<em>How often</em> asks about a habit.'},
+{q:'<b>Would you rather stay in a hotel or with friends?</b>',opts:['A habit: “I stay there every year.”','A preference: “I’d rather stay with friends, because …”','One trip: “The hotel was nice.”'],a:1,why:'You can answer with the same phrase: <em>I’d rather</em> …'},
+{q:'<b>Where did you go last summer?</b>',opts:['A habit: “I usually go to my aunt’s.”','A preference: “I’m keen on lakes.”','One trip: “Last summer we went to a lake near Kokshetau.”'],a:2,why:'<em>Did</em> and <em>last summer</em>: use Past Simple.'}]);
+exercise($('#b'),'order',{items:[
+'I prefer travelling with friends to travelling alone.',
+'That’s because it’s more fun, and we can share the cost of accommodation.',
+'For example, last August three of us rented a small house in a picturesque village.',
+'But when I need to get away from it all, I’d rather go by myself.'],start:[3,1,0,2],
+why:['(preference)','(reason)','(example)','(exception)']});
+exercise($('#c'),'join',[
+{q:'I like trains more than buses. <b>(prefer … to)</b>',ok:['I prefer trains to buses.'],why:'<em>Prefer</em> already means “like more”, so we do not say <em>more</em>.'},
+{q:'I usually pack at the last minute. <b>(tend to)</b>',ok:['I tend to pack at the last minute.'],why:'<em>Tend to</em> + verb. Do not use <em>usually</em> too.'},
+{q:'I almost never eat in hotels. <b>(hardly ever)</b>',ok:['I hardly ever eat in hotels.'],why:'<em>Hardly ever</em> is already negative: no <em>don’t</em>.'},
+{q:'I like hiking very much. <b>(really keen on)</b>',ok:['I’m really keen on hiking.','I am really keen on hiking.'],why:'<em>Be keen on</em> + <em>-ing</em>.'}]);
+exercise($('#e'),'choice',[
+{q:'“There were too many tourists.”',opts:['There were hordes of tourists.','There were tourist traps of people.','There were many much tourists.'],a:0,why:'<em>Hordes of</em> shows that you did not like the crowd.'},
+{q:'“We went to a place where tourists don’t go.”',opts:['We went out of the track.','We went somewhere off the beaten track.','We went off the season.'],a:1,why:'Learn the whole phrase: <em>off the beaten track</em>.'},
+{q:'“The nature was very beautiful.”',opts:['The nature was very picturesque village.','The nature was breath.','The landscape was stunning.'],a:2,why:'For what you see around you, <em>landscape</em> is better than <em>nature</em>. <em>Stunning</em> is already strong, so do not add <em>very</em>.'},
+{q:'“We visited famous places in the city.”',opts:['We made sightseeing in the city.','We went sightseeing in the city.','We did a tourist trap.'],a:1,why:'The verb is <em>go</em>: go sightseeing.'}]);
+exercise($('#d'),'choice',[
+{q:'I prefer mountains than beaches.',opts:['I prefer','than','beaches'],a:1,why:'I prefer mountains <b>to</b> beaches.'},
+{q:'I’d rather to go in autumn.',opts:['to go','I’d rather','in autumn'],a:0,why:'I’d rather <b>go</b> in autumn.'},
+{q:'Last year we go to Shymkent for a short break.',opts:['Last year','for a short break','go'],a:2,why:'Last year we <b>went</b> to Shymkent.'},
+{q:'I don’t hardly ever travel by plane.',opts:['by plane','don’t hardly ever','travel'],a:1,why:'I <b>hardly ever</b> travel by plane. One negative is enough.'},
+{q:'The accommodations was cheap and clean.',opts:['The accommodations','cheap','clean'],a:0,why:'In British English <b>accommodation</b> has no plural: <b>The accommodation</b> was cheap.'}]);
+</script></body></html>

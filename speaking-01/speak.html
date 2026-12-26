@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 1. Part 1: Longer Answers. Speak</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Speak</h1>
+<p>Now it is your turn. Find a quiet place where you can speak aloud. If you can, ask a friend to listen.</p>
+<div class="row key" id="tabs"><button aria-pressed="true">Set 1. Home and study</button><button aria-pressed="false">Set 2. Home and work (extra)</button></div>
+<h2>1. Answer the examiner</h2>
+<p>Listen to each question and answer aloud, two or three sentences. If you do not understand, press <b>Show the question</b>. This page only counts the time: it does not record your voice.</p>
+<div class="task" id="iv"><p class="n" id="n" role="status"></p><p class="qt" id="qt" aria-live="polite"></p>
+<div class="row"><span class="big" id="clock" role="timer"></span><button id="go"></button><button class="alt" id="show" hidden>Show the question</button><button class="alt" id="rep" hidden>Listen again</button></div></div>
+<div id="out"></div>
+<h2>2. Do it again</h2><p>Answer the same questions a second time. Make your pauses shorter and add one new detail to each answer.</p>
+<h2>3. Check yourself</h2><p>Think about your last try. Tick what is true.</p><div id="ch"></div>
+<div class="row"><button id="done">Finish and see sample answers</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Sample answers</h2><p>Useful vocabulary is in bold. Your answers can be very different: take the phrases, not the ideas.</p><audio controls preload="none" id="a" aria-label="Sample answers"></audio><div class="qa" id="m"></div>
+<h2>One more time</h2><ol><li>Find your shortest answer.</li><li>Add a reason and one topic phrase from the Language lesson.</li><li>Say this answer again.</li></ol></div>
+</main>
+<script type="module">
+import {interview} from '../speaking/speak.js';
+interview({"key": "speaking-01", "short": 10, "long": 35, "checks": ["I gave two or three sentences to every question.", "I gave a reason with “because” or “so”.", "I gave at least two examples or details.", "I used three topic phrases, for example “within walking distance” or “set aside some time”.", "I said the -s: he works, she lives.", "I did not translate every word in my head."], "sample": ["sample-1.mp3", "sample-2.mp3"], "sets": [[{"q": "Do you live in a house or a flat?", "a": "q-1-1.mp3", "m": "I live in a flat on the sixth floor. It isn’t very <b>spacious</b>, but it’s <b>cosy</b>, and we have a lovely view of the river from the kitchen."}, {"q": "What is your area like?", "a": "q-1-2.mp3", "m": "It’s a quiet <b>residential area</b> <b>on the outskirts</b> of the city. There aren’t many cafés, but there’s a park and a sports centre <b>within walking distance</b>, so I’m never bored."}, {"q": "Would you like to move to another home?", "a": "q-1-3.mp3", "m": "Not really, because I <b>feel at home</b> here. All my friends live nearby, and I know everybody in our building. Maybe I’ll move when I start university."}, {"q": "Do you work, or are you a student?", "a": "q-1-4.mp3", "m": "I’m a student. I <b>attend classes</b> five days a week, and I also have an English course on Saturdays, because I want to <b>sit the IELTS exam</b> next year."}, {"q": "What do you find difficult about studying?", "a": "q-1-5.mp3", "m": "The hardest thing for me is time. I play volleyball three times a week, so I sometimes <b>fall behind with</b> my homework. That’s why I <b>set aside</b> Sunday morning for it."}], [{"q": "Which room in your home do you like most?", "a": "q-2-1.mp3", "m": "I like the living room most, because it’s bright and <b>spacious</b>. In the evening the whole family sits there, and we watch a series together."}, {"q": "Is it easy to get to the centre from your home?", "a": "q-2-2.mp3", "m": "Yes, it’s quite easy. There’s a bus stop <b>within walking distance</b>, and the bus takes about twenty minutes. The only problem is the traffic in the morning."}, {"q": "What job would you like to do in the future?", "a": "q-2-3.mp3", "m": "I’d like to be an architect, because I love drawing buildings. In fact, I want to spend next summer in a small design office, just to <b>learn the ropes</b>."}, {"q": "Do you prefer to study in the morning or in the evening?", "a": "q-2-4.mp3", "m": "In the morning, because my head is fresh. Before a test, I get up at six and <b>hit the books</b> for an hour while everybody is asleep."}, {"q": "Do you always finish your work on time?", "a": "q-2-5.mp3", "m": "Usually, yes. I don’t like stress, so I start early. But last month I had two projects in one week, and I only just <b>met the deadline</b>."}]]});
+</script></body></html>

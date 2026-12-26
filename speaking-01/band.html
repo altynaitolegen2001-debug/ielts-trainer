@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 1. Part 1: Longer Answers. Band 5 or Band 6?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Band 5 or Band 6?</h1>
+<p>Two students answered the same three questions. One is about Band 5, the other is about Band 6. Below you can read what they said. The dots show long pauses. Read both and decide which is which.</p>
+<div class="two"><section><h2>Student A</h2><div class="qa"><p class="e">Where do you live?</p><p class="c">I live in Karaganda. It is … er … big city. I like it. It is good city.</p><p class="e">What do you study?</p><p class="c">I study in school. I study maths, English, biology … er … and history. I like English. It is interesting.</p><p class="e">Do you prefer to study alone or with other people?</p><p class="c">Alone. Because … er … it is good. With people is … how to say … noisy. And I can’t study.</p></div></section><section><h2>Student B</h2><div class="qa"><p class="e">Where do you live?</p><p class="c">I live in Karaganda, in a residential area near the railway station. It’s a bit noisy, but I like it because all my friends live within walking distance.</p><p class="e">What do you study?</p><p class="c">I’m in the eleventh grade, so I study a lot of subjects, but my favourite is biology. I want to be a doctor, that’s why I hit the books every evening. The last year I passed the biology exam very good.</p><p class="e">Do you prefer to study alone or with other people?</p><p class="c">It depends, but usually I prefer studying alone. I can to concentrate better when it’s quiet. But if I fall behind with something, er … for example physics, I call my friend and she explain it to me.</p></div></section></div>
+<h2>Your decision</h2><p>Examiners mark four things: fluency and coherence, vocabulary, grammar and pronunciation. We cannot hear pronunciation in a text, so questions 2–5 are about the other three.</p><div id="a"></div>
+<div id="more" hidden><h2>How Student A can become Band 6</h2>
+<ol><li><b>Add a reason</b> to every answer: <em>because</em> … or <em>so</em> …</li><li><b>Change “good”, “big” and “interesting”</b> to something exact: “It’s a big industrial city”, “We watch short films in class”.</li><li><b>Give one example</b> instead of a list of subjects.</li><li><b>Use one topic phrase:</b> <em>within walking distance, fall behind with, set aside some time</em>.</li></ol>
+<h3>One answer, before and after</h3>
+<p><span class="x">✗</span> Alone. Because it is good. With people is noisy.</p><p><span class="y">✓</span> I prefer to study alone, because my friends talk too much. When I need to meet a deadline, I go to the library and switch off my phone.</p>
+<h2>Student B is not perfect</h2>
+<ul><li><span class="x">The last year</span> → <b class="y">Last year</b></li><li>I passed the exam <span class="x">very good</span> → <b class="y">very well</b>, or <b class="y">with flying colours</b></li><li>I <span class="x">can to concentrate</span> → <b class="y">can concentrate</b></li><li>she <span class="x">explain</span> it → <b class="y">explains</b> it</li></ul>
+<p>You can make some mistakes and still get Band 6 if your answers are developed and easy to understand.</p></div>
+<p class="soft">These answers were written for this course. The bands are our estimate, not official IELTS scores.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[
+{q:'Which student is about Band 6?',opts:['Student A','Student B'],a:1,why:'B develops every answer. Look at the reasons below.'},
+{q:'<b>Fluency.</b> What is the problem in A’s answers?',opts:['A speaks too fast.','A’s answers are too long.','A uses very short sentences and stops to look for simple words.'],a:2,why:'Everybody makes pauses, but A stops before easy words such as “big” and “noisy”.'},
+{q:'<b>Coherence.</b> How does B make the answers longer?',opts:['With “because”, “so” and “for example”.','With lists of subjects.','By repeating the question.'],a:0,why:'Each answer has a reason or an example. A gives a list of subjects, but no details.'},
+{q:'<b>Vocabulary.</b> Which phrases help B?',opts:['good city, big city','residential area, within walking distance, fall behind with','I like it, it is interesting'],a:1,why:'These are exact topic phrases. A uses “good” and “interesting”, which say very little.'},
+{q:'<b>Grammar.</b> What does B do better?',opts:['B uses longer sentences with “because”, “if” and “when”.','B makes no mistakes.','B uses only one tense.'],a:0,why:'B has four mistakes, but we understand everything. A’s sentences are simple, and one has no subject: “With people is noisy”.'}]);
+const o=new MutationObserver(()=>{$('#more').hidden=!$('#a .fb:not([hidden])')});o.observe($('#a'),{subtree:true,attributes:true,childList:true});
+</script></body></html>

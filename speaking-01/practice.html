@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 1. Part 1: Longer Answers. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<h2>1. Choose the best answer</h2><div id="a"></div>
+<h2>2. Put the answer in order</h2><div class="task">Do you like your school?</div><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Make it longer</h2><p>The first part of the answer is ready. Choose the best way to continue.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Answer aloud, with A + R + E: <b>Do you like your school or your job?</b></p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[
+{q:'<b>Do you live in a house or a flat?</b>',opts:['Flat.','I live in a flat. It’s quite small, but it’s cosy, and my school is within walking distance.','Flats are popular in many countries, because the population is growing very fast.'],a:1,why:'It answers the question and adds two details about the speaker. The third answer is about countries, not about you.'},
+{q:'<b>What subject do you enjoy most?</b>',opts:['I enjoy biology most, because our teacher shows us real experiments. Last week, for example, we looked at a leaf under a microscope.','I have biology, maths, history, English, physics and chemistry.','Yes, I do.'],a:0,why:'Answer, reason, example. The second answer is only a list, and the third does not fit the question.'},
+{q:'<b>You did not hear the question.</b> What can you say?',opts:['What?','Nothing. Just wait.','Sorry, could you say that again, please?'],a:2,why:'This is polite and natural. “What?” sounds rude.'},
+{q:'<b>Is your street noisy?</b> The true answer is “I don’t know”. What is best?',opts:['I don’t know.','Not really. We live on the outskirts, so there are very few cars at night.','Next question, please.'],a:1,why:'The examiner checks your English, not the facts. Give a simple answer and develop it.'}]);
+exercise($('#b'),'order',{items:[
+'Yes, I like it a lot.',
+'The main reason is that the teachers are patient and always give us useful feedback.',
+'For example, when I fell behind with chemistry, my teacher set aside an hour to help me after class.',
+'The only problem is that it isn’t within walking distance, so I have to take two buses.'],start:[2,0,3,1],
+why:['(answer)','(reason)','(example)','(the other side)']});
+exercise($('#c'),'choice',[
+{q:'“I study at home in the evening …”',opts:['… in the evening at home.','… because my brother is at football, so the flat is quiet.','… and evening is after the afternoon.'],a:1,why:'It gives a reason with a real detail. The others repeat or say something everybody knows.'},
+{q:'“I’d like to work as a nurse …”',opts:['… because nurse is a job.','… and I’d like to be a nurse.','… because I like helping people. In fact, I already help at a clinic in summer.'],a:2,why:'A reason and a detail: <em>In fact</em> makes the answer longer.'},
+{q:'“My room is my favourite place …”',opts:['… because it’s cosy, and I feel at home there. For example, I have all my books next to the bed.','… because it’s my favourite.','… and the kitchen is a room too.'],a:0,why:'Two topic phrases and an example.'}]);
+exercise($('#e'),'choice',[
+{q:'“My flat is not in the centre.”',opts:['My flat is on the outskirts of the city.','My flat is out of the skirts.','My flat is in outside.'],a:0,why:'The phrase is always plural: <em>on the outskirts</em>.'},
+{q:'“I study a lot before exams.”',opts:['I hit my books before exams.','I put books before exams.','I hit the books before exams.'],a:2,why:'Learn the whole phrase with <em>the</em>: hit <b>the</b> books.'},
+{q:'“She got a very good mark in the exam.”',opts:['She passed the exam with flying colours.','She passed the exam with colours.','She sat the exam with flying colours.'],a:0,why:'<em>Pass with flying colours</em>. <em>Sit an exam</em> only means that you took it.'},
+{q:'“I always finish my projects on time.”',opts:['I always make the dead line.','I always meet my deadlines.','I always see my deadlines.'],a:1,why:'The verb is <em>meet</em>.'}]);
+exercise($('#d'),'choice',[
+{q:'I live here since I was five.',opts:['since','I live','I was five'],a:1,why:'<b>I’ve lived</b> here since I was five.'},
+{q:'My mother teach maths at a college.',opts:['My mother','at a college','teach'],a:2,why:'My mother <b>teaches</b> maths at a college.'},
+{q:'I like my area because is very quiet.',opts:['because is','I like','very quiet'],a:0,why:'I like my area because <b>it’s</b> very quiet. English sentences need a subject.'},
+{q:'It’s within walking distance from my home.',opts:['It’s','distance from','walking'],a:1,why:'We say within walking <b>distance of</b> my home.'},
+{q:'I have many homeworks every day.',opts:['many homeworks','I have','every day'],a:0,why:'I have <b>a lot of homework</b> every day. <em>Homework</em> has no plural.'}]);
+</script></body></html>

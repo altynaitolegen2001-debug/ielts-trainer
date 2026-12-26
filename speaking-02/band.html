@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 2. Part 1: Habits and Preferences. Band 5 or Band 6?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Band 5 or Band 6?</h1>
+<p>Two students answered the same three questions. One is about Band 5, the other is about Band 6. Below you can read what they said. The dots show long pauses. Read both and decide which is which.</p>
+<div class="two"><section><h2>Student A</h2><div class="qa"><p class="e">How often do you travel?</p><p class="c">Maybe twice a year. We usually visit my grandparents in winter, and in summer we tend to go to a lake for a short break. It’s not so far, so we go by a car.</p><p class="e">Do you prefer the sea or the mountains?</p><p class="c">I prefer the mountains, because I’m not keen on hot weather. Last year we went to Almaty and there was a breathtaking view from our hotel. But the food was more expensive that I expected.</p><p class="e">What do you usually do on holiday?</p><p class="c">It depends of the place. If it’s a city, I go sightseeing and make a lot of photos. If it’s, er … nature, I’d rather just walk and get away from it all.</p></div></section><section><h2>Student B</h2><div class="qa"><p class="e">How often do you travel?</p><p class="c">Not often. One time in year. I go with family.</p><p class="e">Do you prefer the sea or the mountains?</p><p class="c">I prefer sea than mountains. Sea is … er … beautiful. I like swim. Mountains is … also beautiful.</p><p class="e">What do you usually do on holiday?</p><p class="c">I usually … er … swim, eat, sleep. And I make photo. It is good.</p></div></section></div>
+<h2>Your decision</h2><p>Examiners mark four things: fluency and coherence, vocabulary, grammar and pronunciation. We cannot hear pronunciation in a text, so questions 2–5 are about the other three.</p><div id="a"></div>
+<div id="more" hidden><h2>How Student B can become Band 6</h2>
+<ol><li><b>Give a reason</b>, not only “it is beautiful”: “I prefer the sea, because I’m keen on swimming.”</li><li><b>Add an example</b> from one real trip: “Last July we went to …”</li><li><b>Use exact words</b> for beautiful places: <em>stunning landscape, breathtaking view, picturesque village</em>.</li><li><b>Learn small words with the verb:</b> prefer A <em>to</em> B, once <em>a</em> year, keen <em>on</em> swimming.</li></ol>
+<h3>One answer, before and after</h3>
+<p><span class="x">✗</span> I usually swim, eat, sleep. And I make photo. It is good.</p><p><span class="y">✓</span> I tend to swim in the morning and go sightseeing in the evening, because it’s too hot during the day. I also take a lot of photos.</p>
+<h2>Student A is not perfect</h2>
+<ul><li>we go <span class="x">by a car</span> → <b class="y">by car</b></li><li>more expensive <span class="x">that</span> I expected → <b class="y">than</b></li><li>It depends <span class="x">of</span> the place → <b class="y">on</b></li><li><span class="x">make</span> a lot of photos → <b class="y">take</b></li></ul>
+<p>You can make some mistakes and still get Band 6 if your answers are developed and easy to understand.</p></div>
+<p class="soft">These answers were written for this course. The bands are our estimate, not official IELTS scores.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[
+{q:'Which student is about Band 6?',opts:['Student A','Student B'],a:0,why:'A develops every answer. Look at the reasons below.'},
+{q:'<b>Fluency.</b> What is the problem in B’s answers?',opts:['B speaks about the wrong topic.','B stops to look for simple words and does not continue.','B’s sentences are too long.'],a:1,why:'B answers the questions, but each idea is only a few words.'},
+{q:'<b>Coherence.</b> How does A make the answers longer?',opts:['By repeating the question.','With lists of verbs.','With reasons, a past example and “If it’s … , I …”.'],a:2,why:'A explains why and compares two situations.'},
+{q:'<b>Vocabulary.</b> Which phrases help A?',opts:['breathtaking view, go sightseeing, get away from it all','swim, eat, sleep','beautiful, good'],a:0,why:'These are exact travel phrases. B says “beautiful” twice.'},
+{q:'<b>Grammar.</b> Which sentence shows that A can use more than one tense?',opts:['“We usually visit my grandparents in winter.”','“Last year we went to Almaty and there was a breathtaking view.”','“It depends of the place.”'],a:1,why:'A talks about habits in the present and one trip in the past. B uses only the present.'}]);
+const o=new MutationObserver(()=>{$('#more').hidden=!$('#a .fb:not([hidden])')});o.observe($('#a'),{subtree:true,attributes:true,childList:true});
+</script></body></html>
