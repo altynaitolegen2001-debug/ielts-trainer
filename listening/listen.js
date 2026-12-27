@@ -3,7 +3,7 @@ import {$,$$,store} from '../writing/app.js';
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/é/g,'e').replace(/[£$]/g,'').replace(/[.,;!\s]+$/,'').replace(/(\d)[:,](\d\d)\b/g,'$1.$2').replace(/\s+/g,' ').trim();
-export const right=(q,v)=>{let x=norm(v||'');if(q.tight)x=x.replace(/[\s-]/g,'');return !!x&&q.ok.includes(x)};
+export const right=(q,v)=>{let x=norm(v||'');if(q.tight)x=x.replace(/[\s,-]/g,'');return !!x&&q.ok.includes(x)};
 const audio=new Audio();   // один звук на страницу для коротких записей
 const say=(src,msg)=>{audio.src=src;audio.play().catch(()=>{msg.textContent='The recording did not load. Check your internet and try again.'})};
 document.addEventListener('play',e=>{$$('audio').forEach(a=>a!==e.target&&a.pause());if(e.target!==audio)audio.pause()},true);
