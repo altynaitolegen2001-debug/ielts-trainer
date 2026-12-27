@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 1. Part 1: Form Completion. How to Complete a Form</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Complete a Form</h1>
+<p>In Part 1, you hear two people. Often one person wants to book or join something, and the other person fills in a form. You complete the same form.</p>
+<ul><li>There are <b>10 questions</b> in Part 1.</li><li>The answers come <b>in the same order</b> as the questions.</li><li>You hear the recording <b>only once</b>, so you type your answers while you listen.</li><li>A spelling mistake makes the answer wrong.</li></ul>
+<h2>Step 1. Before you listen: read the rule</h2>
+<p class="task">Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.</p>
+<p>This means: <em>garden</em> ✓, <em>25</em> ✓, <em>25 minutes</em> ✓, but <em>big garden</em> ✗, because it is two words.</p>
+<h3>Which answer follows the rule?</h3><div id="a"></div>
+<h2>Step 2. Before you listen: guess the type of answer</h2>
+<p>Look at the words before and after each gap. You do not know the answer yet, but you can know <b>what kind of word</b> to wait for.</p><div id="b"></div>
+<h2>Step 3. Listen and complete</h2>
+<p>A woman phones a library. Read the form first. Then play the recording and write four answers.</p>
+<audio controls preload="none" src="lesson.mp3" aria-label="Library phone call"></audio>
+<div class="task"><p><b>Green Street Library: computer class</b></p><p class="soft">Write ONE WORD AND/OR A NUMBER for each answer.</p></div><div id="c"></div>
+<details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Man</b><span>Green Street Library. How can I help?</span></p><p class="line"><b>Woman</b><span>Hi. I’d like to join the computer class, please.</span></p><p class="line"><b>Man</b><span>Sure. Can I take your surname?</span></p><p class="line"><b>Woman</b><span>It’s Foster. F-O-S-T-E-R.</span></p><p class="line"><b>Man</b><span>Thank you. The class is on Friday afternoons, and it starts at half past four.</span></p><p class="line"><b>Woman</b><span>Great. Which room is it in?</span></p><p class="line"><b>Man</b><span>Room twelve, on the first floor. And please bring your passport to the first class. We need to see it.</span></p><p class="line"><b>Woman</b><span>OK, I will. Thanks a lot.</span></p></div></details>
+<h2>Step 4. After you listen: check</h2>
+<ul><li>Is every word spelled correctly?</li><li>Do you need <b>-s</b>? Look for <em>some</em>, <em>two</em>, <em>many</em>.</li><li>Did you write more words than the rule allows?</li><li>Is any gap empty? Write a guess. You do not lose marks for a wrong answer.</li></ul>
+<h2>If you miss an answer</h2><p>Do not stop to think about it. Look at the next question and keep listening. One missed answer is one mark. If you stop, you can lose three.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'choice',[
+{q:'“You will need warm clothes.” Bring: ___',opts:['warm clothes','clothes','clothe'],a:1,why:'<em>Warm clothes</em> is two words. <em>Clothes</em> is one word, and it is enough.'},
+{q:'“The lesson is forty-five minutes long.” Length: ___ minutes',opts:['45','45 minutes','forty five minute'],a:0,why:'The word <em>minutes</em> is already in the form, so do not write it again.'},
+{q:'“It’s twenty pounds.” Price: £___',opts:['20 pounds','20','£20 pounds'],a:1,why:'The sign <b>£</b> is already there. The number is enough.'}]);
+exercise($('#b'),'gap',[
+{q:'Surname: ___',opts:['a name, letter by letter','a day','a price'],a:0,why:'Get ready for the alphabet.'},
+{q:'Class is on ___ afternoons',opts:['a number','a day','a room'],a:1,why:'After <em>on</em> and before <em>afternoons</em> you need a day.'},
+{q:'Starts at: ___',opts:['a place','a name','a time'],a:2,why:'<em>Starts at</em> + a time.'},
+{q:'Bring your ___',opts:['a thing (noun)','an action (verb)','a date'],a:0,why:'After <em>your</em> you need a noun.'}]);
+dictation($('#c'),[{"q": "Surname: ___", "ok": ["foster"], "show": "Foster", "why": "F-O-S-T-E-R."}, {"q": "Day: ___ afternoons", "ok": ["friday"], "show": "Friday", "why": "The class is on <b>Friday</b> afternoons."}, {"q": "Time: ___", "ok": ["4.30", "4.30 pm", "4.30pm", "16.30", "half past four"], "show": "4.30", "why": "Half past four is 4.30."}, {"q": "Bring: your ___", "ok": ["passport"], "show": "passport", "why": "Room twelve is also in the recording, but the form does not ask about it."}]);
+</script></body></html>
