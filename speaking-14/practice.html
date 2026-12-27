@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 14. Common Mistakes and Full Test. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p>Is it better to study alone or in a group?</p></div>
+<h2>1. Hear the mistake</h2><div id="a"></div>
+<h2>2. Put the answer in order</h2><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Which mistake does the speaker make?</h2><p>Read the sentence and choose.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Take three correct sentences from this lesson. Change them so that they are true for you, and say them aloud.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[{"q": "Which sentence is correct?", "opts": ["My friend and I study together.", "My friend and I studies together.", "I with my friend studies together."], "a": 0, "why": "<em>My friend and I</em> = we."}, {"q": "Which sentence is correct?", "opts": ["I know her for five years.", "I’ve known her for five years.", "I am knowing her five years."], "a": 1, "why": "It started five years ago and is still true."}, {"q": "Which sentence is correct?", "opts": ["There were a lot of people in the library.", "Was a lot of people in the library.", "It were a lot of people in the library."], "a": 0, "why": "Use <em>there was</em> / <em>there were</em>."}]);
+exercise($('#b'),'order',{"items": ["I’d say it depends on what you’re studying.", "For maths, a group is better, because friends can explain a problem in simple words.", "For example, my classmate showed me one trick, and I passed the test.", "On the other hand, when I learn new words, I need to be alone.", "So I use both, but I always start alone."], "start": [2, 0, 3, 1, 4], "why": ["(opinion)", "(side one)", "(example)", "(side two)", "(finish)"]});
+exercise($('#c'),'choice',[{"q": "“My father have a small shop.”", "opts": ["past tense", "word order", "he, she, it: the form of the verb"], "a": 2, "why": "My father <b>has</b> a small shop."}, {"q": "“When I was a child, I live in a village.”", "opts": ["a / the", "past tense", "too many subjects"], "a": 1, "why": "When I was a child, I <b>lived</b> in a village."}, {"q": "“I bought new phone.”", "opts": ["past tense", "word order", "a / the is missing"], "a": 2, "why": "I bought <b>a</b> new phone."}]);
+exercise($('#e'),'choice',[{"q": "“I will keep one hour for English.”", "opts": ["I’ll set an hour outside English.", "I’ll set aside an hour for English.", "I’ll sit aside for English."], "a": 1, "why": "<em>Set aside</em> time <em>for</em> something. (Speaking 1)"}, {"q": "“This is my best time.”", "opts": ["It’s my person best.", "It’s the best personal.", "It’s my personal best."], "a": 2, "why": "A fixed phrase. (Speaking 5)"}, {"q": "“I want to rest from everything.”", "opts": ["I want to get away from it all.", "I want to go off it all.", "I want to get it all away."], "a": 0, "why": "Learn the whole phrase. (Speaking 2)"}, {"q": "“I love cakes and chocolate.”", "opts": ["I’ve got sweet teeth.", "I’ve got a sweet tooth.", "My tooth is sweet."], "a": 1, "why": "Always singular: <em>a sweet tooth</em>. (Speaking 6)"}]);
+exercise($('#d'),'choice',[{"q": "I very like spending time with my cousins.", "opts": ["spending time", "with", "very like"], "a": 2, "why": "I <b>really like</b> spending time with my cousins."}, {"q": "He didn’t went to school on Friday.", "opts": ["didn’t went", "to school", "on Friday"], "a": 0, "why": "He <b>didn’t go</b> to school on Friday."}, {"q": "My parents they work in the same office.", "opts": ["work", "My parents they", "the same"], "a": 1, "why": "<b>My parents</b> work in the same office."}, {"q": "I’m interesting in old cars.", "opts": ["interesting", "in", "old cars"], "a": 0, "why": "I’m <b>interested</b> in old cars."}]);
+</script></body></html>

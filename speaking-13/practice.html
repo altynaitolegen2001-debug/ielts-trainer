@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 13. Difficult Questions. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p>Is it better to have one close friend or many friends?</p></div>
+<h2>1. Choose the best reaction</h2><div id="a"></div>
+<h2>2. Put the answer in order</h2><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Keep talking</h2><p>You have no idea what to say next. Choose the best next sentence.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Answer aloud: <b>Is it better to be rich or to be famous?</b> Start with a phrase that gives you time.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[{"q": "You didn’t understand the word “loyal” in the question. What do you say?", "opts": ["I don’t know English.", "Yes, of course.", "Sorry, what does “loyal” mean?"], "a": 2, "why": "Ask about one word. The examiner will see that you understood the rest."}, {"q": "Which answer gives you time and then continues?", "opts": ["Hmm, let me think. I’d say one close friend is better.", "Hmm … er … er … yes.", "That’s an interesting question. That’s really interesting."], "a": 0, "why": "One phrase, then your answer."}, {"q": "You have no opinion about space travel. Which is best?", "opts": ["I’m not interested. Next question, please.", "I’m not an expert, but I imagine it’s dangerous.", "Space travel is space travel."], "a": 1, "why": "Say that you are not sure, and then guess."}]);
+exercise($('#b'),'order',{"items": ["Hmm, let me think for a second.", "I suppose one close friend is better than twenty people you hardly know.", "A close friend knows you well, so you can be honest with them.", "For example, when I was in two minds about my exams, my best friend talked to me for an hour.", "Having said that, it’s nice to have many friends when you want to play football!"], "start": [2, 0, 3, 1, 4], "why": ["(time)", "(opinion)", "(reason)", "(example)", "(the other side)"]});
+exercise($('#c'),'choice',[{"q": "“I’ve never been to a big company, but …”", "opts": ["… my father works in one, and he’s often stressed.", "… I’ve never been there.", "… I don’t know."], "a": 0, "why": "Use a person you know."}, {"q": "“That’s a tough choice.”", "opts": ["It’s very tough.", "What is your choice?", "I’d probably choose the job I like, because you work every day."], "a": 2, "why": "After the first phrase, give an answer and a reason."}, {"q": "“I’m not sure what most people think.”", "opts": ["Most people think.", "In my family, though, everybody would say yes.", "It is not sure."], "a": 1, "why": "Talk about a smaller group that you know."}]);
+exercise($('#e'),'choice',[{"q": "“I can’t decide.”", "opts": ["I have two minds.", "My mind is two.", "I’m in two minds about it."], "a": 2, "why": "<em>Be in two minds about</em> something."}, {"q": "“I will think about the good and bad sides.”", "opts": ["I’ll weight the pros and cons up.", "I’ll weigh up the pros and cons.", "I’ll go up the pros and cons."], "a": 1, "why": "<em>Weigh</em> is a verb. <em>Weight</em> is a noun."}, {"q": "“I decided, but now I’m not sure.”", "opts": ["I’m having two thoughts.", "I’m thinking the second.", "I’m having second thoughts."], "a": 2, "why": "The phrase is always plural: <em>second thoughts</em>."}, {"q": "“Both options are bad, but this one is better.”", "opts": ["It’s the lesser of two evils.", "It’s the less evil two.", "It’s a small evil."], "a": 0, "why": "A fixed phrase."}]);
+exercise($('#d'),'choice',[{"q": "What means “generation”?", "opts": ["generation", "What means", "the question mark"], "a": 1, "why": "<b>What does</b> “generation” <b>mean</b>?"}, {"q": "I am agree with this idea.", "opts": ["with", "this idea", "am agree"], "a": 2, "why": "I <b>agree</b> with this idea."}, {"q": "She can’t to make up her mind.", "opts": ["can’t to make", "up", "her mind"], "a": 0, "why": "She <b>can’t make</b> up her mind."}, {"q": "I’ve never think about it, but I suppose it’s true.", "opts": ["I suppose", "never think", "it’s true"], "a": 1, "why": "I’ve never <b>thought</b> about it."}]);
+</script></body></html>

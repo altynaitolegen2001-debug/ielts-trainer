@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 13. Difficult Questions. Band 5 or Band 6?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Band 5 or Band 6?</h1>
+<p>Two students answered the same questions. One is about Band 5, the other is about Band 6. Below you can read what they said. The dots show long pauses. Read both and decide which is which.</p>
+<div class="two"><section><h2>Student A</h2><div class="qa"><p class="e">Is it always good to be honest?</p><p class="c">Hmm, that’s a tricky question. In general, yes, because people trust you. But it’s depend on the situation. For example, if my grandmother cooks something and it’s not very tasty, I will not say it. It’s a small lie, but it’s the lesser of two evils, I think.</p><p class="e">Do people today have too many choices?</p><p class="c">Sorry, do you mean in shops or in life? … OK, in general. I’ve never thought about it, but I suppose yes. My cousin, for example, was in two minds about university for whole year, because there are so many. When my parents were young, they had only two or three options, and it was more easy. So choice is good, but too much choice make people nervous.</p></div></section><section><h2>Student B</h2><div class="qa"><p class="e">Is it always good to be honest?</p><p class="c">Honest? Er … I don’t understand. … Yes. It is good. Honest people is good people. I … er … I like honest people.</p><p class="e">Do people today have too many choices?</p><p class="c">Choices … I don’t know. … Maybe yes. In shop there is many things. Many clothes, many foods. I don’t know what say more.</p></div></section></div>
+<h2>Your decision</h2><div id="w"></div><h2>Why?</h2><p>Examiners mark fluency and coherence, vocabulary, grammar and pronunciation. We cannot hear pronunciation in a text, so these questions are about the other three.</p><div id="a"></div>
+<div id="more" hidden><h2>How Student B can become Band 6</h2><ol><li><b>Ask about one word:</b> “Sorry, what does ‘honest’ mean?”</li><li><b>Change “I don’t know”</b> to “I’m not sure, but I suppose …”</li><li><b>Talk about a person you know:</b> your mother in a supermarket, your friend with a new phone.</li><li><b>Check <em>is</em> and <em>are</em>:</b> people <em>are</em>, there <em>are</em> many things.</li></ol>
+<h3>One part, before and after</h3><p><span class="x">✗</span> In shop there is many things. I don’t know what say more.</p><p><span class="y">✓</span> I suppose so. There are fifty kinds of yoghurt in our supermarket, and my mum can never make up her mind.</p>
+<h2>Student A is not perfect</h2><ul><li><span class="x">it’s depend</span> → <b class="y">it depends</b></li><li>for <span class="x">whole year</span> → <b class="y">for a whole year</b></li><li>it was <span class="x">more easy</span> → <b class="y">easier</b></li><li>too much choice <span class="x">make</span> → <b class="y">makes</b></li></ul>
+<p>You can make some mistakes and still get Band 6 if you develop your ideas and people understand you easily.</p></div>
+<p class="soft">These answers were written for this course. The bands are our estimate, not official IELTS scores.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#w'),'choice',[{"q": "Which one is about Band 6?", "opts": ["Student A", "Student B"], "a": 0, "why": "A has the same difficult questions, but keeps talking. Look at the reasons below."}]);
+exercise($('#a'),'choice',[{"q": "<b>Fluency.</b> What does Student A do when the question is difficult?", "opts": ["Uses a short phrase and then answers.", "Waits in silence.", "Asks for another question."], "a": 0, "why": "“That’s a tricky question” and “I’ve never thought about it, but I suppose” give time to think."}, {"q": "<b>Coherence.</b> Why is “Sorry, do you mean in shops or in life?” a good move?", "opts": ["It is a long sentence.", "It makes the question clear, so the answer fits.", "It surprises the examiner."], "a": 1, "why": "It is better to ask than to answer a different question."}, {"q": "<b>Vocabulary.</b> Which phrases help Student A?", "opts": ["the lesser of two evils, in two minds", "good, many, like", "clothes, foods, shop"], "a": 0, "why": "They are exact, and they fit the topic of choices."}, {"q": "<b>Coherence.</b> What does Student B need most?", "opts": ["More difficult words.", "A louder voice.", "A reason and an example of a real person."], "a": 2, "why": "Student B has ideas, but stops after each one."}]);
+const o=new MutationObserver(()=>{$('#more').hidden=!$('#a .fb:not([hidden])')});o.observe($('#a'),{subtree:true,attributes:true,childList:true});
+</script></body></html>
