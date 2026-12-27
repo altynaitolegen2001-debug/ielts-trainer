@@ -1,7 +1,7 @@
 // Общий код страниц Listening: диктовки, бланк с пропусками, режим экзамена, разбор ошибок. Данные лежат в самих страницах.
 import {$,$$,store} from '../writing/app.js';
-const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+export const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+export const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/é/g,'e').replace(/[£$]/g,'').replace(/[.,;!\s]+$/,'').replace(/(\d)[:,](\d\d)\b/g,'$1.$2').replace(/\s+/g,' ').trim();
 export const right=(q,v)=>{let x=norm(v||'');if(q.tight)x=x.replace(/[\s,-]/g,'');return !!x&&q.ok.includes(x)};
 const audio=new Audio();   // один звук на страницу для коротких записей
@@ -19,7 +19,7 @@ export function dictation(el,items){
   draw();
 }
 const formHTML=S=>S.form.map(s=>`<div class="form"><h3>${s.h}</h3><dl>${s.rows.map(([l,v])=>`<dt>${l}</dt><dd>${v.replace(/\{(\d+)\}/g,(_,n)=>`<b class="no" aria-hidden="true">${n}</b><input type="text" data-n="${n}" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Question ${n}, ${esc(l)}">`)}</dd>`).join('')}</dl></div>`).join('');
-const textHTML=S=>S.lines.map(l=>{let t=esc(l.t);S.qs.forEach(q=>{const e=esc(q.ev);if(q.line===l.i)t=t.replace(e,`<span class="ev">${e}</span> <b>(${q.n})</b>`)});return `<p class="line"><b>${l.w}</b><span>${t}</span></p>`}).join('');
+export const textHTML=S=>S.lines.map(l=>{let t=esc(l.t);S.qs.forEach(q=>{const e=esc(q.ev);if(q.line===l.i)t=t.replace(e,`<span class="ev">${e}</span> <b>(${q.n})</b>`)});return `<p class="line"><b>${l.w}</b><span>${t}</span></p>`}).join('');
 // Ответы: поле или список [data-n], выбор одного .mc[data-n], выбор двух .mc[data-two="9,10"]; cfg.html = готовое задание из сборки (вместо form).
 // Бланк с пропусками. cfg: {key, audio, exam, form:[{h,rows:[[label,'text {1}']]}], qs:[{n,ok,show,why,ev,t,line}], lines:[{i,w,t}]}
 export function paper(cfg){
@@ -53,12 +53,12 @@ export function paper(cfg){
   show();
 }
 // Разбор ошибок. sets: [{key,name,audio,qs,lines}], reasons: [[название, совет]]
-export function review(sets,reasons,K){
+export function review(sets,reasons,K,todo='Do Practice and Exam Practice first, then come back. This page shows the questions you missed.'){
   const saved=store.get(K)||{},all=sets.map(s=>({s,d:store.get(s.key)}));
   const done=all.filter(x=>x.d?.done),au=$('#au');let stop=0;
   au.ontimeupdate=()=>{if(stop&&au.currentTime>stop){au.pause();stop=0}};
   $('#todo').hidden=done.length===sets.length;
-  if(done.length<sets.length)  $('#todo').textContent=done.length?`You have not finished ${all.find(x=>!x.d?.done).s.name} yet. Do it first, then come back: this page will show those answers too.`:'Do Practice and Exam Practice first, then come back. This page shows the questions you missed.';
+  if(done.length<sets.length)  $('#todo').textContent=done.length?`You have not finished ${all.find(x=>!x.d?.done).s.name} yet. Do it first, then come back: this page will show those answers too.`:todo;
   const wrong=done.flatMap(({s,d})=>s.qs.filter(q=>!right(q,d.ans[q.n])).map(q=>({s,q,v:(d.ans[q.n]||'').trim(),id:s.key+q.n})));
   $('#allok').hidden=!done.length||wrong.length>0;$('#part').hidden=!wrong.length;
   $('#list').innerHTML=wrong.map((w,i)=>{const l=w.s.lines.find(x=>x.i===w.q.line);return `<li><div class="s"><b>${i+1}.</b><span><b>${w.s.name}, question ${w.q.n}</b><br>${esc(w.q.label)}</span></div><div class="in"><p>Your answer: ${w.v?esc(w.v):'<span class="soft">no answer</span>'}</p>

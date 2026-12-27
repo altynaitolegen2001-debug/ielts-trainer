@@ -19,3 +19,5 @@ select.good{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}input.ba
 .flow{list-style:none;padding:0;max-width:600px}.flow li{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:0 0 30px;position:relative}.flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-29px;color:var(--act);font-weight:700}.flow input[type=text]{width:min(100%,180px);display:inline-block;margin:2px 4px}
 figure.plan{max-width:640px}figure.plan .rm{fill:var(--tint);stroke:var(--soft)}figure.plan .pt{stroke:var(--c1);stroke-width:26;fill:none}figure.plan .wt{fill:var(--c2)}figure.plan .gr{fill:var(--c3)}figure.plan .ln{stroke:var(--ink);stroke-width:2;fill:none}figure.plan text{fill:var(--ink);font-size:15px;text-anchor:middle}figure.plan text.L{fill:var(--act);font-size:22px;font-weight:700}
 @media(max-width:520px){figure.plan text{font-size:19px}figure.plan text.L{font-size:28px}}
+.tabs button[aria-pressed=true]{background:var(--act);color:var(--on)}#form{scroll-margin-top:120px}
+@media(max-width:520px){.bar .tabs{flex-wrap:nowrap;gap:6px}.tabs button.sm{padding:6px 10px;font-size:15px;white-space:nowrap}}

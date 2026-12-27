@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 13. Common Mistakes and Full Tests. Common Mistakes</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>Common Mistakes</h1>
+<p>You now know all the types of questions. In this lesson you will look at the mistakes that cost students the most points, and at <b>your own</b> mistakes from this course.</p>
+<h2>Seven common mistakes</h2>
+<div class="wrap"><table><tr><th>Mistake</th><th>Example</th><th>What to do</th></tr>
+<tr><td>1. Too many words</td><td>ONE WORD ONLY: <s>red jacket</s>, jacket</td><td>Read the limit before every task.</td></tr>
+<tr><td>2. No <b>-s</b></td><td>two <s>photo</s>, two photos</td><td>Look at the words before the gap: <em>two, some, many, several</em>.</td></tr>
+<tr><td>3. Spelling</td><td><s>libary</s>, library</td><td>Keep a list of your wrong words.</td></tr>
+<tr><td>4. The first answer</td><td>“Monday… no, sorry, Tuesday”</td><td>Wait. The speaker may change the answer.</td></tr>
+<tr><td>5. The same word, but another meaning</td><td>You hear all three options A, B and C.</td><td>Choose the meaning, not the word.</td></tr>
+<tr><td>6. A long stop</td><td>You think about question 4 and miss 5 and 6.</td><td>Leave it. Listen for the next question.</td></tr>
+<tr><td>7. An empty answer</td><td>You don’t know, so you write nothing.</td><td>Always guess. A wrong answer costs nothing.</td></tr></table></div>
+<h2>Check the answers of another student</h2><p>Which answer gets a point?</p><div id="a"></div>
+<h2>Listen and write</h2><p>There is one common mistake in every sentence. Can you avoid it?</p><div id="b"></div>
+<h2>Your own list</h2><p>This list uses your choices in <b>Why Did I Miss It?</b> from all the chapters.</p><div id="m"></div>
+<h2>A plan for the test</h2>
+<ul><li><b>Before each part:</b> read the instructions, find the limit, and look at the type of each answer.</li><li><b>While you listen:</b> look at two questions, type the answer and move on.</li><li><b>Between the parts:</b> do not check old answers. Read the new questions.</li><li><b>The last two minutes:</b> spelling, endings, limits, empty answers.</li></ul>
+<h2>Next</h2><p>Take <b>Full Test 1</b> today or tomorrow. Leave two or three days before <b>Full Test 2</b>.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+import {mistakes} from '../listening/test.js';
+exercise($('#a'),'choice',[{"q": "ONE WORD ONLY. “Bring some warm ___.”", "opts": ["cloths", "warm clothes", "clothes"], "a": 2, "why": "<em>Warm</em> is already there. <em>Cloths</em> are pieces of material, not clothes."}, {"q": "ONE WORD AND/OR A NUMBER. “Price: £___”", "opts": ["about 15 pounds", "15", "15 for one person"], "a": 1, "why": "The £ is already there. One number is enough."}, {"q": "ONE WORD ONLY. “There were several ___.”", "opts": ["problem", "problems", "big problems"], "a": 1, "why": "<em>Several</em> needs a plural, and you can write only one word."}, {"q": "NO MORE THAN TWO WORDS. “Where will they meet?”", "opts": ["bus station", "at the bus station", "near bus station"], "a": 0, "why": "<em>At the bus station</em> has four words, and <em>near bus station</em> has three."}, {"q": "ONE WORD ONLY. “He works as an ___.”", "opts": ["engineer", "teacher", "the engineer"], "a": 0, "why": "After <em>an</em> you need a word that starts with a vowel sound."}, {"q": "Choose A, B or C. You heard all three options, and you are not sure.", "opts": ["Leave it empty.", "Choose the one that you heard first.", "Cross out what is wrong and guess."], "a": 2, "why": "The first option is often a trap. A guess can give you a point."}]);
+dictation($('#b'),[{"a": "d1.mp3", "q": "We need three ___ and two tables.", "ok": ["chairs"], "show": "chairs", "why": "After <em>three</em> you need a plural: <b>-s</b>.", "tight": 0}, {"a": "d2.mp3", "q": "The train leaves at ___", "ok": ["6", "six", "6.00"], "show": "6", "why": "<b>Sorry</b> cancels the first time.", "tight": 0}, {"a": "d3.mp3", "q": "It is in the big ___ box. (ONE WORD ONLY)", "ok": ["red"], "show": "red", "why": "<em>Big</em> and <em>box</em> are already there.", "tight": 0}, {"a": "d4.mp3", "q": "Date: ___ March", "ok": ["30", "30th", "thirtieth", "the 30th"], "show": "30", "why": "THIRtieth: the first part is strong, so it is 30, not 13.", "tight": 0}, {"a": "d5.mp3", "q": "They went to the ___", "ok": ["market"], "show": "market", "why": "<b>In the end</b> brings the true answer.", "tight": 0}, {"a": "d6.mp3", "q": "She works in the ___", "ok": ["government"], "show": "government", "why": "There is an <b>n</b> in the middle: gover<b>n</b>ment.", "tight": 0}]);
+mistakes($('#m'),[["l01-review", "Listening 1", ["word", "num", "spell", "trap", "place"]], ["l02-review", "Listening 2", ["word", "fast", "trap", "spell", "place"]], ["l03-review", "Listening 3", ["word", "fast", "trap", "spell", "place"]], ["l04-review", "Listening 4", ["word", "fast", "trap", "spell", "place"]], ["l05-review", "Listening 5", ["word", "fast", "trap", "spell", "place"]], ["l06-review", "Listening 6", ["word", "fast", "trap", "idea", "place"]], ["l07-review", "Listening 7", ["word", "fast", "trap", "idea", "place"]], ["l08-review", "Listening 8", ["word", "fast", "trap", "idea", "place"]], ["l09-review", "Listening 9", ["word", "fast", "trap", "idea", "place"]], ["l10-review", "Listening 10", ["word", "fast", "trap", "spell", "place"]], ["l11-review", "Listening 11", ["word", "fast", "trap", "spell", "place"]], ["l12-review", "Listening 12", ["word", "fast", "trap", "spell", "place"]], ["l07c-review", "Checkpoint", ["word", "spell", "trap", "idea", "place"]], ["l13-review1", "Full Test 1", ["word", "spell", "trap", "idea", "place"]], ["l13-review2", "Full Test 2", ["word", "spell", "trap", "idea", "place"]]],{"word": ["I did not know the word", "Every day, take five words from <b>Sounds and Words</b> and say them aloud."], "num": ["I mixed up letters or numbers", "Repeat exercises 1, 2 and 3 in Listening 1."], "spell": ["Spelling and endings", "Use the last two minutes only for this. Look at <b>-s</b>, <b>-ed</b> and double letters."], "trap": ["I chose the wrong idea (a trap)", "Wait for the end of the sentence. Listen for <em>but, actually, instead, in the end</em>."], "idea": ["I did not see that the meaning was the same", "Before you listen, think of other words for each option."], "place": ["I lost my place", "Look at two questions at the same time. If you miss one, leave it."], "fast": ["The words were too fast or joined together", "Repeat the exercises for joined words in Listening 3 and 7."]});
+</script></body></html>
