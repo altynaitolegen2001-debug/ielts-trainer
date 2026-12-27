@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 9. Part 3: Problems and Solutions. Speak</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Speak</h1>
+<p>Now it is your turn. Find a quiet place where you can speak aloud. If you can, ask a friend to listen.</p>
+<div class="row key" id="tabs"><button aria-pressed="true">Set 1. Our city</button><button aria-pressed="false">Set 2. Nature and animals (extra)</button></div>
+<h2>1. Answer the examiner</h2>
+<p>Listen to each question and answer aloud, three or four sentences. If you do not understand, press <b>Show the question</b>. This page only counts the time: it does not record your voice.</p>
+<div class="task" id="iv"><p class="n" id="n" role="status"></p><p class="qt" id="qt" aria-live="polite"></p>
+<div class="row"><span class="big" id="clock" role="timer"></span><button id="go"></button><button class="alt" id="show" hidden>Show the question</button><button class="alt" id="rep" hidden>Listen again</button></div></div>
+<div id="out"></div>
+<h2>2. Do it again</h2><p>Answer the same questions a second time. Make your pauses shorter and add one new detail to each answer.</p>
+<h2>3. Check yourself</h2><p>Think about your last try. Tick what is true.</p><div id="ch"></div>
+<div class="row"><button id="done">Finish and see sample answers</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Sample answers</h2><p>Useful vocabulary is in bold. Your answers can be very different: take the phrases, not the ideas.</p><audio controls preload="none" id="a" aria-label="Sample answers"></audio><div class="qa" id="m"></div>
+<h2>One more time</h2><ol><li>Find a solution without an explanation.</li><li>Add “If we do this, …” or “This would …”.</li><li>Say this answer again.</li></ol></div>
+</main>
+<script type="module">
+import {interview} from '../speaking/speak.js';
+interview({"key": "speaking-09", "short": 20, "long": 60, "over": "A bit long. Finish one idea, then stop.", "checks": ["I named a problem before I gave a solution.", "I said who can act: people, schools, companies or the government.", "I explained how my solutions work, with “if” or “by -ing”.", "I showed a limit once: “It isn’t easy, because …”.", "I used three topic phrases, for example “air quality” or “under threat”.", "I said the strong part of long words: enVIronment, polLUtion."], "sample": ["sample-1.mp3", "sample-2.mp3"], "sets": [[{"q": "What causes pollution in big cities?", "a": "q-1-1.mp3", "m": "The main cause is transport. There are too many cars, and most of them use petrol, so the streets are full of <b>exhaust fumes</b>. Factories are another cause. Some of them are very old, and they still burn <b>fossil fuels</b>, such as coal."}, {"q": "How can we get people to use their cars less?", "a": "q-1-2.mp3", "m": "I think public transport must become better first. If buses are clean, cheap and on time, people will leave their cars at home. Cities could also make parking in the centre more expensive. It isn’t popular, but it works quite quickly."}, {"q": "Should people pay a fine if they drop rubbish?", "a": "q-1-3.mp3", "m": "Yes, I think they should. People often <b>litter</b> because nothing happens to them. If you have to pay once, you’ll remember it next time. But first the city should put enough bins in the streets. Otherwise, it isn’t fair."}, {"q": "How can schools teach children about the environment?", "a": "q-1-4.mp3", "m": "By doing things, not only by reading about them. For instance, children could collect paper and see how much they save in a month. My school did this, and we bought new books with the money. When children see a result, they want to continue."}], [{"q": "Why are some animals in danger?", "a": "q-2-1.mp3", "m": "One reason is that people take their land. We cut down forests and build roads, so animals can’t find food. Another reason is <b>poachers</b>, who kill animals for money. If we don’t stop this, some species will <b>become extinct</b> in our lifetime."}, {"q": "How does climate change affect people’s lives?", "a": "q-2-2.mp3", "m": "It affects farmers most of all. Because of <b>global warming</b>, some rivers <b>dry up</b>, and it’s harder to grow food. As a result, prices go up for everyone. In cities, summers are getting hotter, which is dangerous for older people."}, {"q": "Should the government spend more money on protecting nature?", "a": "q-2-3.mp3", "m": "I think so, because nature can’t wait. If a lake dries up, no money will bring it back. The government could start with clean energy, by helping people to buy solar panels. Of course, hospitals and schools need money too, so it isn’t an easy choice."}, {"q": "Is it important for people to spend time in nature?", "a": "q-2-4.mp3", "m": "Yes, very important. Most of us live in cities and sit in front of screens. When we <b>get back to nature</b>, we sleep better and feel calmer. I also think that people protect what they love. If children never see a forest, why would they want to save it?"}]]});
+</script></body></html>

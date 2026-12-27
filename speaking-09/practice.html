@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 9. Part 3: Problems and Solutions. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p>How can people use less plastic?</p></div>
+<h2>1. Slogan or solution?</h2><div id="a"></div>
+<h2>2. Put the answer in order</h2><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Say how it works</h2><p>Choose the best way to continue.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Answer aloud: <b>How can people save water at home?</b> Give two solutions and say how they work.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[{"q": "Which sentence is a real solution?", "opts": ["People must be good to our planet!", "Shops could give a small discount to people who bring their own bags.", "Plastic is a very big problem today."], "a": 1, "why": "It says who acts and what they do."}, {"q": "Which sentence explains <b>how</b> it works?", "opts": ["If a bottle costs extra money, people will bring it back.", "The government should do something.", "It’s a very good solution."], "a": 0, "why": "Cause and result: extra money, so people return the bottle."}, {"q": "<b>Whose job is it to protect nature?</b> You have no idea. What helps?", "opts": ["Say “I’m not an ecologist” and stop.", "Talk about your holiday.", "Think about who can act: people, schools, companies, the government."], "a": 2, "why": "Each group gives you one idea."}]);
+exercise($('#b'),'order',{"items": ["The biggest problem is that plastic is cheap, so nobody thinks about it.", "One thing shops could do is charge more for plastic bags.", "If people have to pay every time, they’ll bring their own.", "For example, my family has used the same two cloth bags for three years.", "It isn’t enough, of course, because most plastic comes from food packets."], "start": [2, 0, 3, 1, 4], "why": ["(problem)", "(solution)", "(how it works)", "(example)", "(limit)"]});
+exercise($('#c'),'choice',[{"q": "“Cities should build more bus lanes.”", "opts": ["Bus lanes are lanes for buses.", "Then buses would be faster than cars, and more people would use them.", "It is very important for the ecology."], "a": 1, "why": "It explains why people would change their habits."}, {"q": "“Schools could plant trees with children.”", "opts": ["Trees are green.", "Children go to school.", "If a child plants a tree, they want to look after it."], "a": 2, "why": "It shows how this changes children."}, {"q": "“People who litter should pay a fine.”", "opts": ["After one fine, most people will use a bin.", "Fines are money.", "Littering is when you litter."], "a": 0, "why": "It shows the result."}]);
+exercise($('#e'),'choice',[{"q": "“These animals may disappear.”", "opts": ["These animals are under the tree.", "These animals are extincting.", "These animals are under threat."], "a": 2, "why": "<em>Under threat</em> has no article. <em>Extinct</em> is an adjective: <em>become extinct</em>."}, {"q": "“This car is good for nature.”", "opts": ["This car is environmentally friendly.", "This car is a friend of environmental.", "This car is ecology."], "a": 0, "why": "<em>-ly</em> + adjective: <em>environmentally friendly</em>."}, {"q": "“Cars make the air dirty.”", "opts": ["Exhausted cars make air.", "Exhaust fumes make the air quality worse.", "Cars are toxic species."], "a": 1, "why": "<em>Exhausted</em> means very tired!"}, {"q": "“People throw rubbish in the street.”", "opts": ["People litter.", "People letter.", "People do litters in the street."], "a": 0, "why": "<em>Litter</em> is a verb here. A <em>letter</em> is something you write."}]);
+exercise($('#d'),'choice',[{"q": "We can help by use less water.", "opts": ["use", "We can", "less water"], "a": 0, "why": "We can help by <b>using</b> less water."}, {"q": "We should protect the nature.", "opts": ["should", "the nature", "protect"], "a": 1, "why": "We should protect <b>nature</b>."}, {"q": "Plastic bags should be ban in shops.", "opts": ["ban", "Plastic bags", "in shops"], "a": 0, "why": "Plastic bags should be <b>banned</b> in shops."}, {"q": "There are too many rubbishes in the park.", "opts": ["There are", "in the park", "many rubbishes"], "a": 2, "why": "There is too <b>much rubbish</b> in the park."}]);
+</script></body></html>

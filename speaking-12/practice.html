@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 12. Part 3: Talking about the Future. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p>Will people do more sport in the future?</p></div>
+<h2>1. Choose the best answer</h2><div id="a"></div>
+<h2>2. Put the answer in order</h2><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Add a reason or an “if”</h2><p>Choose the best way to continue.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Answer aloud: <b>Will people eat healthier food in the future?</b> Say how sure you are, give a reason and one “if”.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[{"q": "Which sentence sounds natural and careful?", "opts": ["All people will do sport every day.", "More people will probably exercise at home.", "In future is more sport."], "a": 1, "why": "<em>Probably</em> shows that you are guessing."}, {"q": "Which sentence gives a <b>reason from today</b>?", "opts": ["I hope so.", "The future is after the present.", "Many people already use apps that count their steps."], "a": 2, "why": "It is true now, and it helps you to guess."}, {"q": "You have no idea about the future of medicine. What can you say?", "opts": ["It’s hard to say, but I think people might talk to doctors online.", "I am not a doctor. Next question.", "I don’t know."], "a": 0, "why": "<em>It’s hard to say, but</em> … gives you time and shows good English."}]);
+exercise($('#b'),'order',{"items": ["It’s hard to say, but I think people will probably do more sport.", "We can already see more gyms and more people who run in the park.", "If sport becomes cheaper, even more people will take it up.", "On the other hand, most jobs are likely to be in front of a computer.", "So people might exercise more, but they’ll also sit more."], "start": [2, 0, 3, 1, 4], "why": ["(how sure)", "(reason from today)", "(if)", "(the other side)", "(final idea)"]});
+exercise($('#c'),'choice',[{"q": "“Children will probably be less healthy.”", "opts": ["Children are small people.", "They already spend more time with screens than with friends outside.", "It will be probably."], "a": 1, "why": "A reason from today."}, {"q": "“Doctors might find new medicines.”", "opts": ["If they do, some chronic diseases will disappear.", "If they will do, it will be good.", "Medicines are in the hospital."], "a": 0, "why": "<em>If</em> + present, <em>will</em> + verb."}, {"q": "“I doubt that robots will replace nurses.”", "opts": ["I doubt it, because I have doubts.", "Robots are made of metal.", "A machine can’t see that a patient is frightened."], "a": 2, "why": "It explains why."}]);
+exercise($('#e'),'choice',[{"q": "“I feel a little ill.”", "opts": ["I’m a bit under the weather.", "I’m under a bit of weather.", "I’m a bit below the weather."], "a": 0, "why": "Learn it with <em>the</em>: under <b>the</b> weather."}, {"q": "“He was very pale.”", "opts": ["He was as white as a shirt.", "He was a white sheet.", "He was as white as a sheet."], "a": 2, "why": "<em>As white as</em> <b>a sheet</b>."}, {"q": "“I stopped eating at night.”", "opts": ["I broke the eating at night.", "I broke the habit of eating at night.", "I crashed the habit of night eat."], "a": 1, "why": "<em>Break the habit of</em> + <em>-ing</em>."}, {"q": "“She called and said she was ill.”", "opts": ["She sick the phone.", "She phoned to be a dog.", "She phoned in sick."], "a": 2, "why": "<em>Phone in sick</em> is about work."}]);
+exercise($('#d'),'choice',[{"q": "If people will walk more, they’ll be healthier.", "opts": ["they’ll be", "healthier", "will walk"], "a": 2, "why": "If people <b>walk</b> more, they’ll be healthier."}, {"q": "Computers will can help doctors.", "opts": ["Computers", "will can", "doctors"], "a": 1, "why": "Computers <b>will be able to</b> help doctors."}, {"q": "It might to be cheaper in the future.", "opts": ["cheaper", "in the future", "might to be"], "a": 2, "why": "It <b>might be</b> cheaper in the future."}, {"q": "People are likely live longer.", "opts": ["likely live", "People", "longer"], "a": 0, "why": "People are likely <b>to live</b> longer."}]);
+</script></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 11. Part 3: Seeing Both Sides. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p>Is it better to watch films at home or at the cinema?</p></div>
+<h2>1. Choose the best answer</h2><div id="a"></div>
+<h2>2. Put the answer in order</h2><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Turn to the other side</h2><p>Choose the best way to continue.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Answer aloud: <b>Is it better to read on paper or on a screen?</b> Give both sides, then your opinion.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[{"q": "Which start is the best?", "opts": ["It depends.", "Yes, it is better.", "I think it depends on the film."], "a": 2, "why": "It says what it depends on. “Yes” does not answer an <em>or</em> question."}, {"q": "Which sentence joins both sides?", "opts": ["The cinema is expensive.", "Although the cinema is expensive, the picture and sound are much better.", "The cinema has a big screen and big sound."], "a": 1, "why": "<em>Although</em> puts the bad side and the good side in one sentence."}, {"q": "You talked about both sides. What is missing?", "opts": ["Thank you for your question.", "The cinema is a building.", "Personally, I go to the cinema only for big action films."], "a": 2, "why": "Finish with your own opinion."}]);
+exercise($('#b'),'order',{"items": ["I think it depends on the film.", "It’s true that watching at home is cheaper, and you can stop when you want.", "However, an action-packed film needs a big screen and good sound.", "For example, I saw a film about space at the cinema, and then again at home, and the second time it was almost dreary.", "Personally, I go to the cinema for action and watch comedies at home."], "start": [2, 0, 3, 1, 4], "why": ["(it depends on …)", "(side one)", "(side two)", "(example)", "(your opinion)"]});
+exercise($('#c'),'choice',[{"q": "“It’s true that paper books are heavy.”", "opts": ["However, many people love the feeling of real pages.", "They are heavy, because they weigh a lot.", "E-readers are light."], "a": 0, "why": "<em>However</em> brings the other side."}, {"q": "“Although horror films are creepy, …”", "opts": ["… but some people like them.", "… some people find them entertaining.", "… however they are creepy."], "a": 1, "why": "After <em>although</em>, do not use <em>but</em> or <em>however</em>."}, {"q": "“Critics didn’t like the film.”", "opts": ["On the other hand, it was a box office hit.", "Critics are people who write about films.", "They didn’t like it, so it was bad for them."], "a": 0, "why": "Critics and the public: two sides."}]);
+exercise($('#e'),'choice',[{"q": "“I read the whole book.”", "opts": ["I read it from page to cover.", "I read it from cover to cover.", "I covered the book."], "a": 1, "why": "<em>From cover to cover</em> = from the first page to the last."}, {"q": "“The film made me cry.”", "opts": ["It was a tear-jerking film.", "It was a tears film.", "It was a jerky tear."], "a": 0, "why": "<em>Tear</em> here sounds like “teer”."}, {"q": "“A lot happens in this film.”", "opts": ["The film is packed of actions.", "The film is an action pack.", "The film is action-packed."], "a": 2, "why": "It is one adjective with a hyphen."}, {"q": "“Don’t decide by how it looks.”", "opts": ["Don’t cover a book with a judge.", "Don’t judge a book by its cover.", "Don’t judge the cover of a book."], "a": 1, "why": "We can use it about people and things, not only books."}]);
+exercise($('#d'),'choice',[{"q": "Although the film was long, but I liked it.", "opts": ["but", "Although", "I liked it"], "a": 0, "why": "Although the film was long, <b>I liked it</b>."}, {"q": "I was very boring during the first part.", "opts": ["during", "the first part", "boring"], "a": 2, "why": "I was very <b>bored</b> during the first part."}, {"q": "It’s depends on the actors.", "opts": ["on", "It’s depends", "the actors"], "a": 1, "why": "<b>It depends</b> on the actors."}, {"q": "The film is based in a true story.", "opts": ["The film", "a true story", "in"], "a": 2, "why": "The film is based <b>on</b> a true story."}]);
+</script></body></html>

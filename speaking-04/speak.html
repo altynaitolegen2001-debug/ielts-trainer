@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 4. Part 2: Describing a Thing. Speak</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Speak</h1>
+<p>Now it is your turn. Find a quiet place where you can speak aloud. If you can, ask a friend to listen.</p>
+<div class="row key" id="tabs"><button aria-pressed="true">Card 1. Something you use</button><button aria-pressed="false">Card 2. An old thing (extra)</button></div>
+<div id="q" class="task"></div>
+<h2>1. Make notes</h2><p>You have one minute, as in the exam. Write words, not sentences. You can also use paper.</p>
+<div class="row"><span class="big" id="pl" role="timer"></span><button id="pg"></button></div>
+<div id="notes"></div>
+<h2>2. Speak three times</h2><p>Speak aloud on the same card three times. Each time it gets easier. This page only counts the time: it does not record your voice.</p>
+<p class="x" id="err2" role="alert"></p><div id="tries"></div>
+<h2>3. Check yourself</h2><p>Think about your last try. Tick what is true.</p><div id="ch"></div>
+<div class="row"><button id="done">Finish and see a sample answer</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Sample answer</h2><p>Your answer can be very different. Compare the structure, not the ideas. Do not learn it by heart.</p><audio controls preload="none" id="a" aria-label="Sample answer"></audio><div class="essay" id="m"></div>
+<h2>One more time</h2><ol><li>Find a place where you gave only facts: size, colour, price.</li><li>Add what happened: who, when, how you felt.</li><li>Say the whole talk again.</li></ol></div>
+</main>
+<script type="module">
+import {speaker} from '../speaking/speak.js';
+speaker({"key": "speaking-04", "prep": 60, "goal": 60, "max": 120, "gate": 30, "tries": [["Try 1", "Look at your notes. Do not stop to correct every mistake."], ["Try 2", "Say it again, but look at your notes less. Make your pauses shorter."], ["Try 3", "Hide your notes. Add one detail that you did not say before."]], "checks": ["I said what the thing is and what it looks like.", "I spoke about all four points on the card.", "I said “I’ve had it for …”.", "I used “use it for” or “use it to”.", "I told one short story about the thing.", "I used two or three topic phrases, for example “go online” or “upgrade”.", "I spoke for about one minute."], "tasks": [{"t": "Describe a gadget that saves you time.", "points": ["what it is", "how long you have had it", "how you use it"], "last": "and explain how it saves you time.", "fields": ["What it is", "How long", "How I use it", "How it saves time + story"], "m": "I’d like to talk about my smart watch. It’s a small black watch made of plastic, and it shows my messages, the weather and the number of steps I take.\nI’ve had it for about a year and a half. I wanted to <b>upgrade</b> my old watch, so I saved my pocket money for four months, and my grandmother gave me the rest.\nI use it all day long. In the morning it wakes me up, but it doesn’t wake my brother, because it only moves on my arm. At school I use it to check the time of my next lesson. When I go running, it tells me how fast I am.\nIt saves me time because I don’t have to look for my phone every five minutes. Before I had it, I often picked up the phone to check one message, <b>went online</b>, and lost half an hour. Now I look at my arm, see that it’s nothing important, and go back to my homework. It isn’t the most <b>cutting-edge</b> model, but it’s one of the handiest <b>gadgets</b> I’ve ever had.", "audio": "sample-1.mp3"}, {"t": "Describe an old thing that your family still uses.", "points": ["what it is", "where it came from", "who uses it"], "last": "and explain why your family has not thrown it away.", "fields": ["What it is", "Where it came from", "Who uses it", "Why we keep it + story"], "m": "I’m going to talk about a radio that stands in our kitchen. It’s about the size of a shoe box, and it’s made of dark wood. Modern speakers are <b>light years ahead</b> of it, but we love it.\nMy grandfather bought it with his first salary, more than forty years ago. When he moved in with us, he brought two bags of clothes and this radio.\nMostly my grandparents use it. They listen to the news at breakfast. But I like it too. When I cook, I turn it on, because I’m usually <b>stuck behind a computer</b> all day, and it’s nice to hear a real voice.\nWe haven’t thrown it away for two reasons. First, it’s really reliable. My laptop <b>crashes</b> every month, but this radio has stopped only once, and my grandfather repaired it in ten minutes. Second, it’s a part of our family. Last winter the lights went out in the whole building, and there was no internet. We put batteries in the radio, sat around it with candles, and listened to music. It was one of the best evenings of the year.", "audio": "sample-2.mp3"}]});
+</script></body></html>

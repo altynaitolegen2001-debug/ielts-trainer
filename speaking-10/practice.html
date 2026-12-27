@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 10. Part 3: Comparing. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p>Is it better to learn an instrument as a child or as an adult?</p></div>
+<h2>1. Choose the best answer</h2><div id="a"></div>
+<h2>2. Put the answer in order</h2><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Add the other side</h2><p>Choose the sentence that completes the comparison.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Answer aloud: <b>Is it better to listen to music alone or with friends?</b> Talk about both sides.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[{"q": "What do you compare in this question?", "opts": ["learning as a child and learning as an adult", "music and sport", "a piano and a guitar"], "a": 0, "why": "Two times in a person’s life."}, {"q": "Which sentence talks about <b>both</b> sides?", "opts": ["Children are good at learning, because they learn well.", "Adults have a job.", "Children learn faster, while adults practise more seriously."], "a": 2, "why": "<em>While</em> joins the two sides."}, {"q": "Which sentence shows a <b>small</b> difference?", "opts": ["Children learn much faster.", "Children learn a bit faster.", "Children learn just as fast as adults."], "a": 1, "why": "<em>A bit</em> = small, <em>much</em> = big, <em>just as</em> = no difference."}]);
+exercise($('#b'),'order',{"items": ["I’d say it’s better to start as a child.", "Children learn faster, while adults often have no time to practise.", "For example, my cousin started the piano at six, and now she plays much better than her teacher did at her age.", "On the other hand, adults know why they are learning, so they give up less often.", "So it’s never too late, but it’s easier when you’re young."], "start": [2, 0, 3, 1, 4], "why": ["(opinion)", "(both sides)", "(example)", "(the other side)", "(final opinion)"]});
+exercise($('#c'),'choice',[{"q": "“In the past, people listened to the radio together.”", "opts": ["The radio was old.", "People listened in the past.", "Nowadays, everybody has their own headphones."], "a": 2, "why": "Past and present."}, {"q": "“Concerts are exciting.”", "opts": ["However, they’re much more expensive than listening at home.", "Concerts are concerts.", "They are exciting, because it is exciting."], "a": 0, "why": "It compares the price of two things."}, {"q": "“Teenagers want to hear new songs every week.”", "opts": ["Teenagers are young.", "Their parents, on the other hand, are happy with the same ten songs.", "A week has seven days."], "a": 1, "why": "Young people and their parents."}]);
+exercise($('#e'),'choice',[{"q": "“I can’t sing well.”", "opts": ["I’m tone deaf.", "I’m a deaf tone.", "I’m tuned death."], "a": 0, "why": "Be careful with the spelling: <em>deaf</em>, not <em>death</em>."}, {"q": "“It’s easy to remember this song.”", "opts": ["It catches the tune.", "It has a catchy tune.", "It has a catching ton."], "a": 1, "why": "<em>Catchy tune</em> is a fixed phrase."}, {"q": "“I think I know this name.”", "opts": ["The name rings a bell.", "The name rings my bell.", "The name is a bell ring."], "a": 0, "why": "Learn the whole phrase: <em>ring a bell</em>."}, {"q": "“He says the same thing all the time.”", "opts": ["He breaks a record.", "He hits a false note.", "He sounds like a broken record."], "a": 2, "why": "<em>Break a record</em> means to do something better than anyone before."}]);
+exercise($('#d'),'choice',[{"q": "Online music is more cheaper than discs.", "opts": ["Online music", "more cheaper", "than discs"], "a": 1, "why": "Online music is <b>much cheaper</b> than discs."}, {"q": "My taste is the same like my sister’s.", "opts": ["the same like", "My taste", "my sister’s"], "a": 0, "why": "My taste is <b>the same as</b> my sister’s."}, {"q": "I listen music on the bus.", "opts": ["on the bus", "I", "listen music"], "a": 2, "why": "I <b>listen to</b> music on the bus."}, {"q": "Nowadays people bought fewer discs.", "opts": ["fewer", "bought", "discs"], "a": 1, "why": "Nowadays people <b>buy</b> fewer discs."}]);
+</script></body></html>

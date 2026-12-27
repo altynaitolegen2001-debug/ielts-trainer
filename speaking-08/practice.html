@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 8. Part 3: Causes and Effects. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p>How does hot weather affect people’s work?</p></div>
+<h2>1. Cause or effect?</h2><div id="a"></div>
+<h2>2. Put the answer in order</h2><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Make the chain longer</h2><p>Choose the best next link.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Answer aloud: <b>How does very cold weather affect people’s lives?</b> Make two chains.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[{"q": "<b>Why are summers getting hotter?</b> What does the examiner want?", "opts": ["causes", "effects", "your favourite season"], "a": 0, "why": "<em>Why</em> asks about causes."}, {"q": "<b>How does snow affect transport?</b> Which answer is best?", "opts": ["I like snow, because it is white.", "Buses can’t move quickly, so people are late. It can also lead to accidents.", "Snow is because of cold air."], "a": 1, "why": "It gives two effects of snow. The last answer gives a cause."}, {"q": "Which sentence has the longest chain?", "opts": ["It rained for a week, so the river rose, and as a result, many people had to leave their homes.", "It rained, and it was bad.", "It rained because of the clouds."], "a": 0, "why": "Rain, then the river, then the people: three links."}]);
+exercise($('#b'),'order',{"items": ["Hot weather makes work much harder, especially outside.", "When it’s boiling hot, people get tired quickly.", "As a result, they work more slowly and make more mistakes.", "For example, builders in my city start at five in the morning in July.", "In offices it’s easier, because most of them have air conditioning."], "start": [2, 0, 3, 1, 4], "why": ["(main idea)", "(first link)", "(second link)", "(example)", "(limit)"]});
+exercise($('#c'),'choice',[{"q": "“In winter, it gets dark early, …”", "opts": ["… because winter is dark.", "… and summer is hot.", "… which means that children spend less time outside."], "a": 2, "why": "<em>Which means that</em> adds an effect."}, {"q": "“There was no rain all summer.”", "opts": ["Rain is water.", "As a result, vegetables became more expensive.", "Because of there was no rain."], "a": 1, "why": "It shows how the weather changed people’s lives."}, {"q": "“People feel happier in spring.”", "opts": ["Happy people are happy in spring.", "They feel happier, so it is spring.", "One reason is that they can finally spend time outside."], "a": 2, "why": "It explains the cause."}]);
+exercise($('#e'),'choice',[{"q": "“It was very, very hot.”", "opts": ["It was boiled hot.", "It was boiling hot.", "It was very boiling."], "a": 1, "why": "<em>Boiling hot</em> is a fixed phrase, without <em>very</em>."}, {"q": "“We were completely wet.”", "opts": ["We were skinned.", "We were drench.", "We were drenched to the skin."], "a": 2, "why": "<em>Drenched</em> ends in <em>-ed</em>."}, {"q": "“It rained very hard.”", "opts": ["It poured down.", "It put down.", "It was a rain downpoured."], "a": 0, "why": "<em>Pour down</em> is about heavy rain."}, {"q": "“The weather changes every day.”", "opts": ["The weather is very exchange.", "The weather is very changeable.", "The weather is a changer."], "a": 1, "why": "The adjective is <em>changeable</em>."}]);
+exercise($('#d'),'choice',[{"q": "We stayed at home because of it was raining.", "opts": ["We stayed", "raining", "because of"], "a": 2, "why": "We stayed at home <b>because</b> it was raining."}, {"q": "The weather influences on our health.", "opts": ["influences on", "The weather", "our health"], "a": 0, "why": "The weather <b>influences</b> our health."}, {"q": "Dark days make me to feel tired.", "opts": ["Dark days", "to feel", "tired"], "a": 1, "why": "Dark days make me <b>feel</b> tired."}, {"q": "If it will snow, the buses are always late.", "opts": ["will snow", "the buses", "late"], "a": 0, "why": "If it <b>snows</b>, the buses are always late."}]);
+</script></body></html>

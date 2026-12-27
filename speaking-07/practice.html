@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 7. Part 3: Opinion, Reason, Example. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p>Should schools give homework?</p></div>
+<h2>1. Part 1 or Part 3?</h2><div id="a"></div>
+<h2>2. Put the answer in order</h2><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Make it longer</h2><p>Choose the best way to continue.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Answer aloud: <b>Should schools teach cooking?</b> Give your opinion, a reason, an example and a limit.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[{"q": "Which question is from Part 3?", "opts": ["What is your favourite subject?", "Do you go to school by bus?", "How has education changed in your country?"], "a": 2, "why": "It asks about the country, not about you."}, {"q": "<b>Do children start school too early?</b> Which answer is best?", "opts": ["I’d say yes. At the age of six, many children still need to play. In some countries, they start at seven, and their results are very good.", "Yes, I started school when I was six.", "Children go to school in the morning."], "a": 0, "why": "Opinion, reason and an example about people in general."}, {"q": "You do not understand the question. What can you say?", "opts": ["Yes, of course.", "Do you mean, are exams useful?", "I don’t know nothing about it."], "a": 1, "why": "Ask with your own words. The examiner can explain a Part 3 question."}]);
+exercise($('#b'),'order',{"items": ["In my view, schools should give some homework, but not every day.", "The main reason is that students need to practise alone what they did in class.", "For instance, you can’t learn new words if you see them only once.", "On the other hand, three hours of homework leaves no time for sport or friends.", "So I’d say that half an hour a day is enough."], "start": [2, 0, 3, 1, 4], "why": ["(opinion)", "(reason)", "(example)", "(limit)", "(final opinion)"]});
+exercise($('#c'),'choice',[{"q": "“I believe that school uniforms are a good idea.”", "opts": ["This is because nobody can see who comes from a rich family.", "I believe it, because it is my opinion.", "My uniform is blue."], "a": 0, "why": "It gives a reason about people in general."}, {"q": "“Some students play truant.”", "opts": ["Truant is when you play it.", "I never play it.", "For instance, they miss a lesson because they’re afraid of a test."], "a": 2, "why": "It explains why, with an example."}, {"q": "“Private tuition is useful.”", "opts": ["Useful things are useful.", "Of course, it’s expensive, so not every family can pay for it.", "It is private, and it is tuition."], "a": 1, "why": "It shows a limit. This makes your opinion more careful."}]);
+exercise($('#e'),'choice',[{"q": "“Studying on the internet is good for people in villages.”", "opts": ["Distant learn helps people in villages.", "Learning of far distance is good in villages.", "Distance learning helps people in villages."], "a": 2, "why": "The noun phrase is <em>distance learning</em>."}, {"q": "“They remember every word of the text.”", "opts": ["They learn the text by head.", "They learn the text by heart.", "They learn the text with a heart."], "a": 1, "why": "<em>By heart</em>, without <em>the</em> or <em>a</em>."}, {"q": "“University costs a lot.”", "opts": ["Tuition feet are high.", "The fee of tuitions is big money.", "Tuition fees are high."], "a": 2, "why": "We say that fees are <em>high</em>, not <em>big</em>."}, {"q": "“He reads all the time.”", "opts": ["He’s a real bookworm.", "He’s a real worm.", "He’s a book of worms."], "a": 0, "why": "It is one word, and it is friendly, not rude."}]);
+exercise($('#d'),'choice',[{"q": "I am agree that exams are useful.", "opts": ["exams", "I am agree", "useful"], "a": 1, "why": "<b>I agree</b> that exams are useful."}, {"q": "Teachers should to give more feedback.", "opts": ["Teachers", "feedback", "should to give"], "a": 2, "why": "Teachers <b>should give</b> more feedback."}, {"q": "The children learn faster than adults.", "opts": ["The children", "faster", "adults"], "a": 0, "why": "<b>Children</b> learn faster than adults. This is a general idea."}, {"q": "It depends from the school.", "opts": ["It depends", "from", "the school"], "a": 1, "why": "It depends <b>on</b> the school."}]);
+</script></body></html>

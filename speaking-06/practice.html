@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Speaking 6. Part 2: The Full Two Minutes. Practice</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../speaking/style.css">
+</head><body><main>
+<h1>Practice</h1>
+<p>Five short exercises. Press <b>Check</b> to see the answers and why they are correct.</p>
+<div class="task"><p><b>Describe a café or a restaurant that you like.</b></p><p>You should say:</p><ul><li>where it is</li><li>what it looks like</li><li>what you eat there</li></ul><p>and explain why you like it.</p></div>
+<h2>1. Choose the best answer</h2><div id="a"></div>
+<h2>2. Put the talk in order</h2><p>Tap the sentences in the right order. Tap a sentence again to remove it.</p><div id="b"></div>
+<h2>3. Make it longer</h2><p>Choose the sentence that continues the answer best.</p><div id="c"></div>
+<h2>4. Make it stronger</h2><p>Which sentence says the same idea with better vocabulary?</p><div id="e"></div>
+<h2>5. Find the mistake</h2><p>One part of each sentence is wrong. Which one?</p><div id="d"></div>
+<h2>Now say it</h2><p>Talk about your favourite café for 90 seconds. Use at least two bridges.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+exercise($('#a'),'choice',[{"q": "You finished all four points in 70 seconds. What is best?", "opts": ["Say “That’s all, thank you.”", "Say “Another thing I like is …” and add a new idea.", "Repeat the first point with the same words."], "a": 1, "why": "You still have time, and each new idea is a chance to show your English."}, {"q": "The examiner stops you in the middle of a sentence. What does it mean?", "opts": ["Your answer was bad.", "You must start again.", "The two minutes are over. It is normal."], "a": 2, "why": "The examiner must stop everybody at two minutes."}, {"q": "Which sentence adds a <b>sense</b>?", "opts": ["You could hear the cook singing in the kitchen.", "The café opened in 2019.", "My cousin works there."], "a": 0, "why": "You can hear it. Sounds and smells make the story real."}]);
+exercise($('#b'),'order',{"items": ["I’d like to talk about a small café near my school.", "Inside, it’s quite dark, with old wooden tables and a lot of plants.", "I usually have the lentil soup, because it tastes like home-cooked food.", "The main reason I like it is that the owner knows everybody’s name.", "When I was younger, I used to do my homework there while my mum was at work.", "If I had my own café one day, I’d make it exactly like this one."], "start": [2, 1, 0, 5, 4, 3], "why": ["(where it is)", "(what it looks like)", "(what you eat)", "(why)", "(past)", "(wish)"]});
+exercise($('#c'),'choice',[{"q": "“My mum makes great pancakes.” <b>(past)</b>", "opts": ["Pancakes are made of flour.", "When I was little, I used to stand on a chair and help her.", "My mum makes great pancakes on Sundays."], "a": 1, "why": "<em>Used to</em> takes the listener into the past."}, {"q": "“The restaurant is quite expensive.” <b>(comparison)</b>", "opts": ["It costs twice as much as the café next door, but the fish is much fresher.", "It has high prices, and it is expensive.", "Money is important."], "a": 0, "why": "It compares two places."}, {"q": "“I love my aunt’s plov.” <b>(other people)</b>", "opts": ["I love it very, very much.", "Plov is rice.", "Even my cousin, who’s a really fussy eater, asks for a second plate."], "a": 2, "why": "It adds a person and a topic phrase."}]);
+exercise($('#e'),'choice',[{"q": "“I was very hungry.”", "opts": ["I was starving hungry.", "I was hungry like a tooth.", "I was very much hunger."], "a": 0, "why": "It is a strong phrase, so do not add <em>very</em>."}, {"q": "“He eats a lot.”", "opts": ["He eats a horse.", "He likes a horse.", "He eats like a horse."], "a": 2, "why": "Without <em>like</em>, the meaning is very different!"}, {"q": "“We went to a restaurant.”", "opts": ["We ate outside of home food.", "We ate out.", "We grabbed out."], "a": 1, "why": "<em>Eat out</em> = eat in a restaurant or café."}, {"q": "“The food looked very good.”", "opts": ["The food looked watery in the mouth.", "The food had a sweet tooth.", "The food looked mouth-watering."], "a": 2, "why": "<em>Watery</em> soup has too much water. It is not a compliment."}]);
+exercise($('#d'),'choice',[{"q": "I use to eat there every day last year.", "opts": ["eat there", "every day", "use to"], "a": 2, "why": "I <b>used to</b> eat there every day last year."}, {"q": "My grandmother cooks very good.", "opts": ["cooks", "good", "My grandmother"], "a": 1, "why": "My grandmother cooks very <b>well</b>."}, {"q": "If I had a million, I will open a café.", "opts": ["If I had", "open a café", "I will"], "a": 2, "why": "If I had a million, <b>I’d</b> open a café."}, {"q": "The soup was more tastier than usual.", "opts": ["more tastier", "The soup", "than usual"], "a": 0, "why": "The soup was <b>tastier</b> than usual."}]);
+</script></body></html>
