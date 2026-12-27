@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 6. Part 2: Multiple Choice. How to Choose A, B or C</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Choose A, B or C</h1>
+<p>In multiple choice, you read a question and choose <b>A, B or C</b>. It looks easy, because you do not write anything. But the speaker often talks about <b>all three</b> options, and only one is the answer.</p>
+<h2>Step 1. Before you listen: read the questions, not only the options</h2>
+<ul><li>Underline the main words in the question.</li><li>Look at the difference between A, B and C. Say each one in one word.</li></ul>
+<div class="task"><p><b>Why did the school stop using plastic cups?</b></p><p>A They were expensive. (money)<br>B The students asked for it. (students)<br>C A new law started. (law)</p></div>
+<h2>Step 2. Expect different words</h2>
+<p>If you hear the <b>same words</b> as in an option, be careful. It is often a trap. The correct answer usually has the same meaning in different words.</p>
+<h3>Which option is correct?</h3><div id="a"></div>
+<h2>Step 3. Listen for words that say “no”</h2>
+<p class="task"><b>but · not · instead · usually … but this time · we wanted to, but · last year</b></p>
+<p>These words tell you that one option is wrong and that the answer is near.</p>
+<h2>Step 4. Listen and choose</h2>
+<p>A man talks about cleaning a beach. Read the three questions first.</p>
+<audio controls preload="none" src="lesson.mp3" aria-label="Example recording"></audio><div id="b"></div><details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Man</b><span>Before you leave today, let me tell you about our next beach clean. Usually we meet on Saturdays, but there’s a football match that day, so this time we’ll meet on Sunday. We’ll give you bags, and you can borrow gloves from us. But please bring your own lunch, because the beach café is closed in winter. Last time we found a lot of glass and paper. But the biggest problem was plastic. We filled forty bags with it.</span></p></div></details>
+<h2>Step 5. After you listen</h2>
+<ul><li>Never leave a question empty. Cross out what you know is wrong, and choose from the others.</li><li>Do not change your answer without a good reason.</li></ul>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'choice',[{"q": "You hear: “We hoped to buy an electric bus, but it cost too much. So we bought ten bikes instead.” What did they buy?", "opts": ["an electric bus", "some bikes", "a bus and some bikes"], "a": 1, "why": "They <b>hoped to</b> buy a bus, <b>but</b> it cost too much. <b>Instead</b> brings the answer."}, {"q": "You hear: “Everybody thinks the noise is the problem. In fact, it’s the smell.” What is the problem?", "opts": ["the noise", "the smell", "the people"], "a": 1, "why": "<b>In fact</b> brings the true answer."}, {"q": "You hear: “You don’t have to pay, but please book a place.” What must visitors do?", "opts": ["buy a ticket", "reserve a place", "nothing"], "a": 1, "why": "<em>Book</em> = reserve. They <b>don’t have to</b> pay."}]);
+exercise($('#b'),'choice',[{"q": "When is the next beach clean?", "opts": ["on Saturday", "on Sunday", "on both days"], "a": 1, "why": "<b>Usually</b> it is on Saturday, <b>but this time</b> it is on Sunday."}, {"q": "What should people bring?", "opts": ["gloves", "bags", "food"], "a": 2, "why": "They give bags and gloves. <em>Your own lunch</em> = food."}, {"q": "What did they find most last time?", "opts": ["glass", "paper", "plastic"], "a": 2, "why": "<em>The biggest problem</em> = they found it most."}]);
+</script></body></html>

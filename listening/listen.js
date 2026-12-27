@@ -20,13 +20,18 @@ export function dictation(el,items){
 }
 const formHTML=S=>S.form.map(s=>`<div class="form"><h3>${s.h}</h3><dl>${s.rows.map(([l,v])=>`<dt>${l}</dt><dd>${v.replace(/\{(\d+)\}/g,(_,n)=>`<b class="no" aria-hidden="true">${n}</b><input type="text" data-n="${n}" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Question ${n}, ${esc(l)}">`)}</dd>`).join('')}</dl></div>`).join('');
 const textHTML=S=>S.lines.map(l=>{let t=esc(l.t);S.qs.forEach(q=>{const e=esc(q.ev);if(q.line===l.i)t=t.replace(e,`<span class="ev">${e}</span> <b>(${q.n})</b>`)});return `<p class="line"><b>${l.w}</b><span>${t}</span></p>`}).join('');
+// Ответы: поле или список [data-n], выбор одного .mc[data-n], выбор двух .mc[data-two="9,10"]; cfg.html = готовое задание из сборки (вместо form).
 // Бланк с пропусками. cfg: {key, audio, exam, form:[{h,rows:[[label,'text {1}']]}], qs:[{n,ok,show,why,ev,t,line}], lines:[{i,w,t}]}
 export function paper(cfg){
   const E=!!cfg.exam;let d={ans:{},done:false,...store.get(cfg.key)},iv=0,running=false;const save=()=>store.set(cfg.key,d),au=$('#au'),msg=$('#msg');
-  au.src=cfg.audio;$('#form').innerHTML=formHTML(cfg);const ins=$$('#form input');
-  ins.forEach(e=>{e.value=d.ans[e.dataset.n]||'';e.oninput=()=>{d.ans[e.dataset.n]=e.value;save()};
+  au.src=cfg.audio;$('#form').innerHTML=cfg.html||formHTML(cfg);const ins=$$('#form input[data-n],#form select[data-n]'),mcs=$$('#form .mc'),nums=m=>(m.dataset.n||m.dataset.two).split(',');
+  const fill=()=>{ins.forEach(e=>e.value=d.ans[e.dataset.n]||'');mcs.forEach(m=>$$('input',m).forEach(i=>i.checked=nums(m).some(n=>d.ans[n]===i.value)))};fill();
+  ins.forEach(e=>{e.oninput=()=>{d.ans[e.dataset.n]=e.value;save()};
     e.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();ins[ins.indexOf(e)+1]?.focus()}}});
-  const show=()=>{let n=0;ins.forEach(e=>{const q=cfg.qs[e.dataset.n-1],g=right(q,d.ans[q.n]);n+=g;e.disabled=d.done;e.className=d.done?(g?'good':'bad'):''});
+  mcs.forEach(m=>$$('input',m).forEach(i=>i.onchange=()=>{const N=nums(m);let v=$$('input:checked',m).map(x=>x.value);if(v.length>N.length){i.checked=false;return}
+    const a={};N.forEach(n=>{const k=v.findIndex(x=>right(cfg.qs[n-1],x));if(k>=0)a[n]=v.splice(k,1)[0]});N.forEach(n=>d.ans[n]=a[n]||v.shift()||'');save()}));
+  const show=()=>{const n=cfg.qs.filter(q=>right(q,d.ans[q.n])).length;ins.forEach(e=>{e.disabled=d.done;e.className=d.done?(right(cfg.qs[e.dataset.n-1],d.ans[e.dataset.n])?'good':'bad'):''});
+    mcs.forEach(m=>$$('input',m).forEach(i=>{i.disabled=d.done;const ok=nums(m).some(n=>right(cfg.qs[n-1],i.value));i.closest('label').className='o'+(d.done?(ok?' good':i.checked?' bad':''):'')}));
     $('#res').hidden=!d.done;$('#check').hidden=d.done;$('#again').hidden=!d.done;$('#form').hidden=E&&!d.done&&!running;
     if(E){$('#start').hidden=d.done||running;$('#bar').hidden=!running&&!d.done;$('#check').hidden=!running;au.controls=d.done;if(d.done)$('#state').textContent=''}
     if(!d.done){$('#ans').innerHTML='';return}
@@ -35,7 +40,7 @@ export function paper(cfg){
     $('#text').innerHTML=textHTML(cfg)};
   const finish=()=>{clearInterval(iv);running=false;au.pause();d.done=true;save();msg.textContent='';show();$('#res').scrollIntoView()};
   $('#check').onclick=finish;
-  $('#again').onclick=()=>{clearInterval(iv);running=false;au.pause();au.currentTime=0;d={ans:{},done:false};save();ins.forEach(e=>e.value='');msg.textContent='';show();$('h1').scrollIntoView()};
+  $('#again').onclick=()=>{clearInterval(iv);running=false;au.pause();au.currentTime=0;d={ans:{},done:false};save();fill();msg.textContent='';show();$('h1').scrollIntoView()};
   if(E){
     $('#check').textContent='Finish';
     const st=t=>$('#state').textContent=t,go=()=>au.play().catch(()=>{running=false;show();msg.textContent='The recording did not start. Check your internet and press Start again.'});

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 9. Part 3: Matching Opinions. How to Match Opinions to Speakers</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Match Opinions to Speakers</h1>
+<p>In this task you decide <b>who says what</b>, or <b>what someone thinks</b> about each thing. It is easy to understand the idea and still choose the wrong person.</p>
+<h2>Step 1. Learn the voices first</h2>
+<ul><li>At the beginning, listen for the names. Speakers usually say each other’s names in the first lines.</li><li>Connect the name with the voice: <em>Leila has the higher voice, Marco has the lower voice.</em></li></ul>
+<h2>Step 2. Before you listen: read the opinions</h2>
+<p>Is each opinion <b>positive (+)</b> or <b>negative (–)</b>? Write the sign next to it. Then you can say no to many wrong answers quickly.</p>
+<h3>Positive or negative?</h3><div id="a"></div>
+<h2>Step 3. While you listen: wait for the answer of the other person</h2>
+<p class="task"><b>Both agree:</b> That’s true. · Me too. · You’re right. · So do I.<br><b>Only one:</b> I don’t think that’s a problem. · Really? · Although … · However …</p>
+<p><b>Although</b> and <b>however</b> join a positive idea and a negative idea. The speaker’s real opinion is usually in the main part: <em>Although it’s expensive, <b>I’d buy it again</b>.</em></p>
+<h2>Step 4. Listen and match</h2>
+<p>Leila and Marco talk about tablets at school. Who has each opinion?</p>
+<audio controls preload="none" src="lesson.mp3" aria-label="Example recording"></audio><div id="b"></div><details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Marco</b><span>So, Leila, what do you think about using tablets at school?</span></p><p class="line"><b>Leila</b><span>Well, they’re light, Marco. My school bag used to weigh eight kilos!</span></p><p class="line"><b>Marco</b><span>That’s true. Mine was awful too. But children look at screens all day already. I’m worried about their eyes.</span></p><p class="line"><b>Leila</b><span>Oh, I don’t think that’s a problem, if they have breaks. What I don’t like is the price. Not every family can buy one.</span></p><p class="line"><b>Marco</b><span>No, you’re right. They cost far too much.</span></p></div></details>
+<h2>Step 5. After you listen</h2>
+<ul><li>If you are not sure, ask: did the second person say yes or no?</li><li>Choose something for every question.</li></ul>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'choice',[{"q": "“Although the app is free, I stopped using it after a day.”", "opts": ["positive", "negative"], "a": 1, "why": "The main part is: <b>I stopped using it</b>."}, {"q": "“It looks ugly. However, it has never let me down.”", "opts": ["positive", "negative"], "a": 0, "why": "<em>It has never let me down</em> = it always works. The idea after <b>however</b> is stronger."}, {"q": "“I can’t live without it.”", "opts": ["positive", "negative"], "a": 0, "why": "It is very useful for this person, even with the word <em>can’t</em>."}]);
+exercise($('#b'),'gap',[{"q": "Tablets are good because they are light. ___", "opts": ["Leila", "Marco", "both"], "a": 2, "why": "Leila says it, and Marco answers: <b>That’s true. Mine was awful too.</b>"}, {"q": "Tablets can be bad for children’s eyes. ___", "opts": ["Leila", "Marco", "both"], "a": 1, "why": "Marco is worried. Leila says: <b>I don’t think that’s a problem</b>."}, {"q": "Tablets are too expensive. ___", "opts": ["Leila", "Marco", "both"], "a": 2, "why": "Leila starts, and Marco agrees: <b>No, you’re right</b>. Here “no” means yes!"}]);
+</script></body></html>

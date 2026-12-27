@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 7. Part 2: Matching. How to Match Information</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Match Information</h1>
+<p>In a matching task you have <b>a list of options</b> in a box (A, B, C …) and <b>a list of questions</b> (1, 2, 3 …). You choose one option for each question.</p>
+<h2>Step 1. Understand the two lists</h2>
+<ul><li>The <b>questions</b> come in the same order as the recording. They are usually names: people, places, classes.</li><li>The <b>options</b> in the box are <b>not</b> in order. You will hear them in different words.</li><li>Usually there are more options than you need.</li></ul>
+<h2>Step 2. Before you listen: think of other words for each option</h2>
+<div class="wrap"><table><tr><th>Option in the box</th><th>You can hear</th></tr><tr><td>good for older people</td><td>at any age, my grandmother, over sixty</td></tr><tr><td>helps you relax</td><td>feel calm, forget about work, less stress</td></tr><tr><td>you must book early</td><td>it fills up quickly, call us a week before</td></tr></table></div>
+<h3>Match the meaning</h3><div id="a"></div>
+<h2>Step 3. While you listen: follow the names</h2>
+<p>When you hear the next name, move to the next question, even if you do not have an answer for the last one. Keep the box in front of your eyes all the time.</p>
+<h2>Step 4. Listen and match</h2>
+<ul class="box"><li><b>A</b><span>good for people who had an injury</span></li><li><b>B</b><span>good for older people</span></li><li><b>C</b><span>good for beginners</span></li><li><b>D</b><span>helps people relax after work</span></li></ul>
+<audio controls preload="none" src="lesson.mp3" aria-label="Example recording"></audio><div id="b"></div><details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Woman</b><span>Hi, everyone. Let me tell you about three of our classes. First, yoga. It’s a very slow class, and you can do it at any age. My grandmother comes every week, and she’s eighty-one! Next, boxing. Don’t worry, nobody hits you! People come here after a hard day at work, and they go home feeling calm. And then there’s aqua fitness, in the pool. The water holds you up, so it’s great if you have a bad knee or a bad back.</span></p></div></details>
+<h2>Step 5. After you listen</h2>
+<ul><li>Did you use the same letter twice? Check the instructions: usually you can use each letter only once.</li><li>Fill in every empty answer from the letters that are left.</li></ul>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'choice',[{"q": "You hear: “It’s only for women.”", "opts": ["Men cannot join.", "It is free for women.", "It is popular with women."], "a": 0, "why": "<em>Only for women</em> = men cannot join."}, {"q": "You hear: “You’ll need to call us at least a week before.”", "opts": ["It lasts a week.", "You must book early.", "You can only pay by phone."], "a": 1, "why": "<em>A week before</em> = early."}, {"q": "You hear: “Nobody will check how fast you are.”", "opts": ["It is a competition.", "It is not a competition.", "It is very fast."], "a": 1, "why": "If nobody checks, it is not important who is first."}]);
+exercise($('#b'),'gap',[{"q": "Yoga ___", "opts": ["A", "B", "C", "D"], "a": 1, "why": "<em>At any age</em>, and her grandmother is 81."}, {"q": "Boxing ___", "opts": ["A", "B", "C", "D"], "a": 3, "why": "<em>After a hard day at work … feeling calm</em>."}, {"q": "Aqua fitness ___", "opts": ["A", "B", "C", "D"], "a": 0, "why": "<em>A bad knee or a bad back</em>. Nobody talks about beginners, so C is not used."}]);
+</script></body></html>

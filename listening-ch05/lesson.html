@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 5. Part 2: Maps and Plans. How to Follow a Map</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Follow a Map</h1>
+<p>In this task you see a map or a plan with letters. You hear a person describing the place, and you match each name to a letter. There are always more letters than questions.</p>
+<h2>Step 1. Before you listen: find where you are</h2>
+<ul><li>Find the <b>entrance</b> or the words “You are here”. Put your finger there.</li><li>Look at the names that are already on the map. The speaker will use them.</li><li>Imagine you are walking <b>into</b> the building. What is on your left? What is on your right?</li></ul>
+<figure class="plan"><figcaption>Plan of the library</figcaption><svg viewBox="0 0 600 360" role="img" aria-label="Plan of the library"><rect class="ln" x="20" y="20" width="560" height="280"/><rect class="rm" x="20" y="20" width="150" height="95"/><text x="95.0" y="75.5" class="L">B</text><rect class="rm" x="430" y="20" width="150" height="95"/><text x="505.0" y="75.5" class="L">C</text><rect class="rm" x="225" y="20" width="150" height="70"/><text x="300.0" y="60.0">Magazines</text><rect class="rm" x="235" y="150" width="130" height="60"/><text x="300.0" y="176.0">Reception</text><text x="300.0" y="194.0">desk</text><rect class="rm" x="20" y="205" width="150" height="95"/><text x="95.0" y="260.5" class="L">A</text><rect class="rm" x="430" y="205" width="150" height="95"/><text x="505.0" y="260.5" class="L">D</text><path class="ln" d="M300 330V308M294 315L300 308L306 315"/><text x="300" y="348">Entrance</text></svg></figure>
+<h3>Look at the plan of the library</h3><div id="a"></div>
+<h2>Step 2. While you listen: move with the voice</h2>
+<p>Move your finger or your mouse along the map. The speaker first says <b>how to go</b>, and then <b>where it is</b>.</p>
+<p class="task"><b>go straight on · turn left · go past · at the end of · next to · opposite · between · in the corner · on your right</b></p>
+<h2>Step 3. Listen and choose</h2>
+<p>Listen to a woman at the library entrance. Use the plan above and choose the correct letter.</p>
+<audio controls preload="none" src="lesson.mp3" aria-label="Example recording"></audio><div id="b"></div><details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Woman</b><span>Welcome to the library. You are now at the entrance, and the reception desk is right in front of you.</span></p><p class="line"><b>Woman</b><span>If you are thirsty, there’s a café. As you come in, it’s in the corner on your left, just next to the entrance.</span></p><p class="line"><b>Woman</b><span>The children’s room is at the back of the building. Walk past the reception desk and the magazines, and it’s in the far corner on your right.</span></p><p class="line"><b>Woman</b><span>And if you need a computer, they are at the back too, but in the opposite corner, on the left.</span></p></div></details>
+<h2>Step 4. If you get lost</h2>
+<ul><li>Do not go back. The next place is a new chance.</li><li>Wait for a name that is on the map, and start again from there.</li><li>Cross out letters you have used. Then you can guess from the letters that are left.</li></ul>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'gap',[{"q": "When you come in, the reception desk is ___.", "opts": ["behind you", "in front of you", "on your left"], "a": 1, "why": "You enter from the bottom of the plan and walk up."}, {"q": "Room A is ___ when you come in.", "opts": ["on your left", "on your right", "at the back"], "a": 0, "why": "Walking up the plan, your left is the left side of the picture."}, {"q": "Room D is ___ the entrance.", "opts": ["next to", "far from", "opposite"], "a": 0, "why": "D is in the near corner, beside the entrance."}, {"q": "The magazines are between ___.", "opts": ["A and D", "B and C", "A and B"], "a": 1, "why": "They are at the back, with B on one side and C on the other."}]);
+exercise($('#b'),'gap',[{"q": "Café: ___", "opts": ["A", "B", "C", "D"], "a": 0, "why": "In the corner on your left, <b>next to the entrance</b>."}, {"q": "Children’s room: ___", "opts": ["A", "B", "C", "D"], "a": 2, "why": "At the back, in the <b>far corner on your right</b>."}, {"q": "Computers: ___", "opts": ["A", "B", "C", "D"], "a": 1, "why": "At the back too, but in the <b>opposite corner</b>, on the left."}]);
+</script></body></html>

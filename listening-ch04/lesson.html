@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 4. Part 2: Sentence Completion. How to Complete Sentences</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Complete Sentences</h1>
+<p>In Part 2, one person speaks for two or three minutes about a place, an event or a service. There is no second speaker to help you, so you must follow the questions carefully.</p>
+<h2>Step 1. Before you listen: guess the part of speech</h2>
+<p>The finished sentence must be correct English. So look at the words around the gap.</p>
+<ul><li><b>a / an ___</b> = one thing: <em>a kitchen</em></li><li><b>two / many / some ___</b> = usually plural: <em>two cooks</em></li><li><b>is / very ___</b> = an adjective: <em>very fresh</em></li><li><b>to / can / must ___</b> = a verb: <em>must book</em></li></ul>
+<h3>What can go in the gap?</h3><div id="a"></div>
+<h2>Step 2. Think of other words with the same meaning</h2>
+<p>The sentence on the screen is <b>not</b> the same as the sentence you hear. This is called paraphrase.</p>
+<div class="wrap"><table><tr><th>You read</th><th>You hear</th></tr><tr><td>It is cheaper for students.</td><td>Students get a discount.</td></tr><tr><td>The café is busiest at noon.</td><td>Most people come at twelve.</td></tr><tr><td>You must reserve a table.</td><td>Please book before you come.</td></tr></table></div>
+<h3>Which sentence has the same meaning?</h3><div id="b"></div>
+<h2>Step 3. Listen and complete</h2>
+<p>A woman talks about a food market. Write <b>ONE WORD ONLY</b> for each answer.</p>
+<audio controls preload="none" src="lesson.mp3" aria-label="Example recording"></audio><div id="c"></div><details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Woman</b><span>Welcome to the Saturday food market. My name is Olivia, and I manage the market. We started ten years ago with only six stalls. Now there are more than fifty. All our farmers live near here, so the vegetables are very fresh. The market opens at eight, and I tell everyone to come early, because the bread sells out by ten. If you bring your own bag, you’ll get a small discount.</span></p></div></details>
+<h2>Step 4. After you listen: check</h2>
+<ul><li>Read the whole sentence with your answer. Is it correct English?</li><li>Do you need <b>-s</b> or <b>-ed</b>?</li><li>Is it exactly the word you heard? Do not change it.</li></ul>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'gap',[{"q": "The restaurant has two ___.", "opts": ["kitchen", "kitchens", "cook"], "a": 1, "why": "After <em>two</em> you need a plural noun."}, {"q": "Visitors must ___ their hands first.", "opts": ["wash", "washing", "clean water"], "a": 0, "why": "After <em>must</em> you need a verb without <em>to</em>."}, {"q": "The soup is very ___.", "opts": ["salt", "salty", "salts"], "a": 1, "why": "After <em>very</em> you need an adjective."}, {"q": "You will get a free ___ at the door.", "opts": ["drinks", "drink", "drinking"], "a": 1, "why": "<em>A free …</em> + one thing."}]);
+exercise($('#b'),'choice',[{"q": "You read: “Children eat for free on Sundays.” You hear …", "opts": ["On Sundays, you don’t pay for children’s meals.", "Children’s meals are cheaper on Sundays."], "a": 0, "why": "<em>For free</em> = you don’t pay. <em>Cheaper</em> means you still pay something."}, {"q": "You read: “The café closed for repairs.” You hear …", "opts": ["The café is moving to a new building.", "The café shut because they had to fix the roof."], "a": 1, "why": "<em>Closed</em> = shut, <em>repairs</em> = fix."}]);
+dictation($('#c'),[{"a": null, "q": "At first the market had only six ___.", "ok": ["stalls"], "show": "stalls", "why": "After <em>six</em> you need a plural. A stall is a table where someone sells things.", "tight": 0}, {"a": null, "q": "The vegetables are fresh because the ___ live nearby.", "ok": ["farmers"], "show": "farmers", "why": "<em>Nearby</em> = near here. The sentence needs a plural: they <b>live</b>.", "tight": 0}, {"a": null, "q": "Come early if you want to buy ___.", "ok": ["bread"], "show": "bread", "why": "<em>Sells out by ten</em> means there is no more bread after ten.", "tight": 0}, {"a": null, "q": "Visitors with their own ___ pay less.", "ok": ["bag", "bags"], "show": "bag", "why": "<em>Get a small discount</em> = pay less.", "tight": 0}]);
+</script></body></html>

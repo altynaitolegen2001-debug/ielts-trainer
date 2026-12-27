@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 2. Part 1: Note and Table Completion. How to Complete Notes and Tables</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Complete Notes and Tables</h1>
+<p>Notes and tables are short. They do not have full sentences, so small words like <em>the</em>, <em>is</em> and <em>are</em> are often missing. The speakers use full sentences and different words.</p>
+<h2>Step 1. Before you listen: read the table correctly</h2>
+<ul><li>Read the <b>top row</b> first: it tells you what each column is about.</li><li>Then read <b>across</b>, one row at a time. The questions go across, not down.</li><li>Use the information that is already there. It helps you keep your place.</li></ul>
+<div class="wrap tb"><table><tr><th>Trip</th><th>Leaves at</th><th>Price</th><th>Bring</th></tr><tr><td>Castle</td><td>9.30</td><td>£ <b>1</b> ___</td><td>warm clothes</td></tr><tr><td><b>2</b> ___</td><td>11.00</td><td>£8</td><td>a <b>3</b> ___</td></tr></table></div>
+<h3>What do you need?</h3><div id="a"></div>
+<h2>Step 2. While you listen: wait for the correction</h2>
+<p>People often change their answer. The first thing you hear can be wrong. Listen for these words:</p>
+<p class="task"><b>Oh no, sorry … · Actually … · I mean … · It was …, but now … · Not Tuesday, Thursday</b></p>
+<h3>What is the final answer?</h3><div id="b"></div>
+<h2>Step 3. Listen and complete</h2>
+<p>A woman books a bus ticket. Read the notes first. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer. Every answer has a trap!</p>
+<audio controls preload="none" src="lesson.mp3" aria-label="Example recording"></audio><div id="c"></div><details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Man</b><span>Coastline Travel, can I help you?</span></p><p class="line"><b>Woman</b><span>Yes, I’d like to book a bus ticket to Whitby, please. For Tuesday.</span></p><p class="line"><b>Man</b><span>Tuesday the ninth?</span></p><p class="line"><b>Woman</b><span>Yes. Oh no, sorry, I’m free on Thursday, not Tuesday. So Thursday the eleventh.</span></p><p class="line"><b>Man</b><span>No problem. There’s a bus at ten fifteen.</span></p><p class="line"><b>Woman</b><span>And how much is it?</span></p><p class="line"><b>Man</b><span>It’s usually twelve pounds, but on Thursdays it’s only nine pounds.</span></p><p class="line"><b>Woman</b><span>Great. Where does it leave from?</span></p><p class="line"><b>Man</b><span>It used to leave from the station. Now it leaves from the market.</span></p></div></details>
+<h2>Step 4. After you listen: check</h2>
+<ul><li>Did you write the <b>last</b> answer, not the first one?</li><li>Did you write £, am or pm when it was already there? Delete it.</li><li>Does the word fit the title of the column?</li></ul>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'choice',[{"q": "Gap 1", "opts": ["a time", "a number", "a place"], "a": 1, "why": "The column is <b>Price</b> and £ is already there, so you need only a number."}, {"q": "Gap 2", "opts": ["a place to visit", "a time", "a price"], "a": 0, "why": "The first column is <b>Trip</b>. The other trip is Castle, so you need another place."}, {"q": "Gap 3", "opts": ["a number", "an action (verb)", "one thing (noun)"], "a": 2, "why": "After <em>a</em> you need one thing, for example <em>map</em>."}]);
+exercise($('#b'),'choice',[{"q": "“We arrive on the fifth. No, wait, the sixth of June.”", "opts": ["5 June", "6 June"], "a": 1, "why": "<b>No, wait</b> tells you that the first date is wrong."}, {"q": "“The tour was twenty pounds last year, but now it’s twenty-five.”", "opts": ["£20", "£25"], "a": 1, "why": "<b>Last year</b> is the old price. <b>Now</b> gives you the answer."}, {"q": "“I wanted the window seat, but actually I’ll take the one near the door.”", "opts": ["near the window", "near the door"], "a": 1, "why": "<b>Actually</b> brings the final choice."}]);
+dictation($('#c'),[{"a": null, "q": "Day: ___ the 11th", "ok": ["thursday"], "show": "Thursday", "why": "She says Tuesday first. Then: “Oh no, sorry … <b>not Tuesday</b>”.", "tight": 0}, {"a": null, "q": "Leaves at: ___", "ok": ["10.15", "10.15 am", "10.15am", "quarter past ten"], "show": "10.15", "why": "Ten fifteen is 10.15.", "tight": 0}, {"a": null, "q": "Price: £___", "ok": ["9", "nine"], "show": "9", "why": "Twelve is the usual price. <b>But</b> on Thursdays it is only nine.", "tight": 0}, {"a": null, "q": "Leaves from: the ___", "ok": ["market"], "show": "market", "why": "<b>It used to</b> leave from the station. <b>Now</b> it leaves from the market.", "tight": 0}]);
+</script></body></html>

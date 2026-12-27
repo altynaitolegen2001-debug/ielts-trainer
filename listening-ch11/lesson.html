@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 11. Part 4: Note Completion. How to Follow a Lecture</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Follow a Lecture</h1>
+<p>Part 4 is a short lecture. One person speaks, and there is <b>no break in the middle</b>. You have all ten questions on the screen. You do not need to understand everything. You need to know <b>where you are</b> in the lecture.</p>
+<h2>Step 1. Before you listen: use the headings</h2>
+<p>The notes have headings, for example <em>History</em>, <em>How it works</em>, <em>Today</em>. The speaker follows the same order. Read the headings first, and then the words around each gap.</p>
+<h3>What do the notes tell you?</h3>
+<div class="nt"><h3>The ukulele</h3><h4>History</h4><ul><li>The idea came from Portugal</li><li>Workers travelled to Hawaii by <b>1</b> ___</li></ul><h4>The name</h4><ul><li>Means “jumping flea”, because of the player’s <b>2</b> ___</li></ul><h4>Why it is popular</h4><ul><li>Cheap, light and easy for <b>3</b> ___</li><li>People can play a <b>4</b> ___ after one lesson</li></ul></div><div id="a"></div>
+<h2>Step 2. While you listen: hear the signposts</h2>
+<p>Signposts are phrases that tell you about the next part. When you hear one, move to the next heading.</p>
+<p class="task"><b>I’ll begin with … · Now let’s turn to … · Moving on to … · Another point is … · Finally …</b></p>
+<h3>What will the speaker do next?</h3><div id="b"></div>
+<h2>Step 3. If you lose your place</h2>
+<ul><li>Do not go back. Look at the <b>next heading</b> and wait for the signpost.</li><li>Look for names, dates and numbers in the notes. They are easy to hear.</li></ul>
+<h2>Step 4. Listen and complete</h2>
+<p>Use the notes in Step 1. Write <b>ONE WORD ONLY</b> for each answer.</p>
+<audio controls preload="none" src="lesson.mp3" aria-label="Example recording"></audio><div id="c"></div><details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Man</b><span>Today I’d like to talk about the ukulele, a small guitar with four strings. I’ll begin with its history. The ukulele comes from Hawaii, but the idea came from Portugal. In 1879, a ship brought workers from Portugal to Hawaii, and some of them had small guitars with them. Now let’s turn to the name. In the local language, the word means "jumping flea", probably because the player’s fingers jump so quickly. Finally, why is it so popular today? Well, it isn’t expensive, and it’s light. But the main reason, teachers say, is that it’s easy for beginners. You can play a song after one lesson.</span></p></div></details>
+<h2>Step 5. After you listen</h2>
+<p>Read the notes from the top. A wrong word often looks strange in its line. Check plurals and spelling.</p>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'choice',[{"q": "What kind of word is in gap 1?", "opts": ["a kind of transport", "a person", "a year"], "a": 0, "why": "<em>By</em> + ship, train, plane."}, {"q": "What kind of word is in gap 3?", "opts": ["a place", "people", "an action"], "a": 1, "why": "<em>Easy for</em> + people."}]);
+exercise($('#b'),'choice',[{"q": "“Moving on to the price …”", "opts": ["talk about the price now", "say again what was said before", "finish the talk"], "a": 0, "why": "<b>Moving on to</b> starts a new topic."}, {"q": "“Before I finish, let me say a few words about the future.”", "opts": ["start a new long part", "give the last point", "give an example"], "a": 1, "why": "<b>Before I finish</b>: the lecture is almost over."}, {"q": "“Take the violin, for instance.”", "opts": ["give an example", "change the topic", "give a result"], "a": 0, "why": "<b>For instance</b> = for example."}]);
+dictation($('#c'),[{"a": null, "q": "1. Workers travelled to Hawaii by ___", "ok": ["ship"], "show": "ship", "why": "<em>A ship brought workers</em> = they travelled by ship.", "tight": 0}, {"a": null, "q": "2. The name comes from the player’s ___", "ok": ["fingers"], "show": "fingers", "why": "<b>Now let’s turn to the name</b> is the signpost.", "tight": 0}, {"a": null, "q": "3. It is easy for ___", "ok": ["beginners"], "show": "beginners", "why": "<b>But the main reason</b> … You need the plural.", "tight": 0}, {"a": null, "q": "4. People can play a ___ after one lesson", "ok": ["song"], "show": "song", "why": "One word: song.", "tight": 0}]);
+</script></body></html>

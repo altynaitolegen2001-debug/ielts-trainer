@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 10. Part 3: Flow-chart Completion. How to Complete a Flow-chart</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Complete a Flow-chart</h1>
+<p>A flow-chart shows a process <b>step by step</b>. The boxes go from top to bottom, and the arrows show what happens next. In Part 3 the process is often a student project.</p>
+<h2>Step 1. Before you listen: read the boxes like a story</h2>
+<ul><li>What is the first step? What is the last step?</li><li>Look at the first word in the box. Is it a verb? Then the gap is often a noun after it.</li><li>Read the instructions: how many words can you write?</li></ul>
+<h3>What can go in the gap?</h3><div id="a"></div>
+<h2>Step 2. Listen for the words that move you to the next box</h2>
+<p class="task"><b>First of all · To begin with · Then · Next · Once that’s done · After that · Before you do that · The last thing · Finally</b></p>
+<p>Be careful with <b>before</b>. “<em>Before</em> you call people, make a list” means: the list is <b>first</b>, the calls are second.</p>
+<h3>Which step is first?</h3><div id="b"></div>
+<h2>Step 3. The passive in flow-charts</h2>
+<p>The speaker says: “I checked the numbers.” The chart says: “The numbers <b>are checked</b>.” The meaning is the same.</p>
+<h2>Step 4. Listen and complete</h2>
+<p>A student explains how he measured rain. Write <b>ONE WORD ONLY</b> for each answer.</p>
+<audio controls preload="none" src="lesson.mp3" aria-label="Example recording"></audio><div id="c"></div><details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Tutor</b><span>So, how did you make your rain gauge?</span></p><p class="line"><b>Student</b><span>First of all, I found an old plastic bottle and cut off the top.</span></p><p class="line"><b>Tutor</b><span>And then?</span></p><p class="line"><b>Student</b><span>Then I put some small stones in the bottom, so that the wind couldn’t move it.</span></p><p class="line"><b>Tutor</b><span>Good idea.</span></p><p class="line"><b>Student</b><span>Once that was done, I drew a line for every centimetre on the side with a pen.</span></p><p class="line"><b>Tutor</b><span>Where did you put it?</span></p><p class="line"><b>Student</b><span>In the garden, away from the trees. After that I checked it every morning, and finally I put all the numbers in a graph.</span></p></div></details>
+<h2>Step 5. After you listen</h2>
+<ul><li>Read the chart from top to bottom. Does the process make sense?</li><li>Check that every answer fits the grammar of its box.</li></ul>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'gap',[{"q": "Choose a ___ for the project.", "opts": ["topic", "quickly", "decide"], "a": 0, "why": "After <em>a</em> you need a noun."}, {"q": "Photos are ___ every day.", "opts": ["camera", "taken", "take"], "a": 1, "why": "<em>Are</em> + taken: passive."}, {"q": "Ask ten ___ about the weather.", "opts": ["person", "people", "talk"], "a": 1, "why": "After <em>ten</em> you need a plural: people."}]);
+exercise($('#b'),'choice',[{"q": "“Before you write anything, talk to your tutor.”", "opts": ["write", "talk to the tutor"], "a": 1, "why": "<b>Before</b> you write: so the talk is first."}, {"q": "“Once we had the results, we made a graph.”", "opts": ["get the results", "make a graph"], "a": 0, "why": "<b>Once</b> = after. First the results, then the graph."}, {"q": "“I wrote the introduction last, after all the other parts.”", "opts": ["the introduction", "the other parts"], "a": 1, "why": "<b>Last</b>: the introduction is the final step."}]);
+dictation($('#c'),[{"a": null, "q": "1. Cut the top off a plastic ___.", "ok": ["bottle"], "show": "bottle", "why": "<b>First of all</b> brings step 1.", "tight": 0}, {"a": null, "q": "2. Put some ___ in the bottom.", "ok": ["stones"], "show": "stones", "why": "He uses them because of the wind. Plural.", "tight": 0}, {"a": null, "q": "3. Draw ___ on the side with a pen.", "ok": ["lines", "line"], "show": "lines", "why": "<em>A line for every centimetre</em>: there are many lines.", "tight": 0}, {"a": null, "q": "4. Put it in the garden, far from ___.", "ok": ["trees"], "show": "trees", "why": "<em>Away from</em> = far from.", "tight": 0}, {"a": null, "q": "5. Finally, the numbers are put in a ___.", "ok": ["graph"], "show": "graph", "why": "<b>Finally</b> brings the last step.", "tight": 0}]);
+</script></body></html>

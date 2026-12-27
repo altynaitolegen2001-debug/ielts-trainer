@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening 3. Part 1: Short Answers. How to Answer Short Questions</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../listening/style.css">
+</head><body><main>
+<h1>How to Answer Short Questions</h1>
+<p>In this task you see real questions, and you write a short answer. You do not need a full sentence.</p>
+<h2>Step 1. Before you listen: look at the question word</h2>
+<p>The question word tells you what to wait for.</p>
+<ul><li><b>Who</b> = a person</li><li><b>Where</b> = a place</li><li><b>When / What time</b> = a day, a date or a time</li><li><b>How often</b> = every day, twice a week</li><li><b>How long</b> = minutes, hours, weeks</li><li><b>How much</b> = a price</li><li><b>What … for</b> = a reason</li></ul>
+<h3>What kind of answer do you need?</h3><div id="a"></div>
+<h2>Step 2. Count the words</h2>
+<p class="task">Write <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> for each answer.</p>
+<p>So you can write one word, two words, a number, or two words and a number. Leave out <em>a</em>, <em>the</em> and <em>at</em> when you do not need them. If you write three words, you get no mark.</p>
+<h3>Choose the best short answer</h3><div id="b"></div>
+<h2>Step 3. Listen and answer</h2>
+<p>A woman asks about a running club. Write no more than two words and/or a number.</p>
+<audio controls preload="none" src="lesson.mp3" aria-label="Example recording"></audio><div id="c"></div><details><summary>Read the text of the recording</summary><div style="margin-top:12px"><p class="line"><b>Woman</b><span>Hello, I’d like to find out about the running club.</span></p><p class="line"><b>Man</b><span>Sure. New members run on Tuesday, and the fast group runs on Saturday.</span></p><p class="line"><b>Woman</b><span>And where do you meet?</span></p><p class="line"><b>Man</b><span>At the main gate of the park. From there we run along the river.</span></p><p class="line"><b>Woman</b><span>Do I need to pay?</span></p><p class="line"><b>Man</b><span>The first month is free. After that it’s four pounds a week.</span></p><p class="line"><b>Woman</b><span>Great. And what should I bring?</span></p><p class="line"><b>Man</b><span>Just a bottle of water. We have everything else.</span></p></div></details>
+<h2>Step 4. After you listen: check</h2>
+<ul><li>Does your answer fit the question word?</li><li>Count the words again.</li><li>Some questions ask for <b>two</b> things. Did you write both?</li></ul>
+</main>
+<script type="module">
+import {$,exercise} from '../writing/app.js';
+import {dictation} from '../listening/listen.js';
+exercise($('#a'),'choice',[{"q": "How often does the team train?", "opts": ["three hours", "three times a week", "three years"], "a": 1, "why": "<b>How often</b> asks how many times."}, {"q": "Who should you call about the match?", "opts": ["the coach", "the office", "on Monday"], "a": 0, "why": "<b>Who</b> asks about a person."}, {"q": "How long is each lesson?", "opts": ["£45", "at 4.15", "45 minutes"], "a": 2, "why": "<b>How long</b> asks about time from start to end."}]);
+exercise($('#b'),'choice',[{"q": "Where does the group meet? “We meet at the back of the sports hall.”", "opts": ["at the back of the hall", "sports hall", "back"], "a": 1, "why": "Two words are enough. The first answer has six words, and <em>back</em> alone does not say where."}, {"q": "What do players get? “Every player gets a free T-shirt.”", "opts": ["free T-shirt", "a free T-shirt", "they get a T-shirt"], "a": 0, "why": "<em>A free T-shirt</em> is three words. Leave out <em>a</em>."}, {"q": "How long is the match? “It takes about ninety minutes.”", "opts": ["about ninety minutes long", "90 minutes", "it takes 90"], "a": 1, "why": "A number and one word: 90 minutes."}]);
+dictation($('#c'),[{"a": null, "q": "When do new members run?", "ok": ["tuesday", "on tuesday", "tuesdays", "on tuesdays"], "show": "Tuesday", "why": "<b>When</b> = a day here. Saturday is for the fast group.", "tight": 0}, {"a": null, "q": "Where do they meet?", "ok": ["main gate", "the main gate", "park gate", "the park", "park", "gate"], "show": "main gate", "why": "“At the main gate of the park”: choose the two most useful words.", "tight": 0}, {"a": null, "q": "What does the first month cost?", "ok": ["nothing", "free", "it is free", "0", "£0"], "show": "nothing", "why": "The first month is <b>free</b>. Four pounds is the price after that.", "tight": 0}, {"a": null, "q": "What should new members bring?", "ok": ["water", "some water", "water bottle"], "show": "water", "why": "<em>Bottle of water</em> is three words. Write <em>water</em>.", "tight": 0}]);
+</script></body></html>
