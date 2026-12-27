@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Writing Start. Your First Essay. Your First Essay</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../writing/style.css">
+</head><body><main>
+<h1>Your First Essay</h1>
+<p>This essay is not a test. It shows where you start, so write alone and do not worry about mistakes. Press the button to start the timer. You have <b>40 minutes</b>.</p>
+
+<div class="row clock"><span class="count" id="left" role="timer"></span><button class="alt" id="go"></button></div><div class="task" id="q"></div>
+<h2>1. Plan</h2><p>If you like, write down your ideas first.</p>
+<div id="plan"></div>
+<h2>2. Write</h2><p>Try to write 250 words. If it is too much for you now, write as much as you can. Your text is saved in this browser.</p>
+<textarea id="t" rows="16" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Your text"></textarea>
+<div class="row"><span class="count" id="n" role="status"></span></div>
+<h2>3. Check</h2><p>Read your text again and tick each point.</p><div id="ch"></div>
+<div class="row"><button id="done">Finish and see a sample answer</button><button class="alt" id="copy">Copy my essay</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Sample answer</h2><p>Your answer can be very different. Compare the structure, not the ideas.</p><div class="essay" id="m"></div>
+<h2>What to do next</h2><ol><li>Press <b>Copy my essay</b> and save the text in your notes with today’s date. Do not correct it.</li><li>Open the next lesson, <em>What Should I Work On?</em></li><li>After Writing 12, write this essay again and compare the two texts.</li></ol><p class="soft">The sample was written for this course. It is about Band 6 in our estimate, not an official IELTS score.</p></div>
+</main>
+<script type="module">
+import {writer} from '../writing/write.js';
+writer({"key": "writing-start", "time": 40, "min": 250, "gate": 50, "exam": "In the exam you need at least 250, and you will practise this in the next chapters.", "tasks": [{"q": "Some people think that it is better to learn English online than in a classroom. Do you agree or disagree?", "m": "Many people now learn English on their computers and phones, and some of them believe that this is better than going to a classroom. I disagree with this opinion because a classroom gives students more practice and helps them to continue.\nThe main reason is that students speak more in a classroom. A language is not only words and rules, so learners need to talk to real people. In a lesson, they can work in pairs, ask questions and hear their mistakes at once. For example, I used an app for six months and learned many words, but I was afraid to speak. After one month in a small group, I could talk about my day without stopping.\nAnother reason is that a classroom makes it easier to study regularly. When people learn online, they often say that they will do the lesson tomorrow. In a group, there is a timetable, and the teacher and the other students are waiting for you. As a result, fewer students stop after the first few weeks.\nOf course, online lessons have some good sides. They are often cheaper, and people who live in small villages can study with a teacher from another city. However, a student who learns alone needs to be very organised, and this is difficult for many people.\nIn conclusion, I do not agree that it is better to learn English online. It can be a useful extra, but a classroom gives students real conversation and a reason to come back every week."}], "fields": ["My ideas (a few words)"], "checks": ["I wrote my own text, without a translator or AI.", "I read my text once from the beginning to the end."]});
+</script></body></html>
