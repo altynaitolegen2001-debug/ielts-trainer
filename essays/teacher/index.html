@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 <style>
 #login{max-width:420px;padding:32px 16px;margin:auto}
 #desk{display:grid;grid-template-columns:270px minmax(0,1fr) 350px;align-items:start}
@@ -32,8 +32,8 @@
 <main id="desk" hidden><section id="side"><select id="filter" aria-label="Показать"></select><div id="list"></div></section><section id="mid" class="stack"></section><section id="right" class="stack"></section></main>
 <div id="pick" hidden role="toolbar" aria-label="Тип пометки"></div>
 <script type="module">
-import { LESSONS, KINDS, CRIT, BANDS, about, overall } from '../lessons.js';
-import { call, words, link, when, h, marked } from '../api.js';
+import { LESSONS, KINDS, CRIT, BANDS, about, overall } from '../lessons.js?v=2';
+import { call, words, link, when, h, marked } from '../api.js?v=2';
 const $ = id => document.getElementById(id), STATUS = { new: 'Новая', accepted: 'Принято', returned: 'На доработке' };
 const PHRASES = ['Good work!', 'Your ideas are clear. Add an example to each idea.', 'Give your opinion in the introduction and in the conclusion.', 'Write one main idea in each paragraph.', 'Check the verbs: he, she, it + -s.', 'Try not to repeat the same words.', 'Correct the marked places and send your essay again.'];
 let token = sessionStorage.getItem('essay-token'), works = [], cur = null, fb = null, dirty = false;

@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <style>
 #app{padding:24px max(16px,4vw) 56px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 40px;align-items:start}
@@ -22,8 +22,8 @@
 <div class="head"><h1 id="title">My Essay</h1><p id="sub"></p></div>
 <main id="app"><p>Loading…</p></main>
 <script type="module">
-import { LESSONS, KINDS, CRIT, about, overall } from './lessons.js';
-import { call, words, link, when, plain, h, marked } from './api.js';
+import { LESSONS, KINDS, CRIT, about, overall } from './lessons.js?v=2';
+import { call, words, link, when, plain, h, marked } from './api.js?v=2';
 const app = document.getElementById('app'), $ = id => document.getElementById(id);
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del: k => { try { localStorage.removeItem(k); } catch {} } };
 const head = (t, s) => { $('title').textContent = t; $('sub').textContent = s; document.title = t; };

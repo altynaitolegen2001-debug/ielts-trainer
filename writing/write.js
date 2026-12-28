@@ -1,9 +1,10 @@
 // Страница «Write»: план, текст, чек-лист, образец после сдачи. Текст хранится в браузере ученика.
 // В уроках из SEND кнопка Finish ещё и отправляет работу учителю (essays/), если страницу открыли из Thinkific.
 import {$,$$,words,store} from './app.js';
-import {who} from '../results/track.js';
-import {call,link,plain} from '../essays/api.js';
-import {overall} from '../essays/lessons.js';
+// ?v=: GitHub Pages держит файлы в кэше 10 минут. Меняете эти модули так, что старые не подойдут, увеличьте число.
+import {who} from '../results/track.js?v=2';
+import {call,link,plain} from '../essays/api.js?v=2';
+import {overall} from '../essays/lessons.js?v=2';
 const SEND=['writing-start','writing-03','writing-05','writing-07','writing-10','writing-12'];
 // cfg: {key, tasks:[{q,m,plan?,fig? (график)}], fields, checks, min (сколько нужно), gate (с какого числа слов открыт образец), exam? (своя подсказка о словах), time? (минуты, таймер по желанию), test? (один таймер на все задания, образец закрыт, пока он идёт)}
 // fields, checks, min, gate, exam можно задать и внутри одного задания.
