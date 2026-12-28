@@ -2,7 +2,8 @@
 // В уроках из SEND кнопка Finish ещё и отправляет работу учителю (essays/), если страницу открыли из Thinkific.
 import {$,$$,words,store} from './app.js';
 // ?v=: GitHub Pages держит файлы в кэше 10 минут. Меняете эти модули так, что старые не подойдут, увеличьте число.
-import {who} from '../results/track.js?v=2';
+import {who} from '../results/track.js?v=3';
+import {done as handIn} from '../results/pre.js?v=1';
 import {call,link,plain} from '../essays/api.js?v=2';
 import {overall} from '../essays/lessons.js?v=2';
 const SEND=['writing-start','writing-03','writing-05','writing-07','writing-10','writing-12'];
@@ -44,6 +45,7 @@ export function writer(cfg){
     const n=words(d.text);if(n<gate){$('#err').textContent=`You have ${n} words. Write at least ${gate} to see the sample. ${need}`;return $('#t').focus()}
     $('#err').textContent=n<min?`You have ${n} words. ${need}`:'';const x=d,kk=key();
     if(me&&!x.sent){if(!await send())return;x.sent=x.sid;x.done=true;store.set(kk,x);if(d!==x)return;sent()}
+    if(!SEND.includes(K))handIn($('#t'),$('#err'),d.text.trim(),T.length>1?`Task ${k+1}`:'Text');
     d.done=true;save();res();$('#res').scrollIntoView()};
   $('#copy').onclick=async()=>{const b=$('#copy'),t=b.dataset.t||=b.textContent;try{await navigator.clipboard.writeText(T[k].q+'\n\n'+d.text);b.textContent='Copied'}catch{$('#t').focus();$('#t').select();b.textContent='Text selected. Press Ctrl+C or ⌘C'}setTimeout(()=>b.textContent=t,2500)};
   $$('#tabs button').forEach((b,i)=>b.onclick=()=>{k=i;$$('#tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));load()});

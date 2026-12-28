@@ -1,6 +1,6 @@
 // Общий код страниц курса Beginner. Интерфейс на казахском. Данные лежат в самих страницах.
 import {$,$$,store} from '../writing/app.js';
-import {track} from '../results/track.js';
+import {track} from '../results/track.js?v=3';
 const au=new Audio();
 document.addEventListener('play',e=>{$$('audio').forEach(a=>a!==e.target&&a.pause());if(e.target!==au)au.pause()},true);
 export const play=(src,msg)=>{$$('audio').forEach(a=>a.pause());au.src=src;au.play().catch(e=>{if(e.name!=='AbortError'&&msg)msg.textContent='Дыбыс ашылмады. Интернетті тексеріп, қайта басыңыз.'})};
@@ -34,7 +34,7 @@ export function exercise(el,data){
       const f=$('.fb',li);f.innerHTML=(good?'<b class="y">✓ Дұрыс</b>':`<b class="x">${none?'Жауап жоқ.':'✗ Қате.'}</b> Дұрыс жауабы: <b lang="en">${d.opts?d.opts[d.k]:d.show||d.ok[0]}</b>`)+(d.why?`<p>${d.why}</p>`:'');f.hidden=false;
       $$('input',li).forEach(x=>x.disabled=true)});
     $('.sc',el).textContent=`Нәтиже: ${ok} / ${data.length}`;$('[data-check]',el).hidden=true;$('[data-again]',el).hidden=false;
-    if(log.some(x=>x.a))send(el,ok,data.length,log)};
+    send(el,ok,data.length,log)};   // пустая проверка тоже попытка: ответы уже видны
   draw();
 }
 // Карточки слов: нажатие = звук. hide: английское слово спрятано, пока ученик не нажмёт
@@ -73,9 +73,11 @@ export function crossword(el,words){
       if(m){const t=inp(`${y+m[0]}-${x+m[1]}`);if(t){e.preventDefault();t.focus()}}else if(e.key==='Backspace'&&!i.value){e.preventDefault();go(k,-1)}}});
   $$('.cl button',el).forEach(b=>b.onclick=()=>{mark(words[b.dataset.i]);inp(path(cur)[0]).focus()});
   const say=t=>$('.sc',el).textContent=t;
-  $('[data-check]',el).onclick=()=>{let ok=0;all.forEach(i=>{const c=i.parentNode.classList,g=i.value===cells[i.dataset.k];c.toggle('good',g);c.toggle('bad',!!i.value&&!g)});words.forEach(d=>ok+=path(d).every(k=>inp(k).value===cells[k]));if(!peek&&all.some(i=>i.value))send(el,ok,words.length,words.map(d=>{const a=path(d).map(k=>inp(k).value||'_').join('');return {q:`${d.p} ${d.kk}`,a:/[a-z]/.test(a)?a:'',k:d.w,ok:a===d.w}}));
+  const tally=()=>{let ok=0;words.forEach(d=>ok+=path(d).every(k=>inp(k).value===cells[k]));
+    if(!peek)send(el,ok,words.length,words.map(d=>{const a=path(d).map(k=>inp(k).value||'_').join('');return {q:`${d.p} ${d.kk}`,a:/[a-z]/.test(a)?a:'',k:d.w,ok:a===d.w}}));return ok};
+  $('[data-check]',el).onclick=()=>{all.forEach(i=>{const c=i.parentNode.classList,g=i.value===cells[i.dataset.k];c.toggle('good',g);c.toggle('bad',!!i.value&&!g)});const ok=tally();
     say(ok===words.length?`Керемет! Барлық ${ok} сөз дұрыс.`:`Дұрыс сөздер: ${ok} / ${words.length}`)};
-  $('[data-show]',el).onclick=()=>{peek=true;wipe();all.forEach(i=>i.value=cells[i.dataset.k]);say('')};
+  $('[data-show]',el).onclick=()=>{tally();peek=true;wipe();all.forEach(i=>i.value=cells[i.dataset.k]);say('')};
   $('[data-again]',el).onclick=()=>{peek=false;wipe();all.forEach(i=>i.value='');say('')};
   mark(cur);
 }

@@ -1,5 +1,6 @@
 // Страница «Speak»: карточка, минута на заметки, три попытки вслух с таймером, чек-лист, образец. Голос не записывается, микрофон не нужен.
 import {$,$$,store} from '../writing/app.js';
+import {done} from '../results/pre.js?v=1';
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 // cfg: {key, prep, goal, max, gate (секунды), tries:[[название, совет]], checks, tasks:[{t, points:[], last, fields, m, audio}]}
 export function speaker(cfg){
@@ -30,7 +31,8 @@ export function speaker(cfg){
     if(busy!==null){$('#err2').textContent='Another timer is running. Stop it first.';return}
     $('#pg').textContent='Stop';run('prep',s=>{const l=cfg.prep-s;$('#pl').textContent=mmss(Math.max(0,l));if(l<=0){$('#pl').textContent='Time is up';$('#pg').textContent='Start again';return true}})};
   $('#done').onclick=()=>{if(!d.times.some(s=>s>=cfg.gate)){$('#err').textContent=`Speak first. The sample opens after one try of ${cfg.gate} seconds or more.`;return}
-    $('#err').textContent='';d.done=true;save();res();$('#res').scrollIntoView()};
+    $('#err').textContent='';done($('#tries'),$('#err'),`${T[k].t}\n`+cfg.tries.map(([n],i)=>d.times[i]?`${n}: ${mmss(d.times[i])}`:'').filter(Boolean).join('\n'),T.length>1?`Card ${k+1}`:'Long talk');
+    d.done=true;save();res();$('#res').scrollIntoView()};
   $$('#tabs button').forEach((b,i)=>b.onclick=()=>{k=i;$$('#tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));$('#a').pause();load()});
   load();
 }
@@ -51,7 +53,8 @@ export function interview(cfg){
     $$('#ch input').forEach((e,j)=>{e.checked=!!d.ch[j];e.onchange=()=>{d.ch[j]=e.checked;save()}})}
   let got=[];
   $('#go').onclick=()=>{$('#err').textContent='';if(i<0){got=[];i=0;return ask()}
-    got.push(now);if(++i<S[k].length)return ask();halt();d.times=got;save();idle();$('#qt').textContent='Well done. Look at your times below, then try the same questions again.';list()};
+    got.push(now);if(++i<S[k].length)return ask();halt();d.times=got;save();idle();$('#qt').textContent='Well done. Look at your times below, then try the same questions again.';list();
+    done($('#out'),$('#out'),S[k].map((x,j)=>`${x.q} ${d.times[j]} sec.`).join('\n'),S.length>1?`Questions, set ${k+1}`:'Questions')};
   $('#show').onclick=()=>{$('#qt').textContent=S[k][i].q};
   $('#rep').onclick=()=>{$('#show').hidden=false;au.onended=null;au.currentTime=0;au.play().catch(()=>{});if(!now)ask()};
   $('#done').onclick=()=>{if(!d.times.length){$('#err').textContent='Answer all the questions first. Then the sample answers open.';return}d.done=true;save();list();$('#res').scrollIntoView()};

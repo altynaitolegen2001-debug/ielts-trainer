@@ -1,11 +1,12 @@
 // Тест из нескольких частей (Listening Start, Checkpoint, 13): записи идут подряд, один раз. Данные лежат в самих страницах.
 import {$,$$,store} from '../writing/app.js';
+import {log,add,plain} from '../results/pre.js?v=1';
 import {right,mmss,esc,textHTML} from './listen.js';
 // cfg: {key, names:[], parts:[{audio, html, qs, lines}], plan:[[умение, [номера вопросов], совет]], bands: 1 для 40 вопросов, byPart, tips:[]}
 export function test(cfg){
   const P=cfg.parts,qs=P.flatMap(p=>p.qs),N=qs.length,au=$('#au'),msg=$('#msg'),fresh=()=>({ans:{},done:false,part:0,pos:0,check:0});
   let d={...fresh(),...store.get(cfg.key)},running=false,view=d.part,last=0,sure=0;
-  const save=()=>store.set(cfg.key,d),Q=n=>qs[n-1],empty=()=>qs.filter(q=>!(d.ans[q.n]||'').trim()).length;
+  add(N);const save=()=>store.set(cfg.key,d),Q=n=>qs[n-1],empty=()=>qs.filter(q=>!(d.ans[q.n]||'').trim()).length;
   $('#form').innerHTML=P.map((p,i)=>`<section data-p="${i}">${p.html}</section>`).join('');
   $('#tabs').innerHTML=P.map((p,i)=>`<button class="alt sm" data-tab="${i}">${cfg.names[i]}</button>`).join('');
   const ins=$$('#form input[data-n],#form select[data-n]'),mcs=$$('#form .mc');
@@ -33,7 +34,8 @@ export function test(cfg){
     $('#ans').innerHTML=qs.map(q=>{const v=(d.ans[q.n]||'').trim(),g=ok(q);return `<li><div class="s"><b>${q.n}.</b><span>${g?`<b class="y">✓ ${q.show}</b>`:`<b class="x">✗ ${v?esc(v):'No answer'}</b> Answer: <b>${q.show}</b>`}<br>${q.why}</span></div></li>`}).join('');
     $('#text').innerHTML=P.map((p,i)=>`<h3>${cfg.names[i]}</h3><audio controls preload="none" src="${p.audio}" aria-label="${cfg.names[i]}"></audio>${textHTML(p)}`).join('')};
   const calm=()=>{clearTimeout(sure);sure=0;$('#check').textContent='Finish the test'};
-  const finish=()=>{calm();running=false;au.pause();d.done=true;d.check=0;save();msg.textContent='';tab(0);show();$('#res').scrollIntoView()};
+  const finish=()=>{calm();running=false;au.pause();d.done=true;d.check=0;save();msg.textContent='';tab(0);show();$('#res').scrollIntoView();
+    const a=qs.map(q=>({q:`${q.n}. ${plain(q.label)}`,a:(d.ans[q.n]||'').trim(),k:plain(q.show),ok:right(q,d.ans[q.n])}));log($('#form'),$('#score'),a.filter(x=>x.ok).length,N,a,$('h1').textContent.trim())};
   $('#check').onclick=()=>{const m=empty();if(sure||(!m&&d.check))return finish();   // второй клик подтверждает
     $('#check').textContent='Yes, finish now';msg.textContent=(d.check?'':'The recording has not finished. ')+(m?`${m} ${m>1?'questions have':'question has'} no answer. `:'')+'Do you want to finish?';
     sure=setTimeout(()=>{calm();if(running)msg.textContent=''},6000)};

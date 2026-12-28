@@ -1,5 +1,6 @@
 // Общий код страниц Listening: диктовки, бланк с пропусками, режим экзамена, разбор ошибок. Данные лежат в самих страницах.
 import {$,$$,store} from '../writing/app.js';
+import {log,add,plain} from '../results/pre.js?v=1';
 export const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 export const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/é/g,'e').replace(/[£$]/g,'').replace(/[.,;!\s]+$/,'').replace(/(\d)[:,](\d\d)\b/g,'$1.$2').replace(/\s+/g,' ').trim();
@@ -10,11 +11,12 @@ document.addEventListener('play',e=>{$$('audio').forEach(a=>a!==e.target&&a.paus
 audio.addEventListener('play',()=>$$('audio').forEach(a=>a.pause()));
 // Диктовка. items: [{a: mp3 (без a кнопки нет), q:'Surname: ___', ok:[], show, why, tight}]
 export function dictation(el,items){
+  add(items.length);
   const draw=()=>{el.className='dict';el.innerHTML=`<ol class="qs">${items.map((d,i)=>`<li><div class="s"><b>${i+1}.</b><span>${d.q}</span></div><div class="in">${d.a?`<button class="alt" data-a="${i}" aria-label="Listen to number ${i+1}">Listen</button>`:''}<input type="text" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer ${i+1}"></div><div class="fb" hidden></div></li>`).join('')}</ol><div class="row"><button data-check>Check</button><button class="alt" data-again hidden>Try again</button><p class="sc" role="status"></p></div><p class="x" role="alert"></p>`;
     $$('[data-a]',el).forEach(b=>b.onclick=()=>say(items[b.dataset.a].a,$('[role=alert]',el)));
-    $('[data-check]',el).onclick=()=>{let n=0;$$('.qs>li',el).forEach((li,i)=>{const d=items[i],e=$('input',li),g=right(d,e.value);n+=g;e.disabled=true;
+    $('[data-check]',el).onclick=()=>{let n=0;const rec=[];$$('.qs>li',el).forEach((li,i)=>{const d=items[i],e=$('input',li),g=right(d,e.value);n+=g;e.disabled=true;rec.push({q:plain(d.q)||`Recording ${i+1}`,a:e.value.trim(),k:plain(d.show),ok:g});
       const f=$('.fb',li);f.innerHTML=(g?'<b class="y">✓ Correct</b>':`<b class="x">${e.value.trim()?'✗ Not correct':'No answer'}</b> Answer: ${d.show}`)+`<p>${d.why}</p>`;f.hidden=false});
-      $('.sc',el).textContent=`Your score: ${n} / ${items.length}`;$('[data-check]',el).hidden=true;$('[data-again]',el).hidden=false};
+      $('.sc',el).textContent=`Your score: ${n} / ${items.length}`;$('[data-check]',el).hidden=true;$('[data-again]',el).hidden=false;log(el,$('.row',el),n,items.length,rec)};
     $('[data-again]',el).onclick=()=>{draw();el.scrollIntoView()}};
   draw();
 }
@@ -22,7 +24,10 @@ const formHTML=S=>S.form.map(s=>`<div class="form"><h3>${s.h}</h3><dl>${s.rows.m
 export const textHTML=S=>S.lines.map(l=>{let t=esc(l.t);S.qs.forEach(q=>{const e=esc(q.ev);if(q.line===l.i)t=t.replace(e,`<span class="ev">${e}</span> <b>(${q.n})</b>`)});return `<p class="line"><b>${l.w}</b><span>${t}</span></p>`}).join('');
 // Ответы: поле или список [data-n], выбор одного .mc[data-n], выбор двух .mc[data-two="9,10"]; cfg.html = готовое задание из сборки (вместо form).
 // Бланк с пропусками. cfg: {key, audio, exam, form:[{h,rows:[[label,'text {1}']]}], qs:[{n,ok,show,why,ev,t,line}], lines:[{i,w,t}]}
+// Ответы ученика для базы
+export const record=(qs,ans)=>qs.map(q=>({q:`${q.n}. ${plain(q.label)}`,a:(ans[q.n]||'').trim(),k:plain(q.show),ok:right(q,ans[q.n])}));
 export function paper(cfg){
+  add(cfg.qs.length);
   const E=!!cfg.exam;let d={ans:{},done:false,...store.get(cfg.key)},iv=0,running=false;const save=()=>store.set(cfg.key,d),au=$('#au'),msg=$('#msg');
   au.src=cfg.audio;$('#form').innerHTML=cfg.html||formHTML(cfg);const ins=$$('#form input[data-n],#form select[data-n]'),mcs=$$('#form .mc'),nums=m=>(m.dataset.n||m.dataset.two).split(',');
   const fill=()=>{ins.forEach(e=>e.value=d.ans[e.dataset.n]||'');mcs.forEach(m=>$$('input',m).forEach(i=>i.checked=nums(m).some(n=>d.ans[n]===i.value)))};fill();
@@ -38,7 +43,8 @@ export function paper(cfg){
     $('#score').textContent=`Your score: ${n} / ${cfg.qs.length}`;$('#tip').textContent=n>=8?cfg.tips[2]:n>=5?cfg.tips[1]:cfg.tips[0];
     $('#ans').innerHTML=cfg.qs.map(q=>{const v=(d.ans[q.n]||'').trim(),g=right(q,v);return `<li><div class="s"><b>${q.n}.</b><span>${g?`<b class="y">✓ ${q.show}</b>`:`<b class="x">✗ ${v?esc(v):'No answer'}</b> Answer: <b>${q.show}</b>`}<br>${q.why}</span></div></li>`}).join('');
     $('#text').innerHTML=textHTML(cfg)};
-  const finish=()=>{clearInterval(iv);running=false;au.pause();d.done=true;save();msg.textContent='';show();$('#res').scrollIntoView()};
+  const finish=()=>{clearInterval(iv);running=false;au.pause();d.done=true;save();msg.textContent='';show();$('#res').scrollIntoView();
+    const a=record(cfg.qs,d.ans);log($('#form'),$('#score'),a.filter(x=>x.ok).length,a.length,a,$('h1').textContent.trim())};
   $('#check').onclick=finish;
   $('#again').onclick=()=>{clearInterval(iv);running=false;au.pause();au.currentTime=0;d={ans:{},done:false};save();fill();msg.textContent='';show();$('h1').scrollIntoView()};
   if(E){

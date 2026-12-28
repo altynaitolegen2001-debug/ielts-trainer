@@ -1,5 +1,6 @@
 // Пробный тест целиком (Start и глава 14) и игра с дилеммами (глава 13). Голос не записывается.
 import {$,$$,store} from '../writing/app.js';
+import {done} from '../results/pre.js?v=1';
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const every=f=>{const t0=Date.now(),g=()=>f(Math.floor((Date.now()-t0)/1000));g();return setInterval(g,200)};
 // cfg: {key, compare, checks:[[фраза, совет, если не отмечено]], sample:[mp3], sets:[[часть]]}
@@ -21,7 +22,8 @@ export function exam(cfg){
   function turn(x){phase='listen';$('#n').textContent=x.p.n;$('#qt').textContent='Listen …';$('#show').hidden=$('#rep').hidden=true;$('#go').textContent='Start my notes';clock(0,'');$('#card').innerHTML=card(x.card);hear(x.a,()=>prep(x))}
   function prep(x){halt();phase='prep';$('#qt').textContent='Make notes. Write words, not sentences.';$('#nt').hidden=false;$('#nt textarea').value='';$('#go').textContent='Start speaking now';iv=every(s=>{const l=x.p.prep-s;clock(Math.max(0,l),'to prepare');if(l<=0)talk(x)})}
   function talk(x){halt();phase='talk';$('#qt').textContent='Speak now.';$('#go').textContent='Stop speaking';iv=every(s=>{now=s;clock(s,'your talk');if(s===x.p.goal)$('#qt').textContent='Good length. You can finish or continue.';if(s>=x.p.max)next()})}
-  function next(){got.push(now);if(++i<F.length)return ask();halt();d.times=got;d.total=Math.floor((Date.now()-t0)/1000);save();idle();$('#qt').textContent='The test is over. Well done. Look at your results below.';res()}
+  function next(){got.push(now);if(++i<F.length)return ask();halt();d.times=got;d.total=Math.floor((Date.now()-t0)/1000);save();idle();$('#qt').textContent='The test is over. Well done. Look at your results below.';res();
+    done($('#out'),$('#out'),`The whole test: ${mmss(d.total)}\n`+F.map((x,j)=>`${x.card?x.card.t:x.q} ${mmss(d.times[j])}`).join('\n'),S.length>1?`Test ${k+1}`:'Test')}
   function res(){const o=$('#out');$('#after').hidden=!d.times;if(!d.times){o.innerHTML='';return}
     let c=0;const rows=S[k].map(p=>{const m=p.card?1:p.qs.length,t=d.times.slice(c,c+=m);
       if(p.card)return [p.n,`You spoke for <b>${mmss(t[0])}</b>.`,t[0]>=p.goal?'Good length.':`${p.goal-t[0]} seconds to ${mmss(p.goal)}. Add one more detail or example.`];
@@ -59,6 +61,7 @@ export function game(cfg){
     $('#gs').innerHTML=`<p>${long?`<b class="y">✓ 1 point:</b> you spoke for ${now} seconds.`:`<b class="x">No point for time:</b> ${now} seconds. You need ${cfg.min}.`}</p><label class="o"><input type="checkbox"><span>I used the phrase. (1 point)</span></label><label class="o"><input type="checkbox"><span>I answered the extra question too. (1 point)</span></label><div class="row"><button id="gn">${r+1<cfg.rounds?'Next round':'See my result'}</button></div>`;
     $('#gn').onclick=()=>{pts+=long+$$('#gs input:checked').length;if(++r<cfg.rounds)return round();end()}}
   function end(){const max=cfg.rounds*3,b=Math.max(best(),pts);store.set(cfg.key,b);
+    done($('#g'),$('#g'),`Points in the game: ${pts} of ${max}`,'Game');
     $('#g').innerHTML=`<p class="n">The game is over</p><p class="qt">Your result: ${pts} of ${max}</p><p>${pts>=max*.8?'Excellent. Difficult questions do not stop you.':pts>=max*.5?'Good. Play again and try to use every phrase.':'A good start. Read the phrases in the Language lesson again, then play one more time.'}</p><p class="soft">Your best result: ${b} of ${max}</p><div class="row"><button id="gn">Play again</button></div>`;$('#gn').onclick=start}
   start();
 }
