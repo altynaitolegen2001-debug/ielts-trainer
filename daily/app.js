@@ -1,7 +1,7 @@
 // Daily Challenges: весь тест на одной странице, ученик никуда не уходит. Listening: плеер YouTube и ответы рядом. Reading: свой текст и вопросы рядом.
 // Тексты и вопросы чужих тестов сюда не копировать. passage = {title, sub, p:[абзацы]} (только свой текст) day = {n, part, title, intro, link|–, blocks:[{h, clip, tip, qs}], review:[clip]}
 // clip = [id видео, начало, конец в секундах]; q = {n, t:'text'|[варианты], a:[принимаемые ответы], show, why, pair, text, ev}
-// full = {id, parts:[[начало, конец],...]}: один плеер на весь тест, вопросы свои на странице. Между частями 30 секунд на чтение, лишнее в видео пропускается, после проверки части можно переслушать
+// full = {id, parts:[[начало, конец] или [[начало, конец],...],...]}: один плеер на весь тест, вопросы свои на странице. Между частями 30 секунд на чтение, лишнее в видео пропускается, после проверки части можно переслушать
 // lab = подписи к вариантам в списке; box = рамка со списком (заголовки, слова); sum = предложения с пропусками идут одним текстом; passage.letters = буквы абзацев
 // text = вопрос, {} в нём = место для ответа; ev = точная цитата из passage, подсвечивается после проверки; строка вместо q = подзаголовок в заметках
 import {track} from '../results/track.js?v=3';
@@ -22,23 +22,29 @@ const field=q=>Array.isArray(q.t)?pick(q):write(q),note=q=>`<p class="note" id="
 const item=q=>typeof q==='string'?`<li class="hd">${q}</li>`:!q.text?`<li><label><b>${q.n}</b>${field(q)}</label>${note(q)}</li>`
   :q.text.includes('{}')?`<li class="gap">${q.text.replace('{}',`<span class="g"><b>${q.n}</b> ${field(q)}</span>`)}${note(q)}</li>`
   :`<li><label class="st"><b>${q.n}</b><span>${q.text}</span>${field(q)}</label>${note(q)}</li>`;
+// Отрывки записи по порядку: часть k = один отрывок [начало, конец] или несколько [[начало, конец],...]
+export const clips=full=>full.parts.flatMap((x,k)=>(Array.isArray(x[0])?x:[x]).map(([a,b])=>({a,b,k})));
 // Один плеер на весь тест. say(текст, кнопка?) пишет под плеером, onpart(k) показывает вопросы части k
 function player(full,onpart,say){
-  let p,i=0,end=1e9,again=false,wait=0,next=null;const last=full.parts.length-1;
+  // again: null = обычный ход теста, номер части = её переслушивают, -1 = переслушали, плеер свободен
+  let p,i=0,again=null,wait=0,next=null;const c=clips(full),last=c.length-1,first=k=>c.find(x=>x.k===k).a;
   const init=()=>{p=new YT.Player('yt')},old=window.onYouTubeIframeAPIReady,jump=t=>{wait=Date.now()+4000;p.seekTo(t,true)};
-  const go=()=>{const k=next.k;next=null;say('');jump(full.parts[k][0]);p.playVideo()};
+  const go=()=>{const k=next.k;next=null;say('');jump(first(k));p.playVideo()};
   if(window.YT?.Player)init();else{window.onYouTubeIframeAPIReady=()=>{old?.();init()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
   setInterval(()=>{
     if(next){const left=Math.ceil((next.until-Date.now())/1000);if(left<=0)go();else say(`Read the questions for Part ${next.k+1}. The recording starts in ${left} seconds.`,go);return}
-    if(Date.now()<wait||!p?.getPlayerState||p.getPlayerState()!==1)return;const t=p.getCurrentTime();
-    if(again){if(t>=end){p.pauseVideo();end=1e9}return}
+    if(again===-1||Date.now()<wait||!p?.getPlayerState||p.getPlayerState()!==1)return;const t=p.getCurrentTime();
     // Время меньше начала первой части не трогаем: так бывает во время рекламы. После перехода ждём 4 секунды, чтобы не перематывать по кругу
-    const n=full.parts.findIndex(([a,b],k)=>t>=b&&(k===last||t<full.parts[k+1][0]-1));
-    if(n===last){p.pauseVideo();wait=Date.now()+4000;say('This is the end of the test. Check your spelling, then press “Check my answers”.');return}
-    if(n>=0){p.pauseVideo();next={k:n+1,until:Date.now()+30000};i=n+1;onpart(i);return}
-    const k=full.parts.findIndex(([a,b])=>t>=a-1&&t<b);
-    if(k>=0&&k!==i){i=k;onpart(k)}},300);
-  return {again:n=>{again=true;next=null;say('');end=full.parts[n][1];jump(full.parts[n][0]);p.playVideo()},reset:()=>{again=false;next=null;i=0;say('');p?.seekTo&&(jump(full.parts[0][0]),p.pauseVideo())}};
+    const n=c.findIndex((x,j)=>t>=x.b&&(j===last||t<c[j+1].a-1));
+    if(n>=0){
+      if(n<last&&c[n+1].k===c[n].k){jump(c[n+1].a);return}
+      p.pauseVideo();
+      if(again!==null){again=-1;return}
+      if(n===last){wait=Date.now()+4000;say('This is the end of the test. Check your spelling, then press “Check my answers”.');return}
+      i=c[n+1].k;next={k:i,until:Date.now()+30000};onpart(i);return}
+    const k=c.find(x=>t>=x.a-1&&t<x.b)?.k;
+    if(again===null&&k!==undefined&&k!==i){i=k;onpart(k)}},300);
+  return {again:n=>{again=n;next=null;say('');jump(first(n));p.playVideo()},reset:()=>{again=null;next=null;i=0;say('');p?.seekTo&&(jump(first(0)),p.pauseVideo())}};
 }
 export function start(d){
   const all=d.blocks.flatMap(b=>b.qs).filter(q=>q.n),key='daily-'+d.n+'-'+d.part+'-'+d.title;
@@ -46,7 +52,7 @@ export function start(d){
   $('main').innerHTML=`<p class="soft">Daily Challenge · Day ${d.n} · ${d.part}</p><h1>${d.title}</h1>${d.intro}
 ${d.link?`<p><a class="go" href="${esc(d.link[0])}" target="_blank" rel="noopener">${d.link[1]}</a></p>`:''}
 ${P?`<div class="read"><section class="txt" tabindex="0" aria-label="Reading passage"><h2>${P.title}</h2>${P.sub?`<p class="soft">${P.sub}</p>`:''}<div id="txt">${text()}</div></section>`:''}
-<form novalidate>${d.full?`<div class="pair full"><div class="vw"><iframe id="yt" class="vid" title="${esc(d.title)}" src="https://www.youtube.com/embed/${d.full.id}?start=${d.full.parts[0][0]}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p id="say" role="status" hidden></p><button type="button" class="sm" id="now" hidden>Start now</button><div id="why" hidden><p><b>Listen again</b></p>${d.full.parts.map((_,i)=>`<button type="button" class="alt sm" data-why="${i}">Part ${i+1}</button>`).join(' ')}</div></div><div class="side">`:''}${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?`<div class="pair"><div class="vw">${vid(b.clip,b.h)}</div><div class="side">`:''}${b.tip?`<p>${b.tip}</p>`:''}${b.box?`<div class="bx">${b.box}</div>`:''}
+<form novalidate>${d.full?`<div class="pair full"><div class="vw"><iframe id="yt" class="vid" title="${esc(d.title)}" src="https://www.youtube.com/embed/${d.full.id}?start=${clips(d.full)[0].a}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p id="say" role="status" hidden></p><button type="button" class="sm" id="now" hidden>Start now</button><div id="why" hidden><p><b>Listen again</b></p>${d.full.parts.map((_,i)=>`<button type="button" class="alt sm" data-why="${i}">Part ${i+1}</button>`).join(' ')}</div></div><div class="side">`:''}${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?`<div class="pair"><div class="vw">${vid(b.clip,b.h)}</div><div class="side">`:''}${b.tip?`<p>${b.tip}</p>`:''}${b.box?`<div class="bx">${b.box}</div>`:''}
 <ol class="qs${b.sum?' sum':''}">${b.qs.map(item).join('')}</ol>${b.clip?'</div></div>':''}`).join('')}
 ${d.full?'</div></div>':''}<p id="warn" class="x" role="alert" hidden></p><button type="submit">Check my answers</button> <button type="button" class="alt" id="again" hidden>Try again</button><div id="res" role="status" hidden></div></form>
 ${P?'</div>':''}<div id="rev"></div>${d.credit?`<p class="soft" style="margin-top:28px">${d.credit}</p>`:''}`;
