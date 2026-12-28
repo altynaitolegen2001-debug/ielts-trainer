@@ -34,6 +34,8 @@ function player(full,onpart,say){
   setInterval(()=>{
     if(next){const left=Math.ceil((next.until-Date.now())/1000);if(left<=0)go();else say(`Read the questions for Part ${next.k+1}. The recording starts in ${left} seconds.`,go);return}
     if(again===-1||Date.now()<wait||!p?.getPlayerState||p.getPlayerState()!==1)return;const t=p.getCurrentTime();
+    // Субтитры показывают ответы: во время теста выключаем, при повторном прослушивании ученик может их включить
+    if(again===null&&p.getOptions?.()?.includes('captions'))p.unloadModule('captions');
     // Время меньше начала первой части не трогаем: так бывает во время рекламы. После перехода ждём 4 секунды, чтобы не перематывать по кругу
     const n=c.findIndex((x,j)=>t>=x.b&&(j===last||t<c[j+1].a-1));
     if(n>=0){
