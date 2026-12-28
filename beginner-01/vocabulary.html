@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 1. A / An. Vocabulary: Things in My Bag</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Things in My Bag</h1>
+<p>Бүгін 12 сөз үйренеміз. Сөзді бірден артиклімен жаттаңыз: <b lang="en">a book</b>, <b lang="en">an apple</b>. Неге бірде <b lang="en">a</b>, бірде <b lang="en">an</b> екенін келесі бөлімде көресіз.</p>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Суретті басыңыз. Әр затты сөйлем ішінде екі рет естисіз: <b lang="en">It’s a bag.</b> Бұл сөмке.</p><ul id="c"></ul>
+<h2>2. Қай сөзді естідіңіз?</h2><p>«Тыңдау» батырмасын басып, дұрыс сөзді таңдаңыз.</p><div id="a"></div>
+<h2>3. Суретте не бар?</h2><div id="d"></div>
+<h2>4. Тыңдап, жазыңыз</h2><p>Естіген затты артиклімен бірге жазыңыз, мысалы: <b lang="en">a pen</b>.</p><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🎒", "en": "a bag", "kk": "сөмке", "a": "w-bag.mp3"}, {"p": "📕", "en": "a book", "kk": "кітап", "a": "w-book.mp3"}, {"p": "🖊️", "en": "a pen", "kk": "қалам", "a": "w-pen.mp3"}, {"p": "✏️", "en": "a pencil", "kk": "қарындаш", "a": "w-pencil.mp3"}, {"p": "🔑", "en": "a key", "kk": "кілт", "a": "w-key.mp3"}, {"p": "📱", "en": "a phone", "kk": "телефон", "a": "w-phone.mp3"}, {"p": "⌚", "en": "a watch", "kk": "қол сағат", "a": "w-watch.mp3"}, {"p": "📦", "en": "a box", "kk": "қорап", "a": "w-box.mp3"}, {"p": "🍎", "en": "an apple", "kk": "алма", "a": "w-apple.mp3"}, {"p": "🥚", "en": "an egg", "kk": "жұмыртқа", "a": "w-egg.mp3"}, {"p": "🍊", "en": "an orange", "kk": "апельсин", "a": "w-orange.mp3"}, {"p": "☂️", "en": "an umbrella", "kk": "қолшатыр", "a": "w-umbrella.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["a book", "a box", "a bag"], "k": 1, "why": "Қорап: <b lang=\"en\">a box<\/b>.", "a": "w-box.mp3"}, {"q": "", "opts": ["a pen", "a phone", "a pencil"], "k": 2, "why": "Қарындаш: <b lang=\"en\">a pencil<\/b>.", "a": "w-pencil.mp3"}, {"q": "", "opts": ["a key", "an egg", "a bag"], "k": 0, "why": "Кілт: <b lang=\"en\">a key<\/b>.", "a": "w-key.mp3"}, {"q": "", "opts": ["a box", "a watch", "a phone"], "k": 1, "why": "Қол сағат: <b lang=\"en\">a watch<\/b>.", "a": "w-watch.mp3"}, {"q": "", "opts": ["an egg", "an apple", "a key"], "k": 0, "why": "Жұмыртқа: <b lang=\"en\">an egg<\/b>.", "a": "w-egg.mp3"}]);
+exercise($('#d'),[{"q": "", "opts": ["an apple", "an orange", "an umbrella"], "k": 2, "why": "Қолшатыр: <b lang=\"en\">an umbrella<\/b>.", "pic": "☂️"}, {"q": "", "opts": ["a book", "a box", "a bag"], "k": 0, "why": "Кітап: <b lang=\"en\">a book<\/b>.", "pic": "📕"}, {"q": "", "opts": ["an egg", "an orange", "an apple"], "k": 1, "why": "Апельсин: <b lang=\"en\">an orange<\/b>.", "pic": "🍊"}, {"q": "", "opts": ["a pen", "a watch", "a phone"], "k": 2, "why": "Телефон: <b lang=\"en\">a phone<\/b>.", "pic": "📱"}, {"q": "", "opts": ["a pen", "a pencil", "a key"], "k": 0, "why": "Қалам: <b lang=\"en\">a pen<\/b>.", "pic": "🖊️"}, {"q": "", "opts": ["an umbrella", "an apple", "an egg"], "k": 1, "why": "Алма: <b lang=\"en\">an apple<\/b>.", "pic": "🍎"}]);
+exercise($('#b'),[{"q": "", "ok": ["a bag"], "why": "Сөмке.", "pic": "🎒", "a": "w-bag.mp3"}, {"q": "", "ok": ["an apple"], "why": "Алма.", "pic": "🍎", "a": "w-apple.mp3"}, {"q": "", "ok": ["a book"], "why": "Кітап.", "pic": "📕", "a": "w-book.mp3"}, {"q": "", "ok": ["a phone"], "why": "Телефон.", "pic": "📱", "a": "w-phone.mp3"}, {"q": "", "ok": ["an orange"], "why": "Апельсин.", "pic": "🍊", "a": "w-orange.mp3"}, {"q": "", "ok": ["an umbrella"], "why": "Қолшатыр.", "pic": "☂️", "a": "w-umbrella.mp3"}]);
+</script></body></html>

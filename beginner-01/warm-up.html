@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 1. A / An. Warm-up: Hello!</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Warm-up: Hello!</h1>
+<p>Бірінші сабаққа қош келдіңіз! Сабақ соңында сіз:</p>
+<ul><li>ағылшынша сәлемдесіп, атыңызды айтасыз;</li><li>сөмкедегі 12 затты ағылшынша атайсыз;</li><li><b lang="en">a</b> мен <b lang="en">an</b> сөздерін дұрыс қоясыз.</li></ul>
+<h2>1. Тыңдаңыз: Том мен Анна танысады</h2>
+<p>Алдымен екі рет тыңдаңыз. Содан кейін мәтінге қарап, әр сөйлемді дауыстап қайталаңыз.</p>
+<audio controls preload="none" src="hello.mp3" aria-label="Том мен Аннаның танысуы"></audio>
+<div class="dlg" lang="en"><p><b>Tom:</b> Hello! I’m Tom. What’s your name?</p><p><b>Anna:</b> Hi, Tom! My name’s Anna.</p><p><b>Tom:</b> Nice to meet you, Anna.</p><p><b>Anna:</b> Nice to meet you, too.</p><p><b>Tom:</b> How do you spell your name?</p><p><b>Anna:</b> It’s A, N, N, A.</p><p><b>Tom:</b> Thank you. Goodbye, Anna!</p><p><b>Anna:</b> Bye, Tom!</p></div>
+<h2>2. Керек сөйлемдер</h2>
+<div class="wrap"><table><tr><th>Ағылшынша</th><th>Қазақша</th></tr>
+<tr><td lang="en">Hello! / Hi!</td><td>Сәлеметсіз бе! / Сәлем!</td></tr><tr><td lang="en">What’s your name?</td><td>Атыңыз кім?</td></tr><tr><td lang="en">My name’s Anna. / I’m Anna.</td><td>Менің атым Анна. / Мен Аннамын.</td></tr><tr><td lang="en">Nice to meet you.</td><td>Танысқаныма қуаныштымын.</td></tr><tr><td lang="en">How do you spell your name?</td><td>Атыңыз қалай жазылады?</td></tr><tr><td lang="en">Goodbye! / Bye!</td><td>Сау болыңыз! / Сау бол!</td></tr></table></div>
+<h2>3. Не дейсіз?</h2><div id="a"></div>
+<h2>4. Алфавит</h2>
+<p>Әріпті басып, тыңдаңыз және қайталаңыз. Қазақша жазылуы тек шамамен көрсетеді, дұрысы дыбыстағыдай.</p>
+<audio controls preload="none" src="alphabet.mp3" aria-label="Ағылшын алфавиті"></audio>
+<ul id="c"></ul>
+<h2>5. Қай әріпті естідіңіз?</h2><div id="b"></div>
+<h2>6. Енді сіз</h2>
+<p>Дауыстап айтыңыз: <span lang="en">Hello! My name’s …</span> Содан кейін атыңызды әріптеп айтыңыз. Мысалы, Анна: <span lang="en">A, N, N, A</span>.</p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "", "en": "A", "kk": "эй", "a": "l-a.mp3"}, {"p": "", "en": "B", "kk": "би", "a": "l-b.mp3"}, {"p": "", "en": "C", "kk": "си", "a": "l-c.mp3"}, {"p": "", "en": "D", "kk": "ди", "a": "l-d.mp3"}, {"p": "", "en": "E", "kk": "и", "a": "l-e.mp3"}, {"p": "", "en": "F", "kk": "эф", "a": "l-f.mp3"}, {"p": "", "en": "G", "kk": "джи", "a": "l-g.mp3"}, {"p": "", "en": "H", "kk": "эйч", "a": "l-h.mp3"}, {"p": "", "en": "I", "kk": "ай", "a": "l-i.mp3"}, {"p": "", "en": "J", "kk": "джей", "a": "l-j.mp3"}, {"p": "", "en": "K", "kk": "кей", "a": "l-k.mp3"}, {"p": "", "en": "L", "kk": "эл", "a": "l-l.mp3"}, {"p": "", "en": "M", "kk": "эм", "a": "l-m.mp3"}, {"p": "", "en": "N", "kk": "эн", "a": "l-n.mp3"}, {"p": "", "en": "O", "kk": "оу", "a": "l-o.mp3"}, {"p": "", "en": "P", "kk": "пи", "a": "l-p.mp3"}, {"p": "", "en": "Q", "kk": "кью", "a": "l-q.mp3"}, {"p": "", "en": "R", "kk": "аа", "a": "l-r.mp3"}, {"p": "", "en": "S", "kk": "эс", "a": "l-s.mp3"}, {"p": "", "en": "T", "kk": "ти", "a": "l-t.mp3"}, {"p": "", "en": "U", "kk": "ю", "a": "l-u.mp3"}, {"p": "", "en": "V", "kk": "ви", "a": "l-v.mp3"}, {"p": "", "en": "W", "kk": "дабл-ю", "a": "l-w.mp3"}, {"p": "", "en": "X", "kk": "экс", "a": "l-x.mp3"}, {"p": "", "en": "Y", "kk": "уай", "a": "l-y.mp3"}, {"p": "", "en": "Z", "kk": "зед", "a": "l-z.mp3"}]);$('#c').classList.add('abc');
+exercise($('#a'),[{"q": "What’s your name?", "opts": ["Nice to meet you, too.", "My name’s Dana.", "Goodbye!"], "k": 1, "why": "Сұрақ: «Атыңыз кім?» Сондықтан атымызды айтамыз."}, {"q": "Nice to meet you.", "opts": ["Nice to meet you, too.", "I’m Tom.", "What’s your name?"], "k": 0, "why": "<b lang=\"en\">Too<\/b> деген «мен де» дегенді білдіреді."}, {"q": "Сіз кетіп бара жатырсыз. Не дейсіз?", "opts": ["Hello!", "Hi!", "Goodbye!"], "k": 2, "why": "<b lang=\"en\">Hello<\/b> мен <b lang=\"en\">Hi<\/b> кездескенде айтылады."}]);
+exercise($('#b'),[{"q": "", "opts": ["A", "E", "I"], "k": 1, "why": "<b lang=\"en\">E<\/b> әрпі «и» деп оқылады.", "a": "l-e.mp3"}, {"q": "", "opts": ["G", "J", "Y"], "k": 1, "why": "<b lang=\"en\">J<\/b> әрпі «джей» деп оқылады.", "a": "l-j.mp3"}, {"q": "", "opts": ["A", "R", "E"], "k": 0, "why": "<b lang=\"en\">A<\/b> әрпі «эй» деп оқылады.", "a": "l-a.mp3"}, {"q": "", "opts": ["J", "C", "G"], "k": 2, "why": "<b lang=\"en\">G<\/b> әрпі «джи» деп оқылады.", "a": "l-g.mp3"}, {"q": "", "opts": ["Y", "I", "U"], "k": 0, "why": "<b lang=\"en\">Y<\/b> әрпі «уай» деп оқылады.", "a": "l-y.mp3"}, {"q": "", "opts": ["V", "U", "W"], "k": 2, "why": "<b lang=\"en\">W<\/b> әрпі «дабл-ю» деп оқылады.", "a": "l-w.mp3"}]);
+</script></body></html>

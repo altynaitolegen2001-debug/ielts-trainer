@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 1. A / An. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Екі сөз жазыңыз: артикль және зат.</p><div id="a"></div>
+<h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div>
+<h2>3. Жазыңыз: <span lang="en">My Bag</span></h2>
+<p>Сөмкеңізде не бар? Кемінде үш сөйлем жазыңыз. Мына үлгіні қолданыңыз:</p>
+<div class="task" lang="en"><p>This is my bag. In the bag I have a … and an … I have a …, too.</p></div>
+<textarea id="t" rows="5" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>This is my bag. In the bag I have a book and an umbrella. I have a phone, too.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Әр заттың алдында <b lang="en">a</b> немесе <b lang="en">an</b> бар ма, соны тексеріңіз.</p></div>
+<h2>4. Brilliant тапсырмалары</h2><p><a href="https://drive.google.com/file/d/1yayC7J-A44p65tNu0yIc5u_AJ0xjJA2t/view" target="_blank" rel="noopener">Тапсырмаларды ашыңыз</a>. Бұл сабаққа тек <span lang="en">Articles A – An</span> бөлімі керек. Орындап болған соң <a href="https://docs.google.com/file/d/1rpFqbOPs8IRsRT0HkLVzx4dCIMceQB_8/edit" target="_blank" rel="noopener">жауаптарын</a> қараңыз.</p>
+<h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p>
+<div><label class="o"><input type="checkbox"><span>Сәлемдесіп, атымды айта аламын.</span></label><label class="o"><input type="checkbox"><span>Атымды әріптеп айта аламын.</span></label><label class="o"><input type="checkbox"><span>Сөмкедегі 12 затты атай аламын.</span></label><label class="o"><input type="checkbox"><span><span lang="en">A</span> мен <span lang="en">an</span> дұрыс қоя аламын.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">қорап<\/span>", "ok": ["a box"], "why": "<b lang=\"en\">box<\/b> сөзі дауыссыз дыбыстан басталады, сондықтан <b lang=\"en\">a<\/b>.", "pic": "📦"}, {"q": "<span lang=\"kk\">жұмыртқа<\/span>", "ok": ["an egg"], "why": "<b lang=\"en\">egg<\/b> сөзі дауысты дыбыстан басталады, сондықтан <b lang=\"en\">an<\/b>.", "pic": "🥚"}, {"q": "<span lang=\"kk\">қол сағат<\/span>", "ok": ["a watch"], "why": "<b lang=\"en\">watch<\/b> сөзі дауыссыз дыбыстан басталады, сондықтан <b lang=\"en\">a<\/b>.", "pic": "⌚"}, {"q": "<span lang=\"kk\">апельсин<\/span>", "ok": ["an orange"], "why": "<b lang=\"en\">orange<\/b> сөзі дауысты дыбыстан басталады, сондықтан <b lang=\"en\">an<\/b>.", "pic": "🍊"}, {"q": "<span lang=\"kk\">қарындаш<\/span>", "ok": ["a pencil"], "why": "<b lang=\"en\">pencil<\/b> сөзі дауыссыз дыбыстан басталады, сондықтан <b lang=\"en\">a<\/b>.", "pic": "✏️"}, {"q": "<span lang=\"kk\">қолшатыр<\/span>", "ok": ["an umbrella"], "why": "<b lang=\"en\">umbrella<\/b> сөзі дауысты дыбыстан басталады, сондықтан <b lang=\"en\">an<\/b>.", "pic": "☂️"}]);
+exercise($('#b'),[{"q": "It’s a egg.", "ok": ["It’s an egg", "It is an egg"], "why": "<b lang=\"en\">egg<\/b> сөзі дауысты дыбыстан басталады, сондықтан <b lang=\"en\">an<\/b>."}, {"q": "It’s an bag.", "ok": ["It’s a bag", "It is a bag"], "why": "<b lang=\"en\">bag<\/b> сөзі дауыссыз дыбыстан басталады, сондықтан <b lang=\"en\">a<\/b>."}, {"q": "It’s phone.", "ok": ["It’s a phone", "It is a phone"], "why": "Бір заттың алдында артикль керек."}, {"q": "It’s a old book.", "ok": ["It’s an old book", "It is an old book"], "why": "Артикльден кейін <b lang=\"en\">old<\/b> тұр, ол дауысты дыбыстан басталады."}]);
+writing({key:'beginner-01-write',min:3});
+</script></body></html>

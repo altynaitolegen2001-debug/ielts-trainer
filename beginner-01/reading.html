@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 1. A / An. Reading: My Bag</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: My Bag</h1>
+<h2>1. Жаңа сөздер</h2>
+<div class="wrap"><table><tr><td lang="en"><b>old / new</b></td><td>ескі / жаңа</td></tr><tr><td lang="en"><b>big / small</b></td><td>үлкен / кішкентай</td></tr><tr><td lang="en"><b>I have</b></td><td>менде бар</td></tr><tr><td lang="en"><b>in the bag</b></td><td>сөмкеде</td></tr><tr><td lang="en"><b>breakfast</b></td><td>таңғы ас</td></tr><tr><td lang="en"><b>too</b></td><td>тағы, сондай-ақ</td></tr></table></div>
+<h2>2. Оқыңыз</h2><p>Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p>
+<div class="essay" lang="en"><p>This is my bag. It is an old bag. In the bag I have a book, a pen and a pencil. I have an apple and an egg, too. The egg is my breakfast! I have a phone. It is a new phone. And I have a key. It is a big key!</p></div>
+<audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio>
+<h2>3. <span lang="en">True</span> немесе <span lang="en">False</span>?</h2>
+<p>Сөйлем мәтінге сәйкес пе? <b lang="en">True</b> дұрыс, <b lang="en">False</b> бұрыс.</p><div id="a"></div>
+<h2>4. Байқадыңыз ба?</h2>
+<p>Алдымен <b lang="en">an egg</b>, кейін <b lang="en">The egg</b> деп тұр. Затты бірінші рет атағанда <b lang="en">a / an</b> қоямыз. Қай зат екені белгілі болғанда <b lang="en">the</b> қоямыз. <b lang="en">The</b> туралы кейін толығырақ өтеміз.</p>
+<p>Ал <b lang="en">an old bag</b> дегенде <b lang="en">an</b> тұр, себебі артикльден кейінгі сөз енді <b lang="en">old</b>.</p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "The bag is new.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">It is an old bag.<\/i>"}, {"q": "A pencil is in the bag.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">In the bag I have a book, a pen and a pencil.<\/i>"}, {"q": "An orange is in the bag.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">I have an apple and an egg, too.<\/i>"}, {"q": "The phone is new.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">It is a new phone.<\/i>"}, {"q": "The key is small.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">It is a big key!<\/i>"}]);
+</script></body></html>
