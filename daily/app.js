@@ -1,7 +1,7 @@
 // Daily Challenges: весь тест на одной странице, ученик никуда не уходит. Listening: плеер YouTube и ответы рядом. Reading: свой текст и вопросы рядом.
 // Тексты и вопросы чужих тестов сюда не копировать. passage = {title, sub, p:[абзацы]} (только свой текст) day = {n, part, title, intro, link|–, blocks:[{h, clip, tip, qs}], review:[clip]}
 // clip = [id видео, начало, конец в секундах]; q = {n, t:'text'|[варианты], a:[принимаемые ответы], show, why, pair, text, ev}
-// full = {id, parts:[[начало, конец],...], why:[[начало, конец],...]}: один плеер на весь тест, разбор между частями (why) пропускается и открывается кнопками после проверки
+// full = {id, parts:[[начало, конец],...]}: один плеер на весь тест, вопросы свои на странице. Между частями 30 секунд на чтение, лишнее в видео пропускается, после проверки части можно переслушать
 // lab = подписи к вариантам в списке; box = рамка со списком (заголовки, слова); sum = предложения с пропусками идут одним текстом; passage.letters = буквы абзацев
 // text = вопрос, {} в нём = место для ответа; ev = точная цитата из passage, подсвечивается после проверки; строка вместо q = подзаголовок в заметках
 import {track} from '../results/track.js?v=3';
@@ -22,20 +22,23 @@ const field=q=>Array.isArray(q.t)?pick(q):write(q),note=q=>`<p class="note" id="
 const item=q=>typeof q==='string'?`<li class="hd">${q}</li>`:!q.text?`<li><label><b>${q.n}</b>${field(q)}</label>${note(q)}</li>`
   :q.text.includes('{}')?`<li class="gap">${q.text.replace('{}',`<span class="g"><b>${q.n}</b> ${field(q)}</span>`)}${note(q)}</li>`
   :`<li><label class="st"><b>${q.n}</b><span>${q.text}</span>${field(q)}</label>${note(q)}</li>`;
-// Один плеер на весь тест. seg = отрезок, который сейчас играет; в его конце плеер сам переходит к следующей части или останавливается
-function player(full,onpart){
-  let p,i=0,end=1e9,why=false,wait=0;
+// Один плеер на весь тест. say(текст, кнопка?) пишет под плеером, onpart(k) показывает вопросы части k
+function player(full,onpart,say){
+  let p,i=0,end=1e9,again=false,wait=0,next=null;const last=full.parts.length-1;
   const init=()=>{p=new YT.Player('yt')},old=window.onYouTubeIframeAPIReady,jump=t=>{wait=Date.now()+4000;p.seekTo(t,true)};
+  const go=()=>{const k=next.k;next=null;say('');jump(full.parts[k][0]);p.playVideo()};
   if(window.YT?.Player)init();else{window.onYouTubeIframeAPIReady=()=>{old?.();init()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
-  setInterval(()=>{if(Date.now()<wait||!p?.getPlayerState||p.getPlayerState()!==1)return;const t=p.getCurrentTime();
-    if(why){if(t>=end){p.pauseVideo();end=1e9}return}
+  setInterval(()=>{
+    if(next){const left=Math.ceil((next.until-Date.now())/1000);if(left<=0)go();else say(`Read the questions for Part ${next.k+1}. The recording starts in ${left} seconds.`,go);return}
+    if(Date.now()<wait||!p?.getPlayerState||p.getPlayerState()!==1)return;const t=p.getCurrentTime();
+    if(again){if(t>=end){p.pauseVideo();end=1e9}return}
     // Время меньше начала первой части не трогаем: так бывает во время рекламы. После перехода ждём 4 секунды, чтобы не перематывать по кругу
-    const n=full.parts.findIndex(([a,b],k)=>t>=b&&(k===full.parts.length-1||t<full.parts[k+1][0]-1));
-    if(n===full.parts.length-1){p.pauseVideo();wait=Date.now()+4000;return}
-    if(n>=0)jump(full.parts[n+1][0]);
-    const k=n>=0?n+1:full.parts.findIndex(([a,b])=>t>=a-1&&t<b);
+    const n=full.parts.findIndex(([a,b],k)=>t>=b&&(k===last||t<full.parts[k+1][0]-1));
+    if(n===last){p.pauseVideo();wait=Date.now()+4000;say('This is the end of the test. Check your spelling, then press “Check my answers”.');return}
+    if(n>=0){p.pauseVideo();next={k:n+1,until:Date.now()+30000};i=n+1;onpart(i);return}
+    const k=full.parts.findIndex(([a,b])=>t>=a-1&&t<b);
     if(k>=0&&k!==i){i=k;onpart(k)}},300);
-  return {explain:n=>{why=true;end=full.why[n][1];jump(full.why[n][0]);p.playVideo()},reset:()=>{why=false;i=0;p?.seekTo&&(jump(full.parts[0][0]),p.pauseVideo())}};
+  return {again:n=>{again=true;next=null;say('');end=full.parts[n][1];jump(full.parts[n][0]);p.playVideo()},reset:()=>{again=false;next=null;i=0;say('');p?.seekTo&&(jump(full.parts[0][0]),p.pauseVideo())}};
 }
 export function start(d){
   const all=d.blocks.flatMap(b=>b.qs).filter(q=>q.n),key='daily-'+d.n+'-'+d.part+'-'+d.title;
@@ -43,12 +46,12 @@ export function start(d){
   $('main').innerHTML=`<p class="soft">Daily Challenge · Day ${d.n} · ${d.part}</p><h1>${d.title}</h1>${d.intro}
 ${d.link?`<p><a class="go" href="${esc(d.link[0])}" target="_blank" rel="noopener">${d.link[1]}</a></p>`:''}
 ${P?`<div class="read"><section class="txt" tabindex="0" aria-label="Reading passage"><h2>${P.title}</h2>${P.sub?`<p class="soft">${P.sub}</p>`:''}<div id="txt">${text()}</div></section>`:''}
-<form novalidate>${d.full?`<div class="pair full"><div class="vw"><iframe id="yt" class="vid" title="${esc(d.title)}" src="https://www.youtube.com/embed/${d.full.id}?start=${d.full.parts[0][0]}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="why" hidden><p><b>Watch the explanation</b></p>${d.full.why.map((_,i)=>`<button type="button" class="alt sm" data-why="${i}">Part ${i+1}</button>`).join(' ')}</div></div><div class="side">`:''}${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?`<div class="pair"><div class="vw">${vid(b.clip,b.h)}</div><div class="side">`:''}${b.tip?`<p>${b.tip}</p>`:''}${b.box?`<div class="bx">${b.box}</div>`:''}
+<form novalidate>${d.full?`<div class="pair full"><div class="vw"><iframe id="yt" class="vid" title="${esc(d.title)}" src="https://www.youtube.com/embed/${d.full.id}?start=${d.full.parts[0][0]}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p id="say" role="status" hidden></p><button type="button" class="sm" id="now" hidden>Start now</button><div id="why" hidden><p><b>Listen again</b></p>${d.full.parts.map((_,i)=>`<button type="button" class="alt sm" data-why="${i}">Part ${i+1}</button>`).join(' ')}</div></div><div class="side">`:''}${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?`<div class="pair"><div class="vw">${vid(b.clip,b.h)}</div><div class="side">`:''}${b.tip?`<p>${b.tip}</p>`:''}${b.box?`<div class="bx">${b.box}</div>`:''}
 <ol class="qs${b.sum?' sum':''}">${b.qs.map(item).join('')}</ol>${b.clip?'</div></div>':''}`).join('')}
 ${d.full?'</div></div>':''}<p id="warn" class="x" role="alert" hidden></p><button type="submit">Check my answers</button> <button type="button" class="alt" id="again" hidden>Try again</button><div id="res" role="status" hidden></div></form>
 ${P?'</div>':''}<div id="rev"></div>${d.credit?`<p class="soft" style="margin-top:28px">${d.credit}</p>`:''}`;
-  const yt=d.full&&player(d.full,k=>document.querySelectorAll('.side h2')[k]?.scrollIntoView({behavior:'smooth'}));
-  if(yt)document.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>yt.explain(+b.dataset.why));
+  const yt=d.full&&player(d.full,k=>document.querySelectorAll('.side h2')[k]?.scrollIntoView({behavior:'smooth'}),(t,go)=>{$('#say').hidden=!t;if($('#say').textContent!==t)$('#say').textContent=t;$('#now').hidden=!go;$('#now').onclick=go||null});
+  if(yt)document.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>yt.again(+b.dataset.why));
   const f=$('form'),el=n=>f.elements['q'+n],save=()=>{try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(all.map(q=>[q.n,el(q.n).value]))))}catch{}};
   try{const o=JSON.parse(localStorage.getItem(key))||{};all.forEach(q=>{el(q.n).value=o[q.n]||''})}catch{}
   f.addEventListener('input',save);let warned=false,checked=false;
@@ -61,7 +64,7 @@ ${P?'</div>':''}<div id="rev"></div>${d.credit?`<p class="soft" style="margin-to
       p.innerHTML=`<span class="${x.ok?'y':'x'}">${x.ok?'Correct':'Answer'}: <b style="font-size:inherit">${esc(x.show)}</b></span>${x.why?`<span>${esc(x.why)}</span>`:''}`});
     $('#res').hidden=false;$('#res').innerHTML=`<p class="sc">${got} out of ${all.length}</p><p class="soft" id="sent"></p>`;
     if(P)$('#txt').innerHTML=text(all.filter(q=>q.ev).map(q=>[q.n,q.ev]));
-    if(yt)$('#why').hidden=false;
+    if(yt){$('#why').hidden=false;$('#say').hidden=true}
     if(d.review)$('#rev').innerHTML=`<h2>Watch the explanation</h2>${d.review.map(c=>vid(c,'Explanation')).join('<br>')}`;
     $('#again').hidden=false;f.querySelector('[type=submit]').hidden=true;$('#res').scrollIntoView({block:'center'});
     track({course:'Daily Challenges',lesson:'Day '+d.n,part:d.part,ex:d.title,score:got,max:all.length,total:all.length,answers:r.map(x=>({q:'Question '+x.n,a:x.v,k:x.show,ok:x.ok}))},$('#sent'),SAY)};

@@ -35,3 +35,7 @@ main:has(.read){max-width:1180px}
 .op{display:block;padding-left:1.6em;text-indent:-1.6em}.op b{display:inline-block;min-width:1.6em;text-indent:0;font-size:inherit}.let{margin-right:4px}
 .g select{width:auto;min-height:38px;padding:4px 8px}.sum li.gap{padding-left:0}.sum .gap::before{content:none}
 .st select.lab{max-width:none}
+/* Полный Listening: маленький видимый плеер (YouTube требует не меньше 200x200), вопросы крупно рядом */
+.full .vid{height:200px;aspect-ratio:auto}#say{margin:10px 0 8px;font-weight:600}.full .side .bx{margin-top:4px}
+@media(min-width:760px){.pair.full{grid-template-columns:330px minmax(0,1fr)}}
+@media(max-width:759px){.full .side h2{scroll-margin-top:215px}}
