@@ -107,7 +107,17 @@ function auth_(d) {
 
 function list_(d) {
   auth_(d);
-  return { works: rows_().map(r => { delete r.row; return r; }) };
+  const ai = drafts_();
+  return { works: rows_().map(r => { delete r.row; if (r.status === 'new' && ai[r.id]) r.draft = ai[r.id]; return r; }) };
+}
+
+// Черновики вечерней проверки: лист «Черновики» (id работы, дата, JSON). Видит только учитель, ученику они не отдаются.
+// JSON: { scores: [4 числа], comment, notes: [{ q: точная цитата, kind, note }] в порядке текста }
+function drafts_() {
+  const sh = SpreadsheetApp.openById(BOOK).getSheetByName('Черновики'), out = {};
+  if (!sh || sh.getLastRow() < 2) return out;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues().forEach(v => { try { out[String(v[0])] = JSON.parse(v[2]); } catch (x) { console.error(x); } });
+  return out;
 }
 
 function save_(d) {

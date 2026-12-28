@@ -17,7 +17,7 @@
 .crit{border:0;padding:0;margin:0}.crit legend{font-weight:600;padding:0;margin-bottom:4px}
 .bands{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.bands label{position:relative;display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-weight:600}
 .bands input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}.bands label:hover{border-color:var(--act)}.bands label:has(:checked){background:var(--act);color:var(--on);border-color:var(--act)}.bands label:has(:focus-visible){outline:3px solid var(--act);outline-offset:2px}
-.say{min-height:2.9em;margin-top:5px}.task{background:var(--tint);padding:12px 14px;border-radius:6px;margin-top:8px}summary{cursor:pointer;color:var(--soft)}
+.ai{background:var(--good);padding:10px 14px;border-radius:6px}.say{min-height:2.9em;margin-top:5px}.task{background:var(--tint);padding:12px 14px;border-radius:6px;margin-top:8px}summary{cursor:pointer;color:var(--soft)}
 #pick{position:absolute;z-index:5;display:flex;flex-wrap:wrap;gap:4px;background:var(--bar);padding:6px;border-radius:8px;box-shadow:0 6px 20px #0006;max-width:min(420px,calc(100vw - 24px))}
 #pick button{min-height:38px;padding:4px 10px;font-size:14px;border:0;color:var(--ink)}
 #pick .grammar{background:var(--grammar)}#pick .word{background:var(--word)}#pick .spelling{background:var(--spelling)}#pick .link{background:var(--link)}#pick .task{background:var(--task)}#pick .good{background:var(--good)}
@@ -65,14 +65,28 @@ function list() {
   const f = $('filter').value;
   let l = works.filter(w => f === 'all' || (f === 'new' ? w.status === 'new' : f === 'returned' ? w.status === 'returned' && !w.next : chap(LESSONS[w.lesson]) === f.slice(2)));
   if (f !== 'new') l = [...l].reverse();
-  $('list').replaceChildren(...l.map(w => h('button', { 'aria-current': String(!!cur && cur.id === w.id), onclick: () => open(w) }, h('span', {}, w.name), h('span', { className: 'tag ' + w.status }, STATUS[w.status]), h('span', { className: 'small' }, `${short(LESSONS[w.lesson])}, версия ${w.version}, ${when(w.date)}`))),
+  $('list').replaceChildren(...l.map(w => h('button', { 'aria-current': String(!!cur && cur.id === w.id), onclick: () => open(w) }, h('span', {}, w.name), h('span', { className: 'tag ' + w.status }, w.status === 'new' && w.draft ? 'Есть черновик' : STATUS[w.status]), h('span', { className: 'small' }, `${short(LESSONS[w.lesson])}, версия ${w.version}, ${when(w.date)}`))),
     ...(l.length ? [] : [h('p', { className: 'small', style: 'padding:8px' }, f === 'new' ? 'Новых работ нет.' : 'Здесь пока пусто.')]));
 }
 function blank() { $('mid').replaceChildren(h('h2', {}, 'Всё проверено'), h('p', {}, 'Новые работы появятся в списке слева.')); $('right').replaceChildren(); $('desk').classList.remove('open'); }
 
+// Черновик Claude приходит с цитатами: находим их в тексте. Чего нет в тексте или что пересекается, пропускаем.
+let ai = null;
+function fromDraft(w) {
+  const D = w.draft, notes = []; let at = 0;
+  for (const n of D.notes || []) {
+    if (!n || !n.q || !KINDS[n.kind]) continue;
+    let s = w.text.indexOf(n.q, at); if (s < 0) s = w.text.indexOf(n.q);
+    const e = s + n.q.length; if (s < 0 || notes.some(x => s < x.e && e > x.s)) continue;
+    notes.push({ s, e, kind: n.kind, note: String(n.note || '').slice(0, 500) }); at = e;
+  }
+  const ok = Array.isArray(D.scores) && D.scores.length === 4 && D.scores.every(s => BANDS.includes(s));
+  return { scores: ok ? [...D.scores] : [null, null, null, null], comment: String(D.comment || '').slice(0, 3000), notes: notes.sort((a, b) => a.s - b.s) };
+}
 function open(w) {
   cur = w; let d = null; try { d = JSON.parse(localStorage.getItem(dk(w.id))); } catch {}
-  fb = d || structuredClone(w.feedback) || { scores: [null, null, null, null], comment: '', notes: [] };
+  ai = !d && !w.feedback && w.draft ? fromDraft(w) : null;
+  fb = d || structuredClone(w.feedback) || ai || { scores: [null, null, null, null], comment: '', notes: [] };
   $('desk').classList.add('open'); list(); mid(); right(); scrollTo(0, 0);
 }
 function mid() {
@@ -82,6 +96,7 @@ function mid() {
     h('div', { className: 'row' }, h('button', { id: 'back', onclick: () => $('desk').classList.remove('open') }, 'К списку'), h('h2', { style: 'margin-right:auto' }, cur.name), h('span', { className: 'small' }, `Слов: ${n} (нужно от ${L.min})`)),
     h('details', { open: !L.fig }, h('summary', { lang: 'en' }, L.title), h('div', { className: 'task', lang: 'en' }, L.q, L.fig ? h('div', { innerHTML: L.fig, style: 'margin-top:12px' }) : null)),
     old ? h('details', {}, h('summary', {}, `Версия ${old.version} и ваши замечания`), old.feedback?.comment ? h('p', { style: 'white-space:pre-wrap;margin:8px 0' }, old.feedback.comment) : '', marked(old.text, old.feedback?.notes || []), h('ol', {}, (old.feedback?.notes || []).map(x => h('li', {}, KINDS[x.kind][0] + ': ' + (x.note || old.text.slice(x.s, x.e)))))) : null,
+    cur.status === 'new' && cur.draft ? h('p', { className: 'ai' }, h('b', {}, 'Черновик Claude. '), 'Проверьте пометки, баллы и комментарий, исправьте, что нужно. Ученик увидит отзыв только после вашего решения.') : null,
     cur.next ? null : h('p', { className: 'small' }, 'Выделите слово или фразу, чтобы поставить пометку.'),
     essay,
     h('ol', { className: 'notes' }, fb.notes.map((x, i) => h('li', {}, h('div', { className: 'row' }, h('b', {}, i + 1), h('span', { className: 'k ' + x.kind }, KINDS[x.kind][0]), h('span', { className: 'q', lang: 'en' }, cur.text.slice(x.s, x.e)), cur.next ? null : h('button', { type: 'button', onclick: () => { fb.notes.splice(i, 1); keep(); mid(); } }, 'Убрать')),
