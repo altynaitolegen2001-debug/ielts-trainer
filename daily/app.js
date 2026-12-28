@@ -17,8 +17,8 @@ export function start(d){
   const all=d.blocks.flatMap(b=>b.qs),key='daily-'+d.n+'-'+d.part;
   $('main').innerHTML=`<p class="soft">Daily Challenge · Day ${d.n} · ${d.part}</p><h1>${d.title}</h1>${d.intro}
 ${d.link?`<p><a class="go" href="${esc(d.link[0])}" target="_blank" rel="noopener">${d.link[1]}</a></p>`:''}
-<form novalidate>${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?vid(b.clip,b.h):''}${b.tip?`<p style="margin-top:12px">${b.tip}</p>`:''}
-<ol class="qs">${b.qs.map(q=>`<li><label><b>${q.n}</b>${Array.isArray(q.t)?`<select name="q${q.n}" aria-label="Question ${q.n}"><option value="">Choose</option>${q.t.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input type="text" name="q${q.n}" aria-label="Question ${q.n}" autocomplete="off" autocapitalize="off" spellcheck="false">`}</label><p class="note" id="n${q.n}" hidden></p></li>`).join('')}</ol>`).join('')}
+<form novalidate>${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?`<div class="pair"><div class="vw">${vid(b.clip,b.h)}</div><div class="side">`:''}${b.tip?`<p>${b.tip}</p>`:''}
+<ol class="qs">${b.qs.map(q=>`<li><label><b>${q.n}</b>${Array.isArray(q.t)?`<select name="q${q.n}" aria-label="Question ${q.n}"><option value="">Choose</option>${q.t.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input type="text" name="q${q.n}" aria-label="Question ${q.n}" autocomplete="off" autocapitalize="off" spellcheck="false">`}</label><p class="note" id="n${q.n}" hidden></p></li>`).join('')}</ol>${b.clip?'</div></div>':''}`).join('')}
 <p id="warn" class="x" role="alert" hidden></p><button type="submit">Check my answers</button> <button type="button" class="alt" id="again" hidden>Try again</button></form>
 <div id="res" role="status" hidden></div><div id="rev"></div>${d.credit?`<p class="soft" style="margin-top:28px">${d.credit}</p>`:''}`;
   const f=$('form'),el=n=>f.elements['q'+n],save=()=>{try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(all.map(q=>[q.n,el(q.n).value]))))}catch{}};
