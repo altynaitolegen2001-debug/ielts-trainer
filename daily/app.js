@@ -2,6 +2,7 @@
 // Тексты и вопросы чужих тестов сюда не копировать. passage = {title, sub, p:[абзацы]} (только свой текст) day = {n, part, title, intro, link|–, blocks:[{h, clip, tip, qs}], review:[clip]}
 // clip = [id видео, начало, конец в секундах]; q = {n, t:'text'|[варианты], a:[принимаемые ответы], show, why, pair, text, ev}
 // full = {id, parts:[[начало, конец],...], why:[[начало, конец],...]}: один плеер на весь тест, разбор между частями (why) пропускается и открывается кнопками после проверки
+// lab = подписи к вариантам в списке; box = рамка со списком (заголовки, слова); sum = предложения с пропусками идут одним текстом; passage.letters = буквы абзацев
 // text = вопрос, {} в нём = место для ответа; ev = точная цитата из passage, подсвечивается после проверки; строка вместо q = подзаголовок в заметках
 import {track} from '../results/track.js?v=3';
 const SAY=['Sending your result…','Your result is with your teacher.','Your result is not sent yet. It will go when you are online.'];
@@ -15,7 +16,7 @@ export function mark(qs,val){
     if(q.pair){const k=q.pair+'|'+v;if(used[k])ok=false;used[k]=1}
     return {n:q.n,v,ok,show:q.show||q.a[0],why:q.why}});
 }
-const pick=q=>`<select name="q${q.n}" aria-label="Question ${q.n}"><option value="">Choose</option>${q.t.map(o=>`<option>${o}</option>`).join('')}</select>`;
+const pick=q=>`<select${q.lab?' class="lab"':''} name="q${q.n}" aria-label="Question ${q.n}"><option value="">Choose</option>${q.t.map((o,i)=>`<option value="${o}">${o}${q.lab?'. '+q.lab[i]:''}</option>`).join('')}</select>`;
 const write=q=>`<input type="text" name="q${q.n}" aria-label="Question ${q.n}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
 const field=q=>Array.isArray(q.t)?pick(q):write(q),note=q=>`<p class="note" id="n${q.n}" hidden></p>`;
 const item=q=>typeof q==='string'?`<li class="hd">${q}</li>`:!q.text?`<li><label><b>${q.n}</b>${field(q)}</label>${note(q)}</li>`
@@ -23,26 +24,27 @@ const item=q=>typeof q==='string'?`<li class="hd">${q}</li>`:!q.text?`<li><label
   :`<li><label class="st"><b>${q.n}</b><span>${q.text}</span>${field(q)}</label>${note(q)}</li>`;
 // Один плеер на весь тест. seg = отрезок, который сейчас играет; в его конце плеер сам переходит к следующей части или останавливается
 function player(full,onpart){
-  let p,i=0,end=full.parts[0][1],why=false;
-  const init=()=>{p=new YT.Player('yt')},old=window.onYouTubeIframeAPIReady;
+  let p,i=0,end=1e9,why=false,wait=0;
+  const init=()=>{p=new YT.Player('yt')},old=window.onYouTubeIframeAPIReady,jump=t=>{wait=Date.now()+4000;p.seekTo(t,true)};
   if(window.YT?.Player)init();else{window.onYouTubeIframeAPIReady=()=>{old?.();init()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
-  setInterval(()=>{if(!p?.getPlayerState||p.getPlayerState()!==1)return;const t=p.getCurrentTime();
+  setInterval(()=>{if(Date.now()<wait||!p?.getPlayerState||p.getPlayerState()!==1)return;const t=p.getCurrentTime();
     if(why){if(t>=end){p.pauseVideo();end=1e9}return}
-    // ученик мог сам перемотать: ищем часть, в которой он сейчас, а разбор с ответами перескакиваем
-    const k=full.parts.findIndex(([a,b])=>t<b);
-    if(k<0){p.pauseVideo();return}
-    if(t<full.parts[k][0]-1)p.seekTo(full.parts[k][0],true);
-    if(k!==i){i=k;onpart(k)}},300);
-  return {explain:n=>{why=true;end=full.why[n][1];p.seekTo(full.why[n][0],true);p.playVideo()},reset:()=>{why=false;i=0;p?.seekTo&&(p.seekTo(full.parts[0][0],true),p.pauseVideo())}};
+    // Время меньше начала первой части не трогаем: так бывает во время рекламы. После перехода ждём 4 секунды, чтобы не перематывать по кругу
+    const n=full.parts.findIndex(([a,b],k)=>t>=b&&(k===full.parts.length-1||t<full.parts[k+1][0]-1));
+    if(n===full.parts.length-1){p.pauseVideo();wait=Date.now()+4000;return}
+    if(n>=0)jump(full.parts[n+1][0]);
+    const k=n>=0?n+1:full.parts.findIndex(([a,b])=>t>=a-1&&t<b);
+    if(k>=0&&k!==i){i=k;onpart(k)}},300);
+  return {explain:n=>{why=true;end=full.why[n][1];jump(full.why[n][0]);p.playVideo()},reset:()=>{why=false;i=0;p?.seekTo&&(jump(full.parts[0][0]),p.pauseVideo())}};
 }
 export function start(d){
   const all=d.blocks.flatMap(b=>b.qs).filter(q=>q.n),key='daily-'+d.n+'-'+d.part+'-'+d.title;
-  const P=d.passage,text=ev=>P.p.map(x=>{let h=esc(x);(ev||[]).forEach(([n,t])=>{h=h.replace(esc(t),m=>`<mark><b>${n}</b> ${m}</mark>`)});return `<p>${h}</p>`}).join('');
+  const P=d.passage,text=ev=>P.p.map((x,i)=>{let h=esc(x);(ev||[]).forEach(([n,t])=>{h=h.replace(esc(t),m=>`<mark><b>${n}</b> ${m}</mark>`)});return `<p>${P.letters?`<b class="let">${String.fromCharCode(65+i)}</b> `:''}${h}</p>`}).join('');
   $('main').innerHTML=`<p class="soft">Daily Challenge · Day ${d.n} · ${d.part}</p><h1>${d.title}</h1>${d.intro}
 ${d.link?`<p><a class="go" href="${esc(d.link[0])}" target="_blank" rel="noopener">${d.link[1]}</a></p>`:''}
 ${P?`<div class="read"><section class="txt" tabindex="0" aria-label="Reading passage"><h2>${P.title}</h2>${P.sub?`<p class="soft">${P.sub}</p>`:''}<div id="txt">${text()}</div></section>`:''}
-<form novalidate>${d.full?`<div class="pair full"><div class="vw"><iframe id="yt" class="vid" title="${esc(d.title)}" src="https://www.youtube.com/embed/${d.full.id}?start=${d.full.parts[0][0]}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="why" hidden><p><b>Watch the explanation</b></p>${d.full.why.map((_,i)=>`<button type="button" class="alt sm" data-why="${i}">Part ${i+1}</button>`).join(' ')}</div></div><div class="side">`:''}${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?`<div class="pair"><div class="vw">${vid(b.clip,b.h)}</div><div class="side">`:''}${b.tip?`<p>${b.tip}</p>`:''}
-<ol class="qs">${b.qs.map(item).join('')}</ol>${b.clip?'</div></div>':''}`).join('')}
+<form novalidate>${d.full?`<div class="pair full"><div class="vw"><iframe id="yt" class="vid" title="${esc(d.title)}" src="https://www.youtube.com/embed/${d.full.id}?start=${d.full.parts[0][0]}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="why" hidden><p><b>Watch the explanation</b></p>${d.full.why.map((_,i)=>`<button type="button" class="alt sm" data-why="${i}">Part ${i+1}</button>`).join(' ')}</div></div><div class="side">`:''}${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?`<div class="pair"><div class="vw">${vid(b.clip,b.h)}</div><div class="side">`:''}${b.tip?`<p>${b.tip}</p>`:''}${b.box?`<div class="bx">${b.box}</div>`:''}
+<ol class="qs${b.sum?' sum':''}">${b.qs.map(item).join('')}</ol>${b.clip?'</div></div>':''}`).join('')}
 ${d.full?'</div></div>':''}<p id="warn" class="x" role="alert" hidden></p><button type="submit">Check my answers</button> <button type="button" class="alt" id="again" hidden>Try again</button><div id="res" role="status" hidden></div></form>
 ${P?'</div>':''}<div id="rev"></div>${d.credit?`<p class="soft" style="margin-top:28px">${d.credit}</p>`:''}`;
   const yt=d.full&&player(d.full,k=>document.querySelectorAll('.side h2')[k]?.scrollIntoView({behavior:'smooth'}));
@@ -63,5 +65,5 @@ ${P?'</div>':''}<div id="rev"></div>${d.credit?`<p class="soft" style="margin-to
     if(d.review)$('#rev').innerHTML=`<h2>Watch the explanation</h2>${d.review.map(c=>vid(c,'Explanation')).join('<br>')}`;
     $('#again').hidden=false;f.querySelector('[type=submit]').hidden=true;$('#res').scrollIntoView({block:'center'});
     track({course:'Daily Challenges',lesson:'Day '+d.n,part:d.part,ex:d.title,score:got,max:all.length,total:all.length,answers:r.map(x=>({q:'Question '+x.n,a:x.v,k:x.show,ok:x.ok}))},$('#sent'),SAY)};
-  $('#again').onclick=()=>{checked=warned=false;all.forEach(q=>{const i=el(q.n);i.disabled=false;i.value='';i.className='';$('#n'+q.n).hidden=true});$('#res').hidden=true;$('#rev').innerHTML='';if(yt){$('#why').hidden=true;yt.reset()}if(P)$('#txt').innerHTML=text();$('#again').hidden=true;f.querySelector('[type=submit]').hidden=false;save();scrollTo(0,0)};
+  $('#again').onclick=()=>{checked=warned=false;all.forEach(q=>{const i=el(q.n);i.disabled=false;i.value='';i.classList.remove('good','bad');$('#n'+q.n).hidden=true});$('#res').hidden=true;$('#rev').innerHTML='';if(yt){$('#why').hidden=true;yt.reset()}if(P)$('#txt').innerHTML=text();$('#again').hidden=true;f.querySelector('[type=submit]').hidden=false;save();scrollTo(0,0)};
 }
