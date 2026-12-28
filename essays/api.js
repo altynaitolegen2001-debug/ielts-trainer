@@ -1,6 +1,6 @@
 // Адрес базы (Google Apps Script, заканчивается на /exec). Пусто = пробный режим:
 // работы хранятся только в этом браузере и никуда не отправляются.
-export const API = '';
+export const API = 'https://script.google.com/macros/s/AKfycby8jTsk1LoX7J2pwDbz9D-JH6iHPZNBseFfEGwKp4fGdhGCp6wK79f9ghNCQVYBLHQC/exec';
 export const DEMO = !API;
 
 export async function call(action, data = {}) {
