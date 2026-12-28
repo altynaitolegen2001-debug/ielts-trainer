@@ -1,0 +1,8 @@
+<script>
+/* Brilliant: сообщает заданиям с нашего GitHub, какой ученик их открыл. Больше никому данные не передаёт. */
+(function(){var S='https://altynaitolegen2001-debug.github.io';
+addEventListener('message',function(e){
+if(e.origin!==S||!e.data||e.data.type!=='brilliant-who')return;
+var u=window.Thinkific&&window.Thinkific.current_user;if(!u||!u.id)return;
+e.source.postMessage({type:'brilliant-user',id:u.id,name:u.full_name||'',email:u.email||''},S)})})();
+</script>

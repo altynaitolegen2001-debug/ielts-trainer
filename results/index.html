@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Результаты учеников</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../essays/style.css">
+<style>
+#login{max-width:420px;padding:32px 16px;margin:auto}
+main{padding:20px max(16px,4vw) 60px}
+.tools{align-items:end;margin-bottom:18px}.tools label{display:grid;gap:4px;font-size:14px;color:var(--soft)}.tools select,.tools input{color:var(--ink);width:auto;max-width:100%;font-size:16px}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 14px 10px 0;border-top:1px solid var(--line);vertical-align:top}thead th{border-top:0;font-size:14px;color:var(--soft);font-weight:600;vertical-align:bottom}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tbody th{font-weight:600}
+#people tbody tr{cursor:pointer}#people tbody tr:hover{background:var(--tint)}#people tbody th button{border:0;background:none;padding:0;min-height:0;font-weight:600;color:var(--act);text-align:left}
+.none{color:var(--soft)}.low{color:var(--bad);font-weight:600}.high{color:var(--ok);font-weight:600}
+#one h3{font-size:17px;margin:26px 0 6px}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;display:flex;gap:6px 14px;flex-wrap:wrap}summary b{margin-right:auto}
+details h4{margin:16px 0 4px;font-size:15px}details table{margin-bottom:8px;font-size:15px}.text{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch;margin:4px 0}
+</style></head><body>
+<div class="demo" id="demo" hidden>Пробный режим: ученики и баллы ниже придуманы для примера. База ещё не подключена.</div>
+<div class="head row" style="padding-block:14px"><h1 style="font-size:24px;margin-right:auto">Результаты учеников</h1><button id="fresh" hidden style="background:none;color:#fff">Обновить</button><button id="out" hidden style="background:none;color:#fff">Выйти</button></div>
+<form id="login" class="stack" hidden><h2>Вход для учителя</h2><input type="text" value="teacher" autocomplete="username" hidden><label class="stack" style="gap:6px;font-weight:600">Пароль<input id="pass" type="password" autocomplete="current-password"></label><p class="err" id="lerr" role="alert"></p><button class="main">Войти</button></form>
+<main id="desk" hidden>
+<section id="all">
+<div class="row tools"><label>Курс<select id="course"></select></label><label>Урок<select id="lesson"></select></label><label>Какой балл считать<select id="mode"><option value="first">Первая попытка</option><option value="best">Лучшая попытка</option></select></label><label>Найти ученика<input type="text" id="find" autocomplete="off"></label></div>
+<p class="err" id="err" role="alert"></p>
+<div class="wide"><table id="people"></table></div><p class="small" id="note" style="margin-top:12px"></p>
+</section>
+<section id="one" hidden></section>
+</main>
+<script type="module">
+import {call,DEMO,when,h} from '../essays/api.js';
+const $=id=>document.getElementById(id),PARTS=['Warm-up','Vocabulary','Grammar','Reading','Speaking','Listening','Writing','Play Time','Homework'];
+let token=DEMO?'demo':sessionStorage.getItem('essay-token'),rows=[],person=null;
+$('demo').hidden=!DEMO;
+const locked=()=>{token=null;sessionStorage.removeItem('essay-token');rows=[];person=null;$('desk').hidden=$('fresh').hidden=$('out').hidden=true;$('people').replaceChildren();$('one').replaceChildren();$('login').hidden=false;$('pass').focus()};
+async function api(a,d){if(DEMO)return demo(a,d);try{return await call(a,{token,...d})}catch(x){if(x.code==='auth'){locked();$('lerr').textContent='Войдите снова.'}throw x}}
+$('login').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';const b=e.submitter;if(b)b.disabled=true;
+  try{token=(await call('login',{password:$('pass').value.trim()})).token;sessionStorage.setItem('essay-token',token);$('pass').value='';await load()}catch(x){$('lerr').textContent=x.message}if(b)b.disabled=false};
+$('out').onclick=()=>{call('logout',{token}).catch(()=>{});locked()};
+$('fresh').onclick=()=>{$('err').textContent='';load().catch(x=>$('err').textContent=x.message)};
+
+const uniq=a=>[...new Set(a)],num=s=>+(s.match(/\d+/)||[999])[0];
+const rank=p=>{const i=PARTS.findIndex(x=>p.startsWith(x));return i<0?99:i};
+function options(sel,list,all){const was=sel.value;sel.replaceChildren(...(all?[h('option',{value:''},all)]:[]),...list.map(x=>h('option',{value:x},x)));if(list.includes(was))sel.value=was}
+async function load(){
+  rows=(await api('results')).results.sort((a,b)=>a.date-b.date);
+  $('login').hidden=true;$('desk').hidden=$('fresh').hidden=false;$('out').hidden=DEMO;
+  options($('course'),uniq(rows.map(r=>r.course)).sort());lessons();
+}
+function lessons(){options($('lesson'),uniq(rows.filter(r=>r.course===$('course').value).map(r=>r.lesson)).sort((a,b)=>num(a)-num(b)||a.localeCompare(b)),'Все уроки');draw()}
+// Балл за набор попыток: у каждого задания берём первую или лучшую попытку
+const tries=list=>{const m=new Map();list.forEach(r=>{const k=[r.lesson,r.part,r.ex].join('|');m.set(k,[...(m.get(k)||[]),r])});return [...m.values()]};
+const points=list=>tries(list).reduce((s,t)=>s+($('mode').value==='first'?t[0].score:Math.max(...t.map(x=>x.score))),0);
+// Сколько баллов всего: размер каждого раздела сообщает само задание
+const full=list=>{const m=new Map();list.forEach(r=>{const k=r.lesson+'|'+r.part;m.set(k,Math.max(m.get(k)||0,r.total))});return [...m.values()].reduce((a,b)=>a+b,0)};
+const cell=(got,max,done)=>!done?h('td',{className:'n none'},'нет'):max?h('td',{className:'n '+(got/max<.5?'low':got/max>=.8?'high':'')},`${got} из ${max}`):h('td',{className:'n'},'сдано');
+function draw(){
+  const L=$('lesson').value,mine=rows.filter(r=>r.course===$('course').value&&(!L||r.lesson===L)),key=L?'part':'lesson';
+  const cols=uniq(mine.map(r=>r[key])).sort((a,b)=>L?rank(a)-rank(b):num(a)-num(b)),max=full(mine),q=$('find').value.trim().toLowerCase();
+  const people=uniq(mine.map(r=>r.uid)).map(u=>{const list=mine.filter(r=>r.uid===u),z=list.at(-1);return {uid:u,name:z.name,email:z.email,last:z.date,list,sum:points(list)}}).filter(p=>(p.name+' '+p.email).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  $('people').replaceChildren(h('thead',{},h('tr',{},h('th',{},'Ученик'),cols.map(c=>h('th',{className:'n'},c.split(':')[0])),h('th',{className:'n'},'Всего'),h('th',{className:'n'},'%'),h('th',{className:'n'},'Последний раз'))),
+    h('tbody',{},people.map(p=>h('tr',{onclick:()=>open(p.uid)},h('th',{scope:'row'},h('button',{type:'button'},p.name),h('div',{className:'small'},p.email)),
+      cols.map(c=>{const mineC=p.list.filter(r=>r[key]===c);return cell(points(mineC),full(mine.filter(r=>r[key]===c)),mineC.length)}),
+      h('td',{className:'n'},`${p.sum} из ${max}`),h('td',{className:'n'},max?Math.round(p.sum/max*100)+'%':''),h('td',{className:'n small'},when(p.last))))));
+  $('note').textContent=people.length?'1 правильный ответ = 1 балл. Письменные работы отмечены «сдано», балл за них ставите вы. Нажмите на ученика, чтобы увидеть его ответы.':rows.length?'Никого не нашлось.':'Пока никто не выполнял задания. Результаты появятся здесь сразу после первой проверки.';
+  $('all').hidden=!!person;$('one').hidden=!person;
+}
+function open(uid){
+  person=uid;const L=$('lesson').value,list=rows.filter(r=>r.uid===uid&&r.course===$('course').value&&(!L||r.lesson===L));
+  const parts=uniq(list.map(r=>r.lesson+'|'+r.part)).sort((a,b)=>num(a)-num(b)||rank(a.split('|')[1])-rank(b.split('|')[1]));
+  $('one').replaceChildren(h('div',{className:'row'},h('button',{type:'button',onclick:()=>{person=null;draw()}},'Ко всем ученикам'),h('h2',{},list.at(-1).name),h('span',{className:'small'},list.at(-1).email)),
+    ...parts.flatMap(k=>{const [le,pa]=k.split('|');return [h('h3',{lang:'en'},(L?'':le+' / ')+pa),...tries(list.filter(r=>r.lesson===le&&r.part===pa)).sort((a,b)=>num(a[0].ex)-num(b[0].ex)).map(exercise)]}));
+  draw();scrollTo(0,0);
+}
+function exercise(t){
+  const m=t[0].max,best=Math.max(...t.map(x=>x.score)),box=h('div',{});
+  const d=h('details',{ontoggle:async()=>{if(!d.open||box.childNodes.length)return;box.textContent='Загружаю ответы…';
+    try{const a=(await api('attempts',{ids:t.map(x=>x.id)})).answers;box.replaceChildren(...t.map((x,i)=>answers(x,i,a[x.id]||[])))}catch(e){box.replaceChildren(h('p',{className:'err'},e.message))}}},
+    h('summary',{},h('b',{lang:'kk'},t[0].ex),h('span',{},m?`Первая попытка: ${t[0].score} из ${m}`:'Письменная работа'),t.length>1&&m?h('span',{},`Лучшая: ${best}`):'',h('span',{className:'small'},`Попыток: ${t.length}`)),box);
+  return d;
+}
+const answers=(x,i,a)=>h('div',{},h('h4',{},`Попытка ${i+1}, ${when(x.date)}${x.max?`: ${x.score} из ${x.max}`:''}`),
+  x.max?h('div',{className:'wide'},h('table',{},h('thead',{},h('tr',{},h('th',{},'Вопрос'),h('th',{},'Ответ ученика'),h('th',{},'Верный ответ'))),h('tbody',{},a.map(r=>h('tr',{},h('td',{},r.q),h('td',{className:r.ok?'high':'low'},(r.ok?'✓ ':'✗ ')+(r.a||'нет ответа')),h('td',{},r.k)))))):h('p',{className:'text',lang:'en'},a[0]?.a||''));
+$('course').onchange=lessons;$('lesson').onchange=$('mode').onchange=$('find').oninput=draw;
+
+// ---- пробный режим: придуманные ученики ----
+let sample;
+function demo(a,d){
+  if(!sample){sample={rows:[],ans:{}};const L='Lesson 1. A / An',T=Date.now()-36e5*5;
+    const add=(uid,name,part,ex,total,qs,min)=>{const id=`demo-${sample.rows.length}`;sample.ans[id]=qs.map(([q,x,k])=>({q,a:x,k,ok:x===k}));const text=!qs[0][2];if(text)sample.ans[id][0].ok=true;
+      sample.rows.push({id,uid,name,email:`primer${uid}@example.com`,course:'Beginner',lesson:L,part,ex,score:text?0:qs.filter(q=>q[1]===q[2]).length,max:text?0:qs.length,total,date:T+min*6e4})};
+    const V='Vocabulary: Things in My Bag',G='Grammar: A / An',H='Homework';
+    add(1,'Пример: Аружан',V,'3. Суретте не бар?',6,[['☂️','an umbrella','an umbrella'],['📕','a book','a book'],['🍊','an orange','an orange'],['📱','a pen','a phone'],['🖊️','a pen','a pen'],['🍎','an apple','an apple']],0);
+    add(1,'Пример: Аружан',G,'Жаттығу 1. Суретке қарап таңдаңыз',4,[['✏️ ___ pencil','a','a'],['🥚 ___ egg','a','an'],['⌚ ___ watch','a','a'],['🍊 ___ orange','a','an']],9);
+    add(1,'Пример: Аружан',G,'Жаттығу 1. Суретке қарап таңдаңыз',4,[['✏️ ___ pencil','a','a'],['🥚 ___ egg','an','an'],['⌚ ___ watch','a','a'],['🍊 ___ orange','an','an']],12);
+    add(1,'Пример: Аружан',H,'3. Жазыңыз: My Bag',2,[['','This is my bag. In the bag I have a pen and an apple. I have a phone, too.','']],40);
+    add(2,'Пример: Ерлан',V,'3. Суретте не бар?',6,[['☂️','an apple','an umbrella'],['📕','a book','a book'],['🍊','an egg','an orange'],['📱','','a phone'],['🖊️','a pen','a pen'],['🍎','an egg','an apple']],60);
+    add(2,'Пример: Ерлан',H,'2. Қатені түзетіңіз',2,[['It’s a egg.','It’s an egg','It’s an egg'],['It’s phone.','It’s phone','It’s a phone']],90)}
+  return a==='results'?{results:structuredClone(sample.rows)}:{answers:Object.fromEntries(d.ids.map(i=>[i,sample.ans[i]]))};
+}
+if(token)load().catch(x=>{if($('desk').hidden){$('login').hidden=false;$('lerr').textContent=x.message}else $('err').textContent=x.message});else $('login').hidden=false;
+</script></body></html>

@@ -1,6 +1,6 @@
 /**
- * База для сдачи эссе. Отдельный проект Apps Script в аккаунте Brilliant.
- * 1. Запустить setup: создаст листы «Работы» и «Пароль», спросит доступ.
+ * База Brilliant: сдача эссе и результаты заданий. Отдельный проект Apps Script в аккаунте Brilliant.
+ * 1. Запустить setup: создаст листы «Работы», «Результаты» и «Пароль», спросит доступ.
  * 2. Начать развертывание > Веб-приложение: от моего имени, доступ у всех.
  *    Адрес /exec вписать в essays/api.js (API).
  * Новый пароль учителя: запустить newPassword, он появится на листе «Пароль».
@@ -12,6 +12,9 @@ const HEAD = ['Дата', 'Урок', 'Имя', 'Почта', 'Версия', '�
 const C = { date: 1, lesson: 2, name: 3, email: 4, version: 5, status: 6, score: 7, text: 8, comment: 9, checked: 10, id: 11, prev: 12, next: 13, feedback: 14 };
 const RU = { new: 'Новая', accepted: 'Принято', returned: 'На доработке' };
 const LESSONS = { '1b': 'Lesson 1B. Advantages and Disadvantages Essay', '3': 'Lesson 3. Problem and Solution Essay', '5': 'Lesson 5. Opinion Essay' };
+const RSHEET = 'Результаты';
+const RHEAD = ['Дата', 'Имя', 'Почта', 'Курс', 'Урок', 'Раздел', 'Задание', 'Балл', 'Из', 'Ответы', 'id ученика', 'Всего в разделе', 'id'];
+const RDAY_LIMIT = 20000; // результатов в сутки, защита от спама
 const KINDS = ['grammar', 'word', 'spelling', 'link', 'task', 'good'];
 const DAY_LIMIT = 300; // работ в сутки, защита от спама
 
@@ -21,6 +24,9 @@ function setup() {
   sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold');
   sh.setFrozenRows(1);
   sh.hideColumns(C.id, 4);
+  const rs = ss.getSheetByName(RSHEET) || ss.insertSheet(RSHEET);
+  rs.getRange(1, 1, 1, RHEAD.length).setValues([RHEAD]).setFontWeight('bold');
+  rs.setFrozenRows(1);
   MailApp.getRemainingDailyQuota(); // чтобы Google сразу спросил доступ к почте
   if (!PropertiesService.getScriptProperties().getProperty('hash')) newPassword();
 }
@@ -41,7 +47,7 @@ function doGet() { return out_({ ok: true }); }
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
-    const acts = { submit: submit_, status: status_, login: login_, logout: logout_, list: list_, save: save_ };
+    const acts = { submit: submit_, status: status_, login: login_, logout: logout_, list: list_, save: save_, result: result_, results: results_, attempts: attempts_ };
     if (!Object.prototype.hasOwnProperty.call(acts, d.action)) fail_('Неизвестное действие.');
     return out_(Object.assign({ ok: true }, acts[d.action](d)));
   } catch (x) {
@@ -135,6 +141,47 @@ function save_(d) {
   }
   return { mailed: mailed };
 }
+
+// ---- результаты заданий ----
+function result_(d) {
+  uuid_(d.id);
+  const bad = () => fail_('Неверный результат.', 'bad');
+  const s = (v, max) => { if (typeof v !== 'string' || v.length > max) bad(); return v; };
+  const must = (k, max) => { const v = s(d[k], max).trim(); if (!v) bad(); return v; };
+  const n = (v, max) => { if (!Number.isInteger(v) || v < 0 || v > max) bad(); return v; };
+  const max = n(d.max, 200), score = n(d.score, max), total = n(d.total, 1000), uid = n(d.uid, 1e15);
+  if (!Array.isArray(d.answers) || d.answers.length > 200) bad();
+  const answers = JSON.stringify(d.answers.map(a => ({ q: s(a.q, 300), a: s(a.a, 3000), k: s(a.k, 300), ok: a.ok === true })));
+  if (answers.length > 45000) bad();
+  const row = [new Date(), t_(must('name', 160)), t_(s(d.email || '', 160)), t_(must('course', 80)), t_(must('lesson', 120)), t_(must('part', 120)), t_(must('ex', 200)), score, max, t_(answers), uid, total, t_(d.id)];
+  return lock_(() => {
+    const sh = rsheet_(), last = sh.getLastRow();
+    if (last > 1) { // повторная отправка того же результата
+      const from = Math.max(2, last - 1999);
+      if (sh.getRange(from, RHEAD.length, last - from + 1, 1).getValues().some(v => String(v[0]) === d.id)) return {};
+    }
+    if (last > RDAY_LIMIT && Date.now() - new Date(sh.getRange(last - RDAY_LIMIT + 1, 1, 1, 1).getValues()[0][0]).getTime() < 864e5) fail_('Сегодня слишком много результатов.');
+    sh.getRange(last + 1, 1, 1, RHEAD.length).setValues([row]);
+    return {};
+  });
+}
+function rrows_() {
+  const sh = rsheet_(), n = sh.getLastRow() - 1;
+  return n < 1 ? [] : sh.getRange(2, 1, n, RHEAD.length).getValues().filter(v => v[12]);
+}
+function results_(d) { // без ответов, чтобы таблица открывалась быстро
+  auth_(d);
+  return { results: rrows_().map(v => ({ date: new Date(v[0]).getTime(), name: String(v[1]), email: String(v[2]), course: String(v[3]), lesson: String(v[4]), part: String(v[5]), ex: String(v[6]), score: Number(v[7]), max: Number(v[8]), uid: Number(v[10]), total: Number(v[11]), id: String(v[12]) })) };
+}
+function attempts_(d) {
+  auth_(d);
+  if (!Array.isArray(d.ids) || d.ids.length > 500) fail_('Слишком много попыток.');
+  const want = {}, out = {};
+  d.ids.forEach(i => { want[String(i)] = 1; });
+  rrows_().forEach(v => { if (want[String(v[12])] === 1) out[String(v[12])] = JSON.parse(v[9]); });
+  return { answers: out };
+}
+function rsheet_() { return SpreadsheetApp.openById(BOOK).getSheetByName(RSHEET) || fail_('База не настроена.'); }
 
 // ---- служебное ----
 function rows_() {
