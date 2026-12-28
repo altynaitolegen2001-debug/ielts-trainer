@@ -28,3 +28,5 @@ main:has(.read){max-width:1180px}
 .qs li.hd{font-weight:700;border:0;padding:14px 0 2px}.qs li.gap{border:0;padding:5px 0 5px 18px;position:relative}.gap::before{content:"•";position:absolute;left:2px}
 .g{white-space:nowrap}.g input{display:inline-block;width:150px;min-height:38px;padding:4px 10px}.gap .note{margin-left:0}
 @media(min-width:760px){.read{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.txt{height:calc(100vh - 16px);top:8px}}
+.full .side h2{margin:0 0 6px;padding-top:10px}.full #why{padding-top:12px}#why p{margin:0 0 8px}button.sm{min-height:40px;padding:6px 14px}
+.pair .st{grid-template-columns:2em minmax(0,1fr)}.pair .st span{font-size:16px;line-height:1.4}
