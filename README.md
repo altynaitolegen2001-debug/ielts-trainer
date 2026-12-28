@@ -19,6 +19,6 @@
   - Reading 12. Short Answer Questions: `reading-27/`, `reading-28/`, `reading-29/`
 - `listening-drills-01/`: Listening, имена, числа и исправления, 22 вопроса
 - `listening-01/`: Listening, 2 части, 20 вопросов
-- `essays/`: сдача эссе (`?lesson=1b`, `3`, `5`), `essays/teacher/`: проверка. Пока пробный режим; работы учеников в репозитории не хранятся
+- `essays/`: отзыв на эссе для ученика, `essays/teacher/`: проверка. Сдача идёт из уроков Writing (`writing/write.js`). Работы учеников в репозитории не хранятся
 
 Записи синтезированы моделью Kokoro-82M (Apache 2.0).

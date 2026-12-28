@@ -1,5 +1,10 @@
-// Страница «Write»: план, текст, чек-лист, образец после сдачи. Всё хранится только в браузере ученика.
+// Страница «Write»: план, текст, чек-лист, образец после сдачи. Текст хранится в браузере ученика.
+// В уроках из SEND кнопка Finish ещё и отправляет работу учителю (essays/), если страницу открыли из Thinkific.
 import {$,$$,words,store} from './app.js';
+import {who} from '../results/track.js';
+import {call,link,plain} from '../essays/api.js';
+import {overall} from '../essays/lessons.js';
+const SEND=['writing-start','writing-03','writing-05','writing-07','writing-10','writing-12'];
 // cfg: {key, tasks:[{q,m,plan?,fig? (график)}], fields, checks, min (сколько нужно), gate (с какого числа слов открыт образец), exam? (своя подсказка о словах), time? (минуты, таймер по желанию), test? (один таймер на все задания, образец закрыт, пока он идёт)}
 // fields, checks, min, gate, exam можно задать и внутри одного задания.
 export function writer(cfg){
@@ -9,7 +14,20 @@ export function writer(cfg){
     $$('#plan input').forEach((e,i)=>{e.value=d.plan[i]||'';e.oninput=()=>{d.plan[i]=e.value;save()}});
     $('#ch').innerHTML=C.map(c=>`<label class="o"><input type="checkbox"><span>${c}</span></label>`).join('');
     $$('#ch input').forEach((e,i)=>{e.checked=!!d.ch[i];e.onchange=()=>{d.ch[i]=e.checked;save()}});
-    $('#t').value=d.text;count();res();if(time)clock()}
+    $('#t').value=d.text;count();res();sent();if(time)clock()}
+  // Отправка учителю. me появляется, только когда страницу открыл ученик внутри Thinkific.
+  let me=null;const st=document.createElement('p');st.setAttribute('role','status');$('#err').after(st);
+  const lab=()=>{$('#done').textContent=me&&!d.sent?'Send to my teacher and see a sample answer':'Finish and see a sample answer'};
+  async function sent(){lab();st.textContent='';const x=d,now=()=>d===x;if(!x.sent)return;
+    const show=(m,id)=>{if(!now())return;st.textContent=m+' ';const a=document.createElement('a');a.href=link(id);a.target='_blank';a.rel='noopener';a.textContent='Open my essay';st.append(a)};
+    show('Your essay is with your teacher.',x.sent);
+    try{let w={next:x.sent};for(let i=0;w.next&&i<20;i++)w=(await call('status',{id:w.next})).work;
+      const b=w.feedback&&overall(w.feedback.scores).toFixed(1);
+      show(w.status==='new'?'Your essay is with your teacher. It is not checked yet.':w.status==='returned'?`Your teacher checked your essay: Band ${b}. Correct it and send it again.`:`Your teacher checked your essay: Band ${b}.`,w.id)}catch{}}
+  async function send(){const x=d,b=$('#done');x.sid||=crypto.randomUUID();save();b.disabled=true;b.textContent='Sending…';
+    try{await call('submit',{id:x.sid,lesson:key(),name:me.name.slice(0,80),email:me.email.length>120?'':me.email,text:x.text.trim()});return true}
+    catch(e){if(d===x)$('#err').textContent=plain(e);return false}finally{b.disabled=false;lab()}}
+  if(SEND.includes(K))who(16000).then(u=>{me=u;lab()});
   // Таймер: время конца лежит в браузере, поэтому обновление страницы его не сбрасывает.
   const tk=()=>`${K}-${test?'all':k}-time`,end=()=>mem[tk()]??store.get(tk()),running=()=>time&&end()>Date.now();
   function clock(){clearInterval(iv);const show=()=>{const e=end(),s=e?Math.ceil((e-Date.now())/1000):time*60;
@@ -21,9 +39,11 @@ export function writer(cfg){
   function res(){$('#res').hidden=!d.done;const p=T[k].plan;
     $('#m').innerHTML=(p?`<p><small>Plan</small>${p.join('<br>')}</p><p><small>Text</small>`:'<p>')+T[k].m.split('\n').join('</p><p>')+'</p>'}
   $('#t').oninput=()=>{d.text=$('#t').value;save();count()};
-  $('#done').onclick=()=>{if(test&&running()){$('#err').textContent='The timer is still running. Write both tasks first, then stop the timer and check your work.';return}
+  $('#done').onclick=async()=>{if(test&&running()){$('#err').textContent='The timer is still running. Write both tasks first, then stop the timer and check your work.';return}
     const n=words(d.text);if(n<gate){$('#err').textContent=`You have ${n} words. Write at least ${gate} to see the sample. ${need}`;return $('#t').focus()}
-    $('#err').textContent=n<min?`You have ${n} words. ${need}`:'';d.done=true;save();res();$('#res').scrollIntoView()};
+    $('#err').textContent=n<min?`You have ${n} words. ${need}`:'';const x=d,kk=key();
+    if(me&&!x.sent){if(!await send())return;x.sent=x.sid;x.done=true;store.set(kk,x);if(d!==x)return;sent()}
+    d.done=true;save();res();$('#res').scrollIntoView()};
   $('#copy').onclick=async()=>{const b=$('#copy'),t=b.dataset.t||=b.textContent;try{await navigator.clipboard.writeText(T[k].q+'\n\n'+d.text);b.textContent='Copied'}catch{$('#t').focus();$('#t').select();b.textContent='Text selected. Press Ctrl+C or ⌘C'}setTimeout(()=>b.textContent=t,2500)};
   $$('#tabs button').forEach((b,i)=>b.onclick=()=>{k=i;$$('#tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));load()});
   load();

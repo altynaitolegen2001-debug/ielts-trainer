@@ -11,11 +11,13 @@ const SHEET = 'Работы';
 const HEAD = ['Дата', 'Урок', 'Имя', 'Почта', 'Версия', 'Статус', 'Балл', 'Текст', 'Комментарий', 'Проверено', 'id', 'prev', 'next', 'feedback'];
 const C = { date: 1, lesson: 2, name: 3, email: 4, version: 5, status: 6, score: 7, text: 8, comment: 9, checked: 10, id: 11, prev: 12, next: 13, feedback: 14 };
 const RU = { new: 'Новая', accepted: 'Принято', returned: 'На доработке' };
-const LESSONS = { '1b': 'Lesson 1B. Advantages and Disadvantages Essay', '3': 'Lesson 3. Problem and Solution Essay', '5': 'Lesson 5. Opinion Essay' };
+// Работа приходит с ключом «урок-номер задания», например writing-03-0.
+const LESSONS = { 'writing-start': 'Writing Start', 'writing-03': 'Writing 3. Advantages and Disadvantages Essay', 'writing-05': 'Writing 5. Opinion Essay', 'writing-07': 'Writing 7. Bar Chart, Pie Chart and Table', 'writing-10': 'Writing 10. Discussion Essay', 'writing-12': 'Writing 12. Full Writing Test' };
 const RSHEET = 'Результаты';
 const RHEAD = ['Дата', 'Имя', 'Почта', 'Курс', 'Урок', 'Раздел', 'Задание', 'Балл', 'Из', 'Ответы', 'id ученика', 'Всего в разделе', 'id'];
 const RDAY_LIMIT = 20000; // результатов в сутки, защита от спама
 const KINDS = ['grammar', 'word', 'spelling', 'link', 'task', 'good'];
+const BANDS = [3, 4, 5, 6, 7, 8, 9];
 const DAY_LIMIT = 300; // работ в сутки, защита от спама
 
 function setup() {
@@ -52,7 +54,7 @@ function doPost(e) {
     return out_(Object.assign({ ok: true }, acts[d.action](d)));
   } catch (x) {
     if (!x.shown) console.error(x);
-    return out_({ ok: false, error: x.shown ? x.message : 'Ошибка базы. Попробуйте ещё раз.', code: x.code });
+    return out_({ ok: false, error: x.shown ? x.message : 'Ошибка базы. Попробуйте ещё раз.', code: x.shown ? x.code : 'db' });
   }
 }
 
@@ -60,21 +62,21 @@ function doPost(e) {
 function submit_(d) {
   uuid_(d.id);
   const text = str_(d.text, 6000).replace(/\r\n?/g, '\n').trim();
-  if ((text.match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length < 30) fail_('Текст слишком короткий.');
+  if ((text.match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length < 30) fail_('Your text is too short.');
   return lock_(() => {
     const rows = rows_();
     if (rows.some(r => r.id === d.id)) return {}; // повторная отправка той же работы
-    if (rows.filter(r => Date.now() - r.date < 864e5).length >= DAY_LIMIT) fail_('Сегодня сдано слишком много работ. Попробуйте завтра.');
+    if (rows.filter(r => Date.now() - r.date < 864e5).length >= DAY_LIMIT) fail_('Too many essays today. Please try again tomorrow.');
     let w = { lesson: String(d.lesson), name: str_(d.name, 80).trim(), email: str_(d.email || '', 120).trim(), version: 1, prev: '' };
     let old = null;
     if (d.prev) {
-      old = rows.find(r => r.id === d.prev) || fail_('Прежняя версия не найдена.');
-      if (old.status !== 'returned' || old.next) fail_('Новая версия этой работы уже сдана.');
+      old = rows.find(r => r.id === d.prev) || fail_('We cannot find the first version of this essay.');
+      if (old.status !== 'returned' || old.next) fail_('You have already sent a new version of this essay.');
       w = { lesson: old.lesson, name: old.name, email: old.email, version: old.version + 1, prev: old.id };
     }
-    if (!Object.prototype.hasOwnProperty.call(LESSONS, w.lesson)) fail_('Неизвестный урок.');
-    if (w.name.length < 2) fail_('Напишите имя и фамилию.');
-    if (w.email && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(w.email)) fail_('Проверьте адрес почты.');
+    if (!title_(w.lesson)) fail_('Unknown lesson.');
+    if (w.name.length < 2) fail_('We do not know your name. Open this page from your course.');
+    if (w.email && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(w.email)) fail_('Check the email address in your profile.');
     const sh = sheet_();
     sh.getRange(sh.getLastRow() + 1, 1, 1, HEAD.length).setValues([[new Date(), t_(w.lesson), t_(w.name), t_(w.email), w.version, RU.new, '', t_(text), '', '', t_(d.id), t_(w.prev), '', '']]);
     if (old) sh.getRange(old.row, C.next).setValue(t_(d.id));
@@ -84,7 +86,7 @@ function submit_(d) {
 
 function status_(d) {
   uuid_(d.id);
-  const w = rows_().find(r => r.id === d.id) || fail_('Работа не найдена. Проверьте ссылку.');
+  const w = rows_().find(r => r.id === d.id) || fail_('We cannot find this essay. Check the link.');
   return { work: { id: w.id, date: w.date, lesson: w.lesson, name: w.name, version: w.version, status: w.status, text: w.text, next: w.next, feedback: w.feedback } };
 }
 
@@ -113,7 +115,7 @@ function save_(d) {
   uuid_(d.id);
   if (d.status !== 'accepted' && d.status !== 'returned') fail_('Неизвестный статус.');
   const f = d.feedback || {};
-  if (!Array.isArray(f.scores) || f.scores.length !== 4 || f.scores.some(s => [0, 1, 2].indexOf(s) < 0)) fail_('Поставьте баллы по всем критериям.');
+  if (!Array.isArray(f.scores) || f.scores.length !== 4 || f.scores.some(s => BANDS.indexOf(s) < 0)) fail_('Поставьте баллы по всем критериям.');
   const w = lock_(() => {
     const w = rows_().find(r => r.id === d.id) || fail_('Работа не найдена.');
     if (w.next) fail_('Ученик уже сдал новую версию.');
@@ -127,7 +129,7 @@ function save_(d) {
     const json = JSON.stringify(fb);
     if (json.length > 45000) fail_('Отзыв слишком длинный.');
     const sh = sheet_();
-    sh.getRange(w.row, C.status, 1, 2).setValues([[RU[d.status], f.scores.reduce((a, b) => a + b, 0)]]);
+    sh.getRange(w.row, C.status, 1, 2).setValues([[RU[d.status], Math.floor(f.scores.reduce((a, b) => a + b, 0) / 2 + 0.5) / 2]]);
     sh.getRange(w.row, C.comment, 1, 2).setValues([[t_(fb.comment), new Date()]]);
     sh.getRange(w.row, C.feedback).setValue(t_(json));
     return w;
@@ -135,7 +137,7 @@ function save_(d) {
   let mailed = false;
   if (w.email) {
     try {
-      MailApp.sendEmail({ to: w.email, name: 'Brilliant IELTS', subject: 'Ваша работа проверена: ' + LESSONS[w.lesson], body: 'Здравствуйте!\n\nУчитель проверил вашу работу. Отзыв и пометки в тексте:\n' + PAGE + '#w=' + w.id + (d.status === 'returned' ? '\n\nНа этой же странице можно исправить текст и сдать его снова.' : '') });
+      MailApp.sendEmail({ to: w.email, name: 'Brilliant IELTS', subject: 'Your essay is checked: ' + title_(w.lesson), body: 'Hello!\n\nYour teacher has checked your essay. Read the feedback here:\n' + PAGE + '#w=' + w.id + (d.status === 'returned' ? '\n\nCorrect your essay on the same page and send it again.' : '') });
       mailed = true;
     } catch (x) { console.error(x); }
   }
@@ -191,14 +193,15 @@ function rows_() {
   return sh.getRange(2, 1, n, HEAD.length).getValues().map((v, i) => {
     const g = k => v[C[k] - 1];
     return { row: i + 2, id: String(g('id')), date: new Date(g('date')).getTime(), lesson: String(g('lesson')), name: String(g('name')), email: String(g('email')), version: Number(g('version')), status: st[g('status')] || 'new', text: String(g('text')), prev: String(g('prev')), next: String(g('next')), feedback: g('feedback') ? JSON.parse(g('feedback')) : null };
-  }).filter(r => r.id && LESSONS[r.lesson]);
+  }).filter(r => r.id && title_(r.lesson));
 }
+function title_(key) { const m = /^(writing-[a-z0-9]+)-[0-9]$/.exec(key); return m && Object.prototype.hasOwnProperty.call(LESSONS, m[1]) ? LESSONS[m[1]] : ''; }
 function sheet_() { return SpreadsheetApp.openById(BOOK).getSheetByName(SHEET) || fail_('База не настроена.'); }
 function lock_(fn) { const l = LockService.getScriptLock(); l.waitLock(20000); try { const r = fn(); SpreadsheetApp.flush(); return r; } finally { l.releaseLock(); } }
 // Апостроф в начале = «это текст»: иначе «=...» от ученика стало бы формулой.
 function t_(s) { return s === '' ? '' : "'" + s; }
-function str_(s, max) { if (typeof s !== 'string' || s.length > max) fail_('Слишком длинный или неверный текст.'); return s; }
-function uuid_(s) { if (typeof s !== 'string' || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(s)) fail_('Неверная ссылка на работу.'); }
+function str_(s, max) { if (typeof s !== 'string' || s.length > max) fail_('The text is too long.'); return s; }
+function uuid_(s) { if (typeof s !== 'string' || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(s)) fail_('This link is not correct.'); }
 function hash_(salt, pass) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + pass)); }
 function fail_(m, code) { throw Object.assign(new Error(m), { shown: true, code: code }); }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
