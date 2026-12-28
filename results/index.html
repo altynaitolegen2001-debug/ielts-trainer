@@ -18,7 +18,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 details h4{margin:16px 0 4px;font-size:15px}details table{margin-bottom:8px;font-size:15px}.text{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch;margin:4px 0}
 </style></head><body>
 <div class="demo" id="demo" hidden>Пробный режим: ученики и баллы ниже придуманы для примера. База ещё не подключена.</div>
-<div class="head row" style="padding-block:14px"><h1 style="font-size:24px;margin-right:auto">Результаты учеников</h1><button id="fresh" hidden style="background:none;color:#fff">Обновить</button><button id="out" hidden style="background:none;color:#fff">Выйти</button></div>
+<div class="head row" style="padding-block:14px"><nav class="tabs" aria-label="Сайт учителя"><a href="./" aria-current="page">Результаты</a><a href="../essays/teacher/">Эссе<span id="new"></span></a></nav><button id="fresh" hidden style="background:none;color:#fff">Обновить</button><button id="out" hidden style="background:none;color:#fff">Выйти</button></div>
 <form id="login" class="stack" hidden><h2>Вход для учителя</h2><input type="text" value="teacher" autocomplete="username" hidden><label class="stack" style="gap:6px;font-weight:600">Пароль<input id="pass" type="password" autocomplete="current-password"></label><p class="err" id="lerr" role="alert"></p><button class="main">Войти</button></form>
 <main id="desk" hidden>
 <section id="all">
@@ -46,6 +46,7 @@ function options(sel,list,all){const was=sel.value;sel.replaceChildren(...(all?[
 async function load(){
   rows=(await api('results')).results.sort((a,b)=>a.date-b.date);
   $('login').hidden=true;$('desk').hidden=$('fresh').hidden=false;$('out').hidden=DEMO;
+  if(!DEMO)api('list').then(r=>{const n=r.works.filter(w=>w.status==='new').length;$('new').textContent=n?` (${n})`:''}).catch(()=>{});
   options($('course'),uniq(rows.map(r=>r.course)).sort());lessons();
 }
 function lessons(){options($('lesson'),uniq(rows.filter(r=>r.course===$('course').value).map(r=>r.lesson)).sort((a,b)=>num(a)-num(b)||a.localeCompare(b)),'Все уроки');draw()}

@@ -14,6 +14,7 @@ input[type=text],input[type=email],input[type=password],textarea,select{width:10
 textarea{line-height:1.6;resize:vertical;display:block}
 .demo{background:#ffe45c;color:#1d1838;padding:8px max(16px,4vw);font-size:15px}
 .head{background:var(--bar);color:#fff;padding:22px max(16px,4vw)}.head p{color:#ddd8f2;margin-top:6px}
+.tabs{display:flex;gap:6px;margin-right:auto}.tabs a{color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:6px;min-height:44px}.tabs a:hover{background:#ffffff1f}.tabs a[aria-current]{background:#fff;color:#2b2250}
 .small{font-size:14px;color:var(--soft)}.err{color:var(--bad);font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .stack{display:grid;gap:16px;align-content:start}
