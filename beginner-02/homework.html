@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 2. One Book, Two Books. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Санды сөзбен жазыңыз, мысалы: екі қалам, <b lang="en">two pens</b>.</p><div id="a"></div>
+<h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div>
+<h2>3. Сөзжұмбақ: көпше түр</h2><p>Барлық сөзді көпше түрде жазыңыз. Суретті бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+<h2>4. Дауыстап айтыңыз</h2><p>Үйіңіздегі бес түрлі затты санап, түсін айтыңыз: <span lang="en">Three cups. They’re white.</span> Сандарды 0-ден 20-ға дейін, содан кейін 20-дан 0-ге дейін айтыңыз.</p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">үш кітап<\/span>", "ok": ["three books", "3 books"], "why": "Саннан кейін <b lang=\"en\">books<\/b>.", "pic": "📕"}, {"q": "<span lang=\"kk\">бес жұмыртқа<\/span>", "ok": ["five eggs", "5 eggs"], "why": "Саннан кейін <b lang=\"en\">eggs<\/b>.", "pic": "🥚"}, {"q": "<span lang=\"kk\">екі қол сағат<\/span>", "ok": ["two watches", "2 watches"], "why": "Сөз <span lang=\"en\">-ch<\/span> болып аяқталады, сондықтан <span lang=\"en\">-es<\/span> жалғанады: <b lang=\"en\">watches<\/b>.", "pic": "⌚"}, {"q": "<span lang=\"kk\">он алма<\/span>", "ok": ["ten apples", "10 apples"], "why": "Саннан кейін <b lang=\"en\">apples<\/b>.", "pic": "🍎"}, {"q": "<span lang=\"kk\">төрт бала<\/span>", "ok": ["four children", "4 children"], "why": "Бұл ерекше сөз, жаттап аламыз: <span lang=\"en\">child<\/span>, <b lang=\"en\">children<\/b>.", "pic": "🧒"}, {"q": "<span lang=\"kk\">екі қара сөмке<\/span>", "ok": ["two black bags", "2 black bags"], "why": "Алдымен сан, содан кейін түс, соңында зат. Түске <span lang=\"en\">-s<\/span> жалғанбайды."}]);
+exercise($('#b'),[{"q": "These are a pens.", "ok": ["These are pens"], "why": "Зат көп болса, артикль қойылмайды."}, {"q": "I have two key.", "ok": ["I have two keys"], "why": "Саннан кейін <b lang=\"en\">keys<\/b>."}, {"q": "This are my books.", "ok": ["These are my books"], "why": "Зат көп: <b lang=\"en\">These<\/b>."}, {"q": "They’re womans.", "ok": ["They’re women", "They are women"], "why": "Бұл ерекше сөз, жаттап аламыз: <span lang=\"en\">woman<\/span>, <b lang=\"en\">women<\/b>."}, {"q": "I have two greens pencils.", "ok": ["I have two green pencils"], "why": "Түске <span lang=\"en\">-s<\/span> жалғанбайды."}]);
+crossword($('#cw'),[{"w": "children", "y": 3, "x": 4, "dn": true, "p": "🧒", "kk": "балалар"}, {"w": "watches", "y": 3, "x": 1, "dn": false, "p": "⌚", "kk": "қол сағаттар"}, {"w": "knives", "y": 10, "x": 3, "dn": false, "p": "🔪", "kk": "пышақтар"}, {"w": "babies", "y": 6, "x": 7, "dn": true, "p": "👶", "kk": "сәбилер"}, {"w": "teeth", "y": 1, "x": 6, "dn": true, "p": "🦷", "kk": "тістер"}, {"w": "women", "y": 3, "x": 1, "dn": true, "p": "👩", "kk": "әйелдер"}, {"w": "feet", "y": 0, "x": 3, "dn": true, "p": "🦶", "kk": "аяқ бастары"}, {"w": "keys", "y": 10, "x": 3, "dn": true, "p": "🔑", "kk": "кілттер"}, {"w": "men", "y": 6, "x": 0, "dn": false, "p": "👨", "kk": "ер адамдар"}, {"w": "boxes", "y": 1, "x": 0, "dn": false, "p": "📦", "kk": "қораптар"}, {"w": "buses", "y": 13, "x": 1, "dn": false, "p": "🚌", "kk": "автобустар"}, {"w": "mice", "y": 11, "x": 0, "dn": false, "p": "🐭", "kk": "тышқандар"}]);
+</script></body></html>

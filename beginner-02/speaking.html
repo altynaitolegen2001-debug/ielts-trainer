@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 2. One Book, Two Books. Speaking: How Many Pens?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Speaking: How Many Pens?</h1>
+<h2>1. Керек сөйлемдер</h2><div class="wrap"><table><tr><td lang="en"><b>What are these?</b></td><td>Бұлар не?</td></tr><tr><td lang="en"><b>They’re pens.</b></td><td>Бұлар қаламдар.</td></tr><tr><td lang="en"><b>How many pens?</b></td><td>Неше қалам?</td></tr><tr><td lang="en"><b>Are these your keys?</b></td><td>Бұл сіздің кілттеріңіз бе?</td></tr><tr><td lang="en"><b>What colour is it?</b></td><td>Ол қандай түсті?</td></tr></table></div>
+<h2>2. Тыңдап, қайталаңыз</h2><p><b lang="en">How many</b> сөзінен кейін зат әрқашан көпше түрде: <span lang="en">How many pens?</span> Әр сөйлемнен кейін дыбысты тоқтатып, қайталаңыз.</p>
+<audio controls preload="none" src="how-many.mp3" aria-label="How many pens? әңгімесі"></audio><div class="dlg" lang="en"><p><b>Tom:</b> What are these?</p><p><b>Anna:</b> They’re pens.</p><p><b>Tom:</b> How many pens?</p><p><b>Anna:</b> Four. Two red pens and two blue pens.</p><p><b>Tom:</b> And what’s this?</p><p><b>Anna:</b> It’s a watch.</p><p><b>Tom:</b> Are these your keys?</p><p><b>Anna:</b> Yes. Thank you, Tom!</p></div>
+<h2>3. Санап айтыңыз</h2><p>Суретке қарап, айтыңыз: <span lang="en">They’re pens. Two pens.</span> Содан кейін суретті басып, өзіңізді тексеріңіз. Дауысыңыз жазылмайды.</p><ul id="c"></ul>
+<h2>4. Не дейсіз?</h2><div id="a"></div>
+<h2>5. Жұппен немесе жалғыз</h2>
+<ul><li><b>Екеу болсаңыз:</b> үстелге бірнеше зат қойып, кезекпен сұраңыз. Содан кейін бір затты жасырып, қайсысы жоқ екенін табыңыз.</li>
+<li><b>Жалғыз болсаңыз:</b> бөлмеңіздегі заттарды санап, түсін айтыңыз: <span lang="en">Six books. Two red books and four blue books.</span></li></ul>
+<div class="task" lang="en"><p>What are these? They’re …</p><p>How many … ? Three.</p><p>What colour is the … ? It’s …</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "<span style=\"font-size:34px;letter-spacing:1px;line-height:1.2;display:inline-block\">✏️✏️✏️<\/span>", "en": "three pencils", "kk": "үш қарындаш", "a": "w-3-pencil.mp3"}, {"p": "<span style=\"font-size:34px;letter-spacing:1px;line-height:1.2;display:inline-block\">🔑🔑<\/span>", "en": "two keys", "kk": "екі кілт", "a": "w-2-key.mp3"}, {"p": "<span style=\"font-size:34px;letter-spacing:1px;line-height:1.2;display:inline-block\">⌚⌚<\/span>", "en": "two watches", "kk": "екі қол сағат", "a": "w-2-watch.mp3"}, {"p": "<span style=\"font-size:26px;letter-spacing:1px;line-height:1.2;display:inline-block\">🥚🥚🥚🥚🥚<\/span>", "en": "five eggs", "kk": "бес жұмыртқа", "a": "w-5-egg.mp3"}, {"p": "<span style=\"font-size:26px;letter-spacing:1px;line-height:1.2;display:inline-block\">📦📦📦📦<\/span>", "en": "four boxes", "kk": "төрт қорап", "a": "w-4-box.mp3"}, {"p": "<span style=\"font-size:34px;letter-spacing:1px;line-height:1.2;display:inline-block\">☂️☂️<\/span>", "en": "two umbrellas", "kk": "екі қолшатыр", "a": "w-2-umbrella.mp3"}, {"p": "<span style=\"font-size:34px;letter-spacing:1px;line-height:1.2;display:inline-block\">📱📱📱<\/span>", "en": "three phones", "kk": "үш телефон", "a": "w-3-phone.mp3"}, {"p": "<span style=\"font-size:26px;letter-spacing:1px;line-height:1.2;display:inline-block\">🍊🍊🍊🍊🍊🍊<\/span>", "en": "six oranges", "kk": "алты апельсин", "a": "w-6-orange.mp3"}],true);
+exercise($('#a'),[{"q": "What are these?", "opts": ["It’s a key.", "They’re keys.", "This is keys."], "k": 1, "why": "<span lang=\"en\">What are these?<\/span> деген сұраққа <b lang=\"en\">They’re …<\/b> деп жауап береміз.", "pic": "🔑🔑🔑"}, {"q": "___ eggs? Six.", "opts": ["What", "How many", "What colour"], "k": 1, "why": "Жауап сан болса, <b lang=\"en\">How many<\/b> деп сұраймыз.", "pic": "🥚"}, {"q": "What colour is the apple?", "opts": ["It’s red.", "It’s an apple.", "They’re two."], "k": 0, "why": "Сұрақ түс туралы.", "pic": "🍎"}, {"q": "How many ___?", "opts": ["box", "a box", "boxes"], "k": 2, "why": "<b lang=\"en\">How many<\/b> сөзінен кейін көпше түр керек.", "pic": "📦📦"}]);
+</script></body></html>

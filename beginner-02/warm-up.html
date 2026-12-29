@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 2. One Book, Two Books. Warm-up: A or An?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Warm-up: A or An?</h1>
+<p>Екінші сабаққа қош келдіңіз! Сабақ соңында сіз:</p>
+<ul><li>8 түсті және 0-ден 20-ға дейінгі сандарды айтасыз;</li><li>заттар көп болса, оларды дұрыс атайсыз: <b lang="en">two books</b>;</li><li>сөмкеңіздегі заттарды санап, түсін айтасыз.</li></ul>
+<h2>1. Есіңізде ме?</h2><p>Затты артиклімен бірге дауыстап айтыңыз: <b lang="en">It’s an apple.</b> Содан кейін суретті басып, өзіңізді тексеріңіз.</p><ul id="c"></ul>
+<h2>2. Жылдам ойын: <span lang="en">a</span> немесе <span lang="en">an</span>?</h2><p>Сегіз сөз. Бір минутта үлгеріп көріңіз!</p><div id="a"></div>
+<h2>3. Танысамыз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🎒", "en": "a bag", "kk": "сөмке", "a": "../beginner-01/w-bag.mp3"}, {"p": "🍎", "en": "an apple", "kk": "алма", "a": "../beginner-01/w-apple.mp3"}, {"p": "🖊️", "en": "a pen", "kk": "қалам", "a": "../beginner-01/w-pen.mp3"}, {"p": "☂️", "en": "an umbrella", "kk": "қолшатыр", "a": "../beginner-01/w-umbrella.mp3"}, {"p": "📱", "en": "a phone", "kk": "телефон", "a": "../beginner-01/w-phone.mp3"}, {"p": "🥚", "en": "an egg", "kk": "жұмыртқа", "a": "../beginner-01/w-egg.mp3"}, {"p": "📕", "en": "a book", "kk": "кітап", "a": "../beginner-01/w-book.mp3"}, {"p": "⌚", "en": "a watch", "kk": "қол сағат", "a": "../beginner-01/w-watch.mp3"}],true);
+exercise($('#a'),[{"q": "___ umbrella", "opts": ["a", "an"], "k": 1, "why": "<b lang=\"en\">umbrella<\/b> сөзі дауысты дыбыстан басталады, сондықтан <b lang=\"en\">an<\/b>.", "pic": "☂️"}, {"q": "___ box", "opts": ["a", "an"], "k": 0, "why": "<b lang=\"en\">box<\/b> сөзі дауыссыз дыбыстан басталады, сондықтан <b lang=\"en\">a<\/b>.", "pic": "📦"}, {"q": "___ egg", "opts": ["a", "an"], "k": 1, "why": "<b lang=\"en\">egg<\/b> сөзі дауысты дыбыстан басталады, сондықтан <b lang=\"en\">an<\/b>.", "pic": "🥚"}, {"q": "___ pencil", "opts": ["a", "an"], "k": 0, "why": "<b lang=\"en\">pencil<\/b> сөзі дауыссыз дыбыстан басталады, сондықтан <b lang=\"en\">a<\/b>.", "pic": "✏️"}, {"q": "___ orange", "opts": ["a", "an"], "k": 1, "why": "<b lang=\"en\">orange<\/b> сөзі дауысты дыбыстан басталады, сондықтан <b lang=\"en\">an<\/b>.", "pic": "🍊"}, {"q": "___ watch", "opts": ["a", "an"], "k": 0, "why": "<b lang=\"en\">watch<\/b> сөзі дауыссыз дыбыстан басталады, сондықтан <b lang=\"en\">a<\/b>.", "pic": "⌚"}, {"q": "___ apple", "opts": ["a", "an"], "k": 1, "why": "<b lang=\"en\">apple<\/b> сөзі дауысты дыбыстан басталады, сондықтан <b lang=\"en\">an<\/b>.", "pic": "🍎"}, {"q": "___ key", "opts": ["a", "an"], "k": 0, "why": "<b lang=\"en\">key<\/b> сөзі дауыссыз дыбыстан басталады, сондықтан <b lang=\"en\">a<\/b>.", "pic": "🔑"}]);
+exercise($('#b'),[{"q": "Hello! What’s your name?", "opts": ["Hi! I’m Dana.", "Goodbye!", "It’s a bag."], "k": 0, "why": "Сұрақ: «Атыңыз кім?» Сондықтан атымызды айтамыз."}, {"q": "What’s this?", "opts": ["My name’s Tom.", "It’s a key.", "Nice to meet you."], "k": 1, "why": "Сұрақ: «Бұл не?» Заттың атын айтамыз.", "pic": "🔑"}]);
+</script></body></html>

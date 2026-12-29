@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 2. One Book, Two Books. Writing: In My Bag</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: In My Bag</h1>
+<h2>1. Үлгіні оқыңыз</h2>
+<div class="essay" lang="en"><p>This is my bag. It’s blue. In my bag I have two books and three pens. The pens are black. I have a phone, too. It’s white.</p></div>
+<h2>2. Байқадыңыз ба?</h2><div id="a"></div>
+<h2>3. Өз сөмкеңіз туралы жазыңыз</h2><p>Кемінде бес сөйлем жазыңыз. Заттардың саны мен түсін айтыңыз.</p>
+<div class="task" lang="en"><p>This is my bag. It’s …</p><p>In my bag I have two … and three …</p><p>The … are …</p><p>I have a / an …, too. It’s …</p></div>
+<textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<h2>4. Өзіңіз тексеріңіз</h2>
+<div><label class="o"><input type="checkbox"><span>Саннан кейін зат көпше түрде: <span lang="en">two books</span>.</span></label><label class="o"><input type="checkbox"><span>Бір заттың алдында <span lang="en">a</span> немесе <span lang="en">an</span> бар.</span></label><label class="o"><input type="checkbox"><span>Бір зат: <span lang="en">It’s</span> немесе <span lang="en">is</span>. Көп зат: <span lang="en">are</span>.</span></label><label class="o"><input type="checkbox"><span>Әр сөйлем бас әріптен басталып, нүктемен аяқталады.</span></label></div>
+<div class="row"><button type="button" id="done">Басқа үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Тағы бір үлгі</h2><div class="essay" lang="en"><p>This is my bag. It’s brown. In my bag I have four pencils and two keys. The pencils are yellow. I have an umbrella, too. It’s red.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Көпше түр мен артикльдерді салыстырыңыз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "The pens ___ blue.", "opts": ["is", "are"], "k": 1, "why": "Қалам көп, сондықтан <b lang=\"en\">are<\/b>.", "pic": "🖊️🖊️🖊️"}, {"q": "The phone ___ white.", "opts": ["is", "are"], "k": 0, "why": "Телефон біреу, сондықтан <b lang=\"en\">is<\/b>.", "pic": "📱"}, {"q": "In my bag I have two ___.", "opts": ["book", "a books", "books"], "k": 2, "why": "Саннан кейін <b lang=\"en\">books<\/b>.", "pic": "🎒"}]);
+writing({key:'beginner-02-write',min:5});
+</script></body></html>

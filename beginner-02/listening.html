@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 2. One Book, Two Books. Listening: What’s in Your Bag?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Listening: What’s in Your Bag?</h1>
+<p>Том сөмкесін ұмытып кетті. Анна оны тауып алып, Томның сөмкесі екенін тексеріп тұр.</p>
+<h2>1. Тыңдамас бұрын</h2><div class="wrap"><table><tr><td lang="en"><b>Is this your bag?</b></td><td>Бұл сіздің сөмкеңіз бе?</td></tr><tr><td lang="en"><b>What’s in your bag?</b></td><td>Сөмкеңізде не бар?</td></tr><tr><td lang="en"><b>Here you are.</b></td><td>Мінеки, алыңыз.</td></tr></table></div>
+<h2>2. Тыңдап, жауап беріңіз</h2><p>Алдымен сұрақтарды оқыңыз. Содан кейін екі рет тыңдаңыз.</p>
+<audio controls preload="none" src="listening.mp3" aria-label="Анна мен Томның әңгімесі"></audio><div id="a"></div>
+<h2>3. Тағы бір рет тыңдап, жазыңыз</h2><p>Томның сөмкесінде нешеу бар? Санды сөзбен немесе цифрмен жазыңыз.</p><div id="b"></div>
+<details><summary>Әңгіменің мәтінін ашу</summary><div class="dlg" style="margin-top:12px" lang="en"><p><b>Anna:</b> Hello, Tom! Is this your bag?</p><p><b>Tom:</b> Yes, it is! It’s a black bag.</p><p><b>Anna:</b> And what’s in your bag?</p><p><b>Tom:</b> Three books and a phone.</p><p><b>Anna:</b> What colour is the phone?</p><p><b>Tom:</b> It’s white.</p><p><b>Anna:</b> How many pens?</p><p><b>Tom:</b> Five pens. And two keys.</p><p><b>Anna:</b> And what are these?</p><p><b>Tom:</b> They’re apples. Two green apples.</p><p><b>Anna:</b> OK, Tom. Here you are.</p><p><b>Tom:</b> Thank you, Anna! Goodbye!</p></div></details>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "The bag is …", "opts": ["brown", "black", "blue"], "k": 1, "why": "Әңгімеде: <i lang=\"en\">It’s a black bag.<\/i>"}, {"q": "In the bag: books and …", "opts": ["a phone", "a watch", "an egg"], "k": 0, "why": "Әңгімеде: <i lang=\"en\">Three books and a phone.<\/i>"}, {"q": "The phone is …", "opts": ["white", "black", "grey"], "k": 0, "why": "Әңгімеде: <i lang=\"en\">It’s white.<\/i>"}, {"q": "The apples are …", "opts": ["red", "yellow", "green"], "k": 2, "why": "Әңгімеде: <i lang=\"en\">Two green apples.<\/i>"}, {"q": "It’s … bag.", "opts": ["Anna’s", "Tom’s"], "k": 1, "why": "Әңгімеде: <i lang=\"en\">Is this your bag?<\/i>"}]);
+exercise($('#b'),[{"q": "___ books", "ok": ["three", "3"], "why": "Әңгімеде: <i lang=\"en\">Three books and a phone.<\/i>", "pic": "📕"}, {"q": "___ pens", "ok": ["five", "5"], "why": "Әңгімеде: <i lang=\"en\">Five pens.<\/i>", "pic": "🖊️"}, {"q": "___ keys", "ok": ["two", "2"], "why": "Әңгімеде: <i lang=\"en\">And two keys.<\/i>", "pic": "🔑"}, {"q": "___ apples", "ok": ["two", "2"], "why": "Әңгімеде: <i lang=\"en\">Two green apples.<\/i>", "pic": "🍏"}]);
+</script></body></html>
