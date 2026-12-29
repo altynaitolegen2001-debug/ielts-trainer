@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 6. How Are You?. Writing: How Am I Today?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: How Am I Today?</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi, Tom! How are you? I’m in Astana. It’s cold today, but I’m happy. My friend Alua is here, too. She isn’t happy. She’s tired and hungry. Are you at home? Is Kate OK? Bye! Dana</p></div>
+<p><b lang="en">today</b>: бүгін. <b lang="en">at home</b>: үйде.</p>
+<h2>2. Байқадыңыз ба?</h2><div id="a"></div>
+<h2>3. Досыңызға хабарлама жазыңыз</h2><p>Қалай екеніңізді айтып, досыңызға екі сұрақ қойыңыз. Кемінде бес сөйлем жазыңыз.</p>
+<div class="task" lang="en"><p>Hi, … ! How are you?</p><p>I’m … today. I’m not …</p><p>My friend … is … He / She isn’t …</p><p>Are you … ? Is … ?</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Сұрақтың соңында сұрақ белгісі тұр.</span></label><label class="o"><input type="checkbox"><span><span lang="en">Isn’t, aren’t</span> сөздерінде апостроф бар.</span></label><label class="o"><input type="checkbox"><span>Аттар, елдер мен қалалар бас әріптен басталады.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi, Aidana! How are you? I’m in Almaty. I’m not sad, but I’m tired today. My friend Sam isn’t tired. He’s happy. Are you hungry? Bye! Timur</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Сұрақта <b lang="en">am, is, are</b> бірінші тұр ма, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Alua is …", "opts": ["cold", "tired", "happy"], "k": 1, "why": "Мәтінде: <span lang=\"en\">She’s tired and hungry.<\/span>"}, {"q": "Досынан сұрағы қайсы?", "opts": ["Are you at home?", "It’s cold today.", "My friend Alua is here, too."], "k": 0, "why": "Сұрақта <b lang=\"en\">am, is, are<\/b> бірінші тұрады."}, {"q": "She ___ happy.", "opts": ["aren’t", "not", "isn’t"], "k": 2, "why": "<span lang=\"en\">She<\/span> сөзімен <b lang=\"en\">isn’t<\/b>."}]);
+writing({key:'beginner-06-write',min:5});
+</script></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 8. Blue Eyes, Black Hair. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div>
+<h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div>
+<h2>3. Сөзжұмбақ: сыртқы түр</h2><p>Сөзді немесе суретті бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+<h2>4. Дауыстап айтыңыз</h2><p>Отбасыңыздан екі адамды сипаттаңыз: <span lang="en">My father is tall. He’s got short dark hair. He hasn’t got a beard.</span></p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Менің көлігім жоқ.<\/span>", "ok": ["I haven’t got a car", "I have not got a car", "I’ve not got a car", "I don’t have a car"], "why": "Болымсыз түр: <b lang=\"en\">haven’t got, hasn’t got<\/b>.", "pic": "🚗"}, {"q": "<span lang=\"kk\">Сенің ағаң бар ма?<\/span>", "ok": ["Have you got a brother", "Do you have a brother"], "why": "Сұрақта <b lang=\"en\">have, has<\/b> бірінші, <b lang=\"en\">got<\/b> адамнан кейін тұрады.", "pic": "👦"}, {"q": "<span lang=\"kk\">Оның көзі көк. (Том)<\/span>", "ok": ["He’s got blue eyes", "He has got blue eyes", "He has blue eyes", "Tom’s got blue eyes", "Tom has got blue eyes", "His eyes are blue", "Tom’s eyes are blue"], "why": "<b lang=\"en\">He, she, it<\/b> және бір адам: <b lang=\"en\">has got<\/b>."}, {"q": "<span lang=\"kk\">Менің анамның шашы ұзын.<\/span>", "ok": ["My mother’s got long hair", "My mother has got long hair", "My mother has long hair", "My mother’s hair is long", "My mum has got long hair", "My mum’s got long hair"], "why": "<b lang=\"en\">Hair<\/b> сөзінің қасында артикль жоқ, соңына <span lang=\"en\">-s<\/span> жалғанбайды."}]);
+exercise($('#b'),[{"q": "She’s got a curly hair.", "ok": ["She’s got curly hair", "She has got curly hair"], "why": "<b lang=\"en\">Hair<\/b> сөзінің қасында артикль жоқ, соңына <span lang=\"en\">-s<\/span> жалғанбайды."}, {"q": "Has you got a phone?", "ok": ["Have you got a phone"], "why": "<b lang=\"en\">I, you, we, they<\/b> және бірнеше адам: <b lang=\"en\">have got<\/b>."}, {"q": "He’s got tall.", "ok": ["He’s tall", "He is tall"], "why": "<b lang=\"en\">Tall<\/b> сын есім, сондықтан <b lang=\"en\">is<\/b> керек."}, {"q": "They hasn’t got a dog.", "ok": ["They haven’t got a dog", "They have not got a dog"], "why": "<b lang=\"en\">I, you, we, they<\/b> және бірнеше адам: <b lang=\"en\">have got<\/b>."}]);
+crossword($('#cw'),[{"w": "glasses", "y": 0, "x": 3, "dn": true, "p": "👓", "kk": "көзілдірік"}, {"w": "beard", "y": 2, "x": 1, "dn": false, "p": "🧔", "kk": "сақал"}, {"w": "short", "y": 6, "x": 3, "dn": false, "p": "", "kk": "қысқа"}, {"w": "fair", "y": 3, "x": 6, "dn": true, "p": "", "kk": "ақшыл сары"}, {"w": "tall", "y": 4, "x": 5, "dn": false, "p": "", "kk": "бойы ұзын"}, {"w": "eyes", "y": 4, "x": 0, "dn": false, "p": "👀", "kk": "көз"}, {"w": "hair", "y": 6, "x": 4, "dn": true, "p": "💇", "kk": "шаш"}, {"w": "long", "y": 0, "x": 0, "dn": false, "p": "", "kk": "ұзын (шаш)"}, {"w": "curly", "y": 1, "x": 8, "dn": true, "p": "", "kk": "бұйра"}, {"w": "dark", "y": 9, "x": 2, "dn": false, "p": "", "kk": "қара, күңгірт"}]);
+</script></body></html>

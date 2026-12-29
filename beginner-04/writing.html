@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 4. My, Your, His, Her. Writing: My Friends and Their Things</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: My Friends and Their Things</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>This is my friend Timur. He’s a student. His bag is black and his phone is white. This is my friend Asel. Her car is red. Our teacher is Anna. We’re good friends!</p></div>
+<h2>2. Байқадыңыз ба?</h2><div id="a"></div>
+<h2>3. Өз достарыңыз туралы жазыңыз</h2><p>Екі досыңыз және олардың заттары туралы кемінде бес сөйлем жазыңыз.</p>
+<div class="task" lang="en"><p>This is my friend … He’s a … / She’s a …</p><p>His … is … / Her … is …</p><p>Our teacher is …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Ер адамның заты: <span lang="en">his</span>. Әйел адамның заты: <span lang="en">her</span>.</span></label><label class="o"><input type="checkbox"><span><span lang="en">My, his, her</span> сөздерінің қасында артикль жоқ.</span></label><label class="o"><input type="checkbox"><span>Адам аттары бас әріптен басталады.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>This is my friend Alua. She’s an artist. Her hat is yellow. This is my friend Sam. He’s a cook. His shoes are white. Their dog is big!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">His</b> мен <b lang="en">her</b> иесіне сай ма, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Timur: ___ bag is black.", "opts": ["Her", "He", "His"], "k": 2, "why": "Иесі ер адам: <b lang=\"en\">his<\/b>."}, {"q": "Asel: ___ car is red.", "opts": ["Her", "She", "His"], "k": 0, "why": "Иесі әйел адам: <b lang=\"en\">her<\/b>."}, {"q": "His shoes ___ white.", "opts": ["is", "are"], "k": 1, "why": "<b lang=\"en\">Shoes<\/b> көпше түр, сондықтан <b lang=\"en\">are<\/b>.", "pic": "👟"}]);
+writing({key:'beginner-04-write',min:5});
+</script></body></html>

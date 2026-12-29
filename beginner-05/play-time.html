@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 5. Hello, World!. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Сегіз елдің атын және екі ұлтты жазыңыз. Әріп санына қараңыз. Туды бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "kazakhstan", "y": 4, "x": 6, "dn": true, "p": "🇰🇿", "kk": "Қазақстан"}, {"w": "american", "y": 5, "x": 0, "dn": false, "p": "🇺🇸", "kk": "америкалық"}, {"w": "germany", "y": 12, "x": 2, "dn": false, "p": "🇩🇪", "kk": "Германия"}, {"w": "british", "y": 9, "x": 0, "dn": false, "p": "🇬🇧", "kk": "британдық"}, {"w": "russia", "y": 0, "x": 0, "dn": true, "p": "🇷🇺", "kk": "Ресей"}, {"w": "turkey", "y": 1, "x": 2, "dn": true, "p": "🇹🇷", "kk": "Түркия"}, {"w": "korea", "y": 7, "x": 1, "dn": true, "p": "🇰🇷", "kk": "Корея"}, {"w": "japan", "y": 7, "x": 3, "dn": false, "p": "🇯🇵", "kk": "Жапония"}, {"w": "china", "y": 3, "x": 4, "dn": true, "p": "🇨🇳", "kk": "Қытай"}, {"w": "italy", "y": 8, "x": 8, "dn": true, "p": "🇮🇹", "kk": "Италия"}]);
+</script></body></html>

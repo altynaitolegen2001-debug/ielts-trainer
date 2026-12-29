@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 8. Blue Eyes, Black Hair. Listening: At the Airport</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Listening: At the Airport</h1>
+<p>Дана әуежайда Томның досы Кейтті күтіп тұр. Ол Кейтті бұрын көрмеген.</p>
+<h2>1. Тыңдамас бұрын</h2><div class="wrap"><table><tr><td lang="en"><b>at the airport</b></td><td>әуежайда</td></tr><tr><td lang="en"><b>with a friend</b></td><td>досымен бірге</td></tr><tr><td lang="en"><b>I see her!</b></td><td>Мен оны көріп тұрмын!</td></tr></table></div>
+<h2>2. Кейт қандай?</h2><p>Алдымен сұрақтарды оқыңыз. Содан кейін екі рет тыңдаңыз.</p><audio controls preload="none" src="listening.mp3" aria-label="Дана мен Томның әңгімесі"></audio><div id="a"></div>
+<h2>3. Тағы бір рет тыңдап, жазыңыз</h2><div id="b"></div><details><summary>Әңгіменің мәтінін ашу</summary><div class="dlg" lang="en" style="margin-top:12px"><p><b>Tom:</b> Hi, Dana! Where are you?</p><p><b>Dana:</b> Hello! I’m at the airport. Where is Kate? What does she look like?</p><p><b>Tom:</b> She’s tall. She’s got short brown hair.</p><p><b>Dana:</b> Has she got glasses?</p><p><b>Tom:</b> Yes, she has. And she has got a red bag.</p><p><b>Dana:</b> OK. Is she with a friend?</p><p><b>Tom:</b> No, she isn’t. But she has got a small dog!</p><p><b>Dana:</b> A dog? Oh, I see her!</p></div></details>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Kate’s hair is …", "opts": ["fair", "long", "short"], "k": 2, "why": "Әңгімеде: <i lang=\"en\">She’s got short brown hair.<\/i>"}, {"q": "Kate has got …", "opts": ["glasses", "a black bag", "a hat"], "k": 0, "why": "Әңгімеде: <i lang=\"en\">Has she got glasses?<\/i>"}, {"q": "Is Kate tall?", "opts": ["Yes, she is.", "No, she isn’t.", "Yes, she has."], "k": 0, "why": "Әңгімеде: <i lang=\"en\">She’s tall.<\/i>"}, {"q": "Kate is with …", "opts": ["a dog", "her sister", "a friend"], "k": 0, "why": "Әңгімеде: <i lang=\"en\">But she has got a small dog!<\/i>"}]);
+exercise($('#b'),[{"q": "She’s got short ___ hair.", "ok": ["brown"], "why": "Әңгімеде: <i lang=\"en\">She’s got short brown hair.<\/i>"}, {"q": "She has got a ___ bag.", "ok": ["red"], "why": "Әңгімеде: <i lang=\"en\">And she has got a red bag.<\/i>"}, {"q": "Dana is at the ___ .", "ok": ["airport"], "why": "Әңгімеде: <i lang=\"en\">I’m at the airport.<\/i>"}]);
+</script></body></html>

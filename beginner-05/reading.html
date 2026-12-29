@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 5. Hello, World!. Reading: Our Online Class</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: Our Online Class</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>our online English class</b></td><td>біздің онлайн ағылшын сабағымыз, тобымыз</td></tr><tr><td lang="en"><b>a country, countries</b></td><td>ел, елдер</td></tr><tr><td lang="en"><b>but</b></td><td>бірақ</td></tr><tr><td lang="en"><b>one class</b></td><td>бір топ</td></tr></table></div>
+<h2>2. Оқыңыз</h2><p>Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p><div class="essay" lang="en"><p>Hello! I’m Dana. I’m from Kazakhstan. This is our online English class. Our teacher is Kate. She’s from London. She’s British. Ken is from Japan. He’s a cook. Sofia and Marco are from Italy. They’re students. We’re from four countries, but we’re one class!</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio>
+<h2>3. <span lang="en">True</span> немесе <span lang="en">False</span>?</h2><p><b lang="en">True</b> дұрыс, <b lang="en">False</b> бұрыс.</p><div id="a"></div>
+<h2>4. Кім қайдан?</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Dana is from Kazakhstan.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">I’m from Kazakhstan.<\/i>"}, {"q": "Kate is American.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">She’s British.<\/i>"}, {"q": "Ken is a teacher.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">He’s a cook.<\/i>"}, {"q": "Sofia and Marco are students.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">They’re students.<\/i>"}, {"q": "They’re from three countries.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">We’re from four countries<\/i>"}]);
+exercise($('#b'),[{"q": "Ken is …", "opts": ["Chinese", "Japanese", "Korean"], "k": 1, "why": "Мәтінде: <i lang=\"en\">Ken is from Japan.<\/i>", "pic": "👨‍🍳"}, {"q": "Kate is from …", "opts": ["Germany", "the UK", "the USA"], "k": 1, "why": "Мәтінде: <i lang=\"en\">She’s from London. She’s British.<\/i>", "pic": "👩‍🏫"}, {"q": "Sofia and Marco are …", "opts": ["Turkish", "British", "Italian"], "k": 2, "why": "Мәтінде: <i lang=\"en\">Sofia and Marco are from Italy.<\/i>", "pic": "👩‍🎓👨‍🎓"}, {"q": "Dana is …", "opts": ["Turkish", "Kazakh", "Russian"], "k": 1, "why": "Мәтінде: <i lang=\"en\">I’m from Kazakhstan.<\/i>", "pic": "👩"}]);
+</script></body></html>

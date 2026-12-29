@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 5. Hello, World!. Vocabulary: Countries and Nationalities</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Countries and Nationalities</h1>
+<h2>1. Елдер: тыңдап, қайталаңыз</h2><ul id="c"></ul>
+<p>Көп елдің алдында артикль жоқ: <b lang="en">Kazakhstan, Japan</b>. Екі елде бар: <b lang="en">the UK, the USA</b>.</p>
+<h2>2. Ұлттар және азаматтар: тыңдап, қайталаңыз</h2><p>Әр сөзді <b lang="en">I’m …</b> сөйлемінің ішінде естисіз.</p><ul id="n"></ul>
+<p>Ел мен ұлттың аты ағылшынша әрқашан <b>бас әріптен</b> басталады: <b lang="en">Kazakh</b>. <span class="x">✗ <span lang="en">kazakh</span></span></p>
+<h2>3. Қай елді естідіңіз?</h2><div id="a"></div>
+<h2>4. Қай елдің туы?</h2><p>Ту көрінбесе, жақшадағы елдің атына қараңыз.</p><div id="d"></div>
+<h2>5. Ел және ұлт</h2><div id="m"></div>
+<h2>6. Тыңдап, жазыңыз</h2><p>Елдің атын жазыңыз.</p><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🇰🇿", "en": "Kazakhstan", "kk": "Қазақстан", "a": "w-kazakhstan.mp3"}, {"p": "🇷🇺", "en": "Russia", "kk": "Ресей", "a": "w-russia.mp3"}, {"p": "🇹🇷", "en": "Turkey", "kk": "Түркия", "a": "w-turkey.mp3"}, {"p": "🇨🇳", "en": "China", "kk": "Қытай", "a": "w-china.mp3"}, {"p": "🇯🇵", "en": "Japan", "kk": "Жапония", "a": "w-japan.mp3"}, {"p": "🇰🇷", "en": "Korea", "kk": "Корея", "a": "w-korea.mp3"}, {"p": "🇮🇹", "en": "Italy", "kk": "Италия", "a": "w-italy.mp3"}, {"p": "🇩🇪", "en": "Germany", "kk": "Германия", "a": "w-germany.mp3"}, {"p": "🇬🇧", "en": "the UK", "kk": "Ұлыбритания", "a": "w-uk.mp3"}, {"p": "🇺🇸", "en": "the USA", "kk": "АҚШ", "a": "w-usa.mp3"}]);
+cards($('#n'),[{"p": "🇰🇿", "en": "Kazakh", "kk": "қазақ, қазақстандық", "a": "w-kazakh.mp3"}, {"p": "🇷🇺", "en": "Russian", "kk": "орыс, ресейлік", "a": "w-russian.mp3"}, {"p": "🇹🇷", "en": "Turkish", "kk": "түрік", "a": "w-turkish.mp3"}, {"p": "🇨🇳", "en": "Chinese", "kk": "қытай", "a": "w-chinese.mp3"}, {"p": "🇯🇵", "en": "Japanese", "kk": "жапон", "a": "w-japanese.mp3"}, {"p": "🇰🇷", "en": "Korean", "kk": "кәріс", "a": "w-korean.mp3"}, {"p": "🇮🇹", "en": "Italian", "kk": "итальян", "a": "w-italian.mp3"}, {"p": "🇩🇪", "en": "German", "kk": "неміс", "a": "w-german.mp3"}, {"p": "🇬🇧", "en": "British", "kk": "британдық", "a": "w-british.mp3"}, {"p": "🇺🇸", "en": "American", "kk": "америкалық", "a": "w-american.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["Germany", "Turkey", "Italy"], "k": 2, "why": "Италия: <b lang=\"en\">Italy<\/b>.", "a": "w-italy.mp3"}, {"q": "", "opts": ["Korea", "Japan", "China"], "k": 2, "why": "Қытай: <b lang=\"en\">China<\/b>.", "a": "w-china.mp3"}, {"q": "", "opts": ["Germany", "Russia", "Japan"], "k": 0, "why": "Германия: <b lang=\"en\">Germany<\/b>.", "a": "w-germany.mp3"}, {"q": "", "opts": ["Russia", "Korea", "China"], "k": 1, "why": "Корея: <b lang=\"en\">Korea<\/b>.", "a": "w-korea.mp3"}, {"q": "", "opts": ["Turkey", "the UK", "the USA"], "k": 1, "why": "Ұлыбритания: <b lang=\"en\">the UK<\/b>.", "a": "w-uk.mp3"}]);
+exercise($('#d'),[{"q": "(Қазақстан)", "opts": ["Kazakhstan", "Turkey", "Russia"], "k": 0, "why": "Қазақстан: <b lang=\"en\">Kazakhstan<\/b>.", "pic": "🇰🇿"}, {"q": "(Жапония)", "opts": ["Korea", "Japan", "China"], "k": 1, "why": "Жапония: <b lang=\"en\">Japan<\/b>.", "pic": "🇯🇵"}, {"q": "(АҚШ)", "opts": ["Germany", "the UK", "the USA"], "k": 2, "why": "АҚШ: <b lang=\"en\">the USA<\/b>.", "pic": "🇺🇸"}, {"q": "(Түркия)", "opts": ["China", "Turkey", "Italy"], "k": 1, "why": "Түркия: <b lang=\"en\">Turkey<\/b>.", "pic": "🇹🇷"}]);
+exercise($('#m'),[{"q": "Kazakhstan: She’s …", "opts": ["Russian", "Korean", "Kazakh"], "k": 2, "why": "Қазақстан: <span lang=\"en\">Kazakhstan<\/span>, <b lang=\"en\">Kazakh<\/b>.", "pic": "🇰🇿"}, {"q": "the UK: She’s …", "opts": ["German", "British", "American"], "k": 1, "why": "Ұлыбритания: <span lang=\"en\">the UK<\/span>, <b lang=\"en\">British<\/b>.", "pic": "🇬🇧"}, {"q": "Japan: She’s …", "opts": ["Japanese", "Korean", "Chinese"], "k": 0, "why": "Жапония: <span lang=\"en\">Japan<\/span>, <b lang=\"en\">Japanese<\/b>.", "pic": "🇯🇵"}, {"q": "Italy: She’s …", "opts": ["Turkish", "British", "Italian"], "k": 2, "why": "Италия: <span lang=\"en\">Italy<\/span>, <b lang=\"en\">Italian<\/b>.", "pic": "🇮🇹"}, {"q": "China: She’s …", "opts": ["Russian", "Chinese", "Japanese"], "k": 1, "why": "Қытай: <span lang=\"en\">China<\/span>, <b lang=\"en\">Chinese<\/b>.", "pic": "🇨🇳"}]);
+exercise($('#b'),[{"q": "", "ok": ["Japan"], "why": "Жапония: <b lang=\"en\">Japan<\/b>.", "a": "w-japan.mp3"}, {"q": "", "ok": ["Kazakhstan"], "why": "Қазақстан: <b lang=\"en\">Kazakhstan<\/b>.", "a": "w-kazakhstan.mp3"}, {"q": "", "ok": ["Russia"], "why": "Ресей: <b lang=\"en\">Russia<\/b>.", "a": "w-russia.mp3"}, {"q": "", "ok": ["Turkey"], "why": "Түркия: <b lang=\"en\">Turkey<\/b>.", "a": "w-turkey.mp3"}]);
+</script></body></html>

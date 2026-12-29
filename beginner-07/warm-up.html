@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 7. My Family. Warm-up: Not and Questions</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Warm-up: Not and Questions</h1>
+<p>7-сабаққа қош келдіңіз! Сабақ соңында сіз:</p><ul><li>отбасы мүшелерін ағылшынша атайсыз;</li><li><b lang="en">have got, has got</b> арқылы не бар екенін айтасыз;</li><li>фотодан отбасыңызды таныстырасыз.</li></ul>
+<h2>1. Есіңізде ме? Сұрақ пен жауап</h2><div id="a"></div>
+<h2>2. Кімнің заты?</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Are you tired?", "opts": ["No, I amn’t.", "Yes, I’m.", "No, I’m not."], "k": 2, "why": "Қысқа жауап: <b lang=\"en\">Yes, I am.<\/b> немесе <b lang=\"en\">No, I’m not.<\/b>", "pic": "😴"}, {"q": "How old is he?", "opts": ["He has 19.", "He’s fine.", "He’s 19."], "k": 2, "why": "Жасты <b lang=\"en\">is<\/b> арқылы айтамыз."}, {"q": "She is here. (емес)", "ok": ["She isn’t here", "She is not here", "She’s not here"], "why": "Болымсыз түр: <b lang=\"en\">isn’t<\/b>."}]);
+exercise($('#b'),[{"q": "Марат + көлік", "opts": ["Marat’s car", "Marat car", "car Marat’s"], "k": 0, "why": "Иесінің атына <b lang=\"en\">’s<\/b> қосылады.", "pic": "🚗"}, {"q": "Anna and ___ dog", "opts": ["its", "her", "his"], "k": 1, "why": "Иесі әйел адам: <b lang=\"en\">her<\/b>.", "pic": "👩🐕"}, {"q": "Dana and I and ___ house", "opts": ["our", "my", "their"], "k": 0, "why": "Менің және тағы біреудің: <b lang=\"en\">our<\/b>.", "pic": "🏠"}]);
+</script></body></html>

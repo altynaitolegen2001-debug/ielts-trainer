@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 4. My, Your, His, Her. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Екі немесе үш сөз жазыңыз. Мысалы: менің кітабым, <b lang="en">my book</b>.</p><div id="a"></div>
+<h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div>
+<h2>3. Сөзжұмбақ: жеке заттар</h2><p>Артикльсіз жазыңыз. Суретті бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+<h2>4. Дауыстап айтыңыз</h2><p>Үйдегі бес зат туралы кімдікі екенін айтыңыз: <span lang="en">This is my mother’s bag. These are my shoes.</span></p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">менің ноутбугым<\/span>", "ok": ["my laptop"], "why": "<b lang=\"en\">I<\/b> есімдігінің иелік түрі: <b lang=\"en\">my<\/b>.", "pic": "💻"}, {"q": "<span lang=\"kk\">оның көлігі (Анна)<\/span>", "ok": ["her car"], "why": "Иесі әйел адам: <b lang=\"en\">her<\/b>.", "pic": "👩🚗"}, {"q": "<span lang=\"kk\">оның пальтосы (Том)<\/span>", "ok": ["his coat"], "why": "Иесі ер адам: <b lang=\"en\">his<\/b>.", "pic": "👨🧥"}, {"q": "<span lang=\"kk\">біздің мұғаліміміз<\/span>", "ok": ["our teacher"], "why": "Менің және тағы біреудің: <b lang=\"en\">our<\/b>.", "pic": "👩‍🏫"}, {"q": "<span lang=\"kk\">олардың заттары: қалпақтар<\/span>", "ok": ["their hats"], "why": "Иесі бірнеше адам: <b lang=\"en\">their<\/b>.", "pic": "👒👒"}, {"q": "<span lang=\"kk\">Дананың сақинасы<\/span>", "ok": ["Dana’s ring"], "why": "Иесінің атына <b lang=\"en\">’s<\/b> қосылады.", "pic": "💍"}]);
+exercise($('#b'),[{"q": "This is he phone.", "ok": ["This is his phone"], "why": "<b lang=\"en\">he<\/b> есімдігінің иелік түрі: <b lang=\"en\">his<\/b>."}, {"q": "It’s a my camera.", "ok": ["It’s my camera", "It is my camera"], "why": "<b lang=\"en\">My<\/b> сөзінің қасында артикль жоқ."}, {"q": "They’re Tom shoes.", "ok": ["They’re Tom’s shoes", "They are Tom’s shoes"], "why": "Иесінің атына <b lang=\"en\">’s<\/b> қосылады."}, {"q": "Anna is a teacher. His bag is red.", "ok": ["Anna is a teacher. Her bag is red", "Her bag is red"], "why": "Иесі әйел адам: <b lang=\"en\">her<\/b>."}]);
+crossword($('#cw'),[{"w": "notebook", "y": 1, "x": 7, "dn": true, "p": "📓", "kk": "дәптер"}, {"w": "glasses", "y": 4, "x": 2, "dn": false, "p": "👓", "kk": "көзілдірік"}, {"w": "laptop", "y": 7, "x": 3, "dn": false, "p": "💻", "kk": "ноутбук"}, {"w": "camera", "y": 6, "x": 4, "dn": true, "p": "📷", "kk": "фотоаппарат"}, {"w": "wallet", "y": 9, "x": 0, "dn": false, "p": "👛", "kk": "әмиян"}, {"w": "shoes", "y": 0, "x": 5, "dn": true, "p": "👟", "kk": "аяқ киім"}, {"w": "ring", "y": 1, "x": 2, "dn": true, "p": "💍", "kk": "сақина"}, {"w": "card", "y": 8, "x": 1, "dn": true, "p": "💳", "kk": "карта"}, {"w": "hat", "y": 11, "x": 3, "dn": false, "p": "👒", "kk": "қалпақ"}, {"w": "car", "y": 1, "x": 0, "dn": false, "p": "🚗", "kk": "көлік"}, {"w": "coat", "y": 1, "x": 0, "dn": true, "p": "🧥", "kk": "пальто"}]);
+</script></body></html>

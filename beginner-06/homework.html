@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 6. How Are You?. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Өзіңіз туралы жауап беріңіз</h2><p>Сұрақтарға дауыстап толық жауап беріңіз.</p><div class="task" lang="en"><p>How are you today?</p><p>Where are you from?</p><p>How old are you?</p><p>Are you a student?</p><p>Is your phone new?</p></div>
+<h2>2. Қазақшадан ағылшыншаға</h2><div id="a"></div>
+<h2>3. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div>
+<h2>4. Сөзжұмбақ: қандай?</h2><p>Суретті бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Менің қарным ашқан жоқ.<\/span>", "ok": ["I’m not hungry", "I am not hungry"], "why": "Болымсыз түрде <b lang=\"en\">not<\/b> етістіктен кейін тұрады.", "pic": "😋"}, {"q": "<span lang=\"kk\">Ол шаршаған ба? (Том)<\/span>", "ok": ["Is he tired", "Is Tom tired"], "why": "Сұрақта <b lang=\"en\">am, is, are<\/b> бірінші тұрады.", "pic": "👨"}, {"q": "<span lang=\"kk\">Олар дәрігер емес.<\/span>", "ok": ["They aren’t doctors", "They are not doctors", "They’re not doctors", "They’re not doctors"], "why": "Болымсыз түрде <b lang=\"en\">not<\/b> етістіктен кейін тұрады.", "pic": "👨‍⚕️👩‍⚕️"}, {"q": "<span lang=\"kk\">Сіз қайдансыз?<\/span>", "ok": ["Where are you from"], "why": "<b lang=\"en\">Where … from?<\/b>"}, {"q": "<span lang=\"kk\">Мен 25 жастамын.<\/span>", "ok": ["I’m 25", "I am 25", "I’m twenty-five", "I am twenty-five", "I’m 25 years old", "I am 25 years old"], "why": "Жасты <b lang=\"en\">am, is, are<\/b> арқылы айтамыз: <b lang=\"en\">I’m 20.<\/b>"}]);
+exercise($('#b'),[{"q": "You are sad?", "ok": ["Are you sad"], "why": "Сұрақта <b lang=\"en\">am, is, are<\/b> бірінші тұрады."}, {"q": "I amn’t cold.", "ok": ["I’m not cold", "I am not cold"], "why": "Дұрысы: <b lang=\"en\">I’m not<\/b>."}, {"q": "She have 19.", "ok": ["She’s 19", "She is 19", "She’s nineteen", "She is nineteen"], "why": "Жасты <b lang=\"en\">am, is, are<\/b> арқылы айтамыз: <b lang=\"en\">I’m 20.<\/b>"}, {"q": "They isn’t angry.", "ok": ["They aren’t angry", "They are not angry", "They’re not angry", "They’re not angry"], "why": "<b lang=\"en\">You, we, they<\/b> және бірнеше адам не зат: <b lang=\"en\">are<\/b>."}]);
+crossword($('#cw'),[{"w": "beautiful", "y": 2, "x": 0, "dn": true, "p": "🌹", "kk": "әдемі"}, {"w": "thirsty", "y": 6, "x": 0, "dn": false, "p": "🥤", "kk": "шөлдеген"}, {"w": "hungry", "y": 1, "x": 6, "dn": true, "p": "😋", "kk": "қарны ашқан"}, {"w": "angry", "y": 4, "x": 0, "dn": false, "p": "😠", "kk": "ашулы"}, {"w": "smart", "y": 6, "x": 4, "dn": true, "p": "🧠", "kk": "ақылды"}, {"w": "happy", "y": 0, "x": 4, "dn": true, "p": "😊", "kk": "бақытты"}, {"w": "tired", "y": 10, "x": 4, "dn": false, "p": "😴", "kk": "шаршаған"}, {"w": "cold", "y": 7, "x": 8, "dn": true, "p": "🥶", "kk": "тоңған"}, {"w": "hot", "y": 1, "x": 6, "dn": false, "p": "🥵", "kk": "ыстықтаған"}, {"w": "sad", "y": 8, "x": 3, "dn": false, "p": "😢", "kk": "көңілсіз"}]);
+</script></body></html>

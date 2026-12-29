@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 4. My, Your, His, Her. Vocabulary: My Things</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: My Things</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Суретті басыңыз. Әр сөзді екі рет естисіз.</p><ul id="c"></ul>
+<p><b lang="en">Glasses, headphones, shoes</b> сөздері көпше түрде айтылады, сондықтан артикль жоқ: <span lang="en">These are my glasses.</span></p>
+<h2>2. Қай сөзді естідіңіз?</h2><div id="a"></div>
+<h2>3. Суретте не бар?</h2><div id="d"></div>
+<h2>4. Тыңдап, жазыңыз</h2><p>Бір заттың алдына артикль қойыңыз, мысалы: <b lang="en">a ring</b>.</p><div id="b"></div>
+<h2>5. Телефон нөмірі</h2><p>Нөмірді бір-бір цифрдан айтамыз. Нөл көбіне <b lang="en">oh</b> деп оқылады.</p>
+<div class="wrap"><table><tr><td lang="en"><b>What’s your phone number?</b></td><td>Телефон нөміріңіз қандай?</td></tr><tr><td lang="en"><b>It’s 555 0142.</b></td><td>five five five, oh one four two</td></tr></table></div>
+<p>Тыңдап, нөмірді цифрмен жазыңыз. Екі рет айтылады.</p><div id="n"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "👛", "en": "a wallet", "kk": "әмиян", "a": "w-wallet.mp3"}, {"p": "💻", "en": "a laptop", "kk": "ноутбук", "a": "w-laptop.mp3"}, {"p": "📷", "en": "a camera", "kk": "фотоаппарат", "a": "w-camera.mp3"}, {"p": "💳", "en": "a card", "kk": "карта", "a": "w-card.mp3"}, {"p": "👒", "en": "a hat", "kk": "қалпақ", "a": "w-hat.mp3"}, {"p": "🧥", "en": "a coat", "kk": "пальто", "a": "w-coat.mp3"}, {"p": "💍", "en": "a ring", "kk": "сақина", "a": "w-ring.mp3"}, {"p": "📓", "en": "a notebook", "kk": "дәптер", "a": "w-notebook.mp3"}, {"p": "🚗", "en": "a car", "kk": "көлік", "a": "w-car.mp3"}, {"p": "👓", "en": "glasses", "kk": "көзілдірік", "a": "w-glasses.mp3"}, {"p": "🎧", "en": "headphones", "kk": "құлаққап", "a": "w-headphones.mp3"}, {"p": "👟", "en": "shoes", "kk": "аяқ киім", "a": "w-shoes.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["a camera", "a car", "a card"], "k": 2, "why": "Карта: <b lang=\"en\">a card<\/b>.", "a": "w-card.mp3"}, {"q": "", "opts": ["a coat", "a hat", "a card"], "k": 0, "why": "Пальто: <b lang=\"en\">a coat<\/b>.", "a": "w-coat.mp3"}, {"q": "", "opts": ["glasses", "headphones", "shoes"], "k": 2, "why": "Аяқ киім: <b lang=\"en\">shoes<\/b>.", "a": "w-shoes.mp3"}, {"q": "", "opts": ["a laptop", "a notebook", "a ring"], "k": 2, "why": "Сақина: <b lang=\"en\">a ring<\/b>.", "a": "w-ring.mp3"}, {"q": "", "opts": ["a coat", "a card", "a car"], "k": 2, "why": "Көлік: <b lang=\"en\">a car<\/b>.", "a": "w-car.mp3"}]);
+exercise($('#d'),[{"q": "", "opts": ["a wallet", "a ring", "a notebook"], "k": 0, "why": "Әмиян: <b lang=\"en\">a wallet<\/b>.", "pic": "👛"}, {"q": "", "opts": ["headphones", "shoes", "glasses"], "k": 2, "why": "Көзілдірік: <b lang=\"en\">glasses<\/b>.", "pic": "👓"}, {"q": "", "opts": ["a camera", "a laptop", "a wallet"], "k": 1, "why": "Ноутбук: <b lang=\"en\">a laptop<\/b>.", "pic": "💻"}, {"q": "", "opts": ["shoes", "headphones", "glasses"], "k": 1, "why": "Құлаққап: <b lang=\"en\">headphones<\/b>.", "pic": "🎧"}, {"q": "", "opts": ["a laptop", "a camera", "a car"], "k": 1, "why": "Фотоаппарат: <b lang=\"en\">a camera<\/b>.", "pic": "📷"}]);
+exercise($('#b'),[{"q": "", "ok": ["a hat"], "why": "Қалпақ.", "pic": "👒", "a": "w-hat.mp3"}, {"q": "", "ok": ["a notebook"], "why": "Дәптер.", "pic": "📓", "a": "w-notebook.mp3"}, {"q": "", "ok": ["a wallet"], "why": "Әмиян.", "pic": "👛", "a": "w-wallet.mp3"}, {"q": "", "ok": ["glasses"], "why": "Көзілдірік.", "pic": "👓", "a": "w-glasses.mp3"}, {"q": "", "ok": ["a car"], "why": "Көлік.", "pic": "🚗", "a": "w-car.mp3"}]);
+exercise($('#n'),[{"q": "", "ok": ["555 0142", "5550142", "555-0142"], "why": "<span lang=\"en\">five five five, oh one four two<\/span>", "a": "w-phone1.mp3"}, {"q": "", "ok": ["555 0168", "5550168", "555-0168"], "why": "<span lang=\"en\">five five five, oh one six eight<\/span>", "a": "w-phone2.mp3"}, {"q": "", "ok": ["555 0139", "5550139", "555-0139"], "why": "<span lang=\"en\">five five five, oh one three nine<\/span>", "a": "w-phone3.mp3"}]);
+</script></body></html>

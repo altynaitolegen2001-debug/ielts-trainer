@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 6. How Are You?. Vocabulary: Feelings and Numbers</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Feelings and Numbers</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul>
+<p>Бұл сөздер <b lang="en">am, is, are</b> сөздерінен кейін тұрады, артикль керек емес: <b lang="en">I’m tired. She’s smart.</b> <span class="x">✗ <span lang="en">I’m a tired.</span></span></p>
+<h2>2. Қай сөзді естідіңіз?</h2><div id="a"></div>
+<h2>3. Адам қандай күйде?</h2><div id="d"></div>
+<h2>4. 20-дан 100-ге дейін</h2>
+<div class="wrap"><table><tr><td lang="en"><b>20</b></td><td>twenty</td></tr><tr><td lang="en"><b>30</b></td><td>thirty</td></tr><tr><td lang="en"><b>40</b></td><td>forty</td></tr><tr><td lang="en"><b>50</b></td><td>fifty</td></tr><tr><td lang="en"><b>60</b></td><td>sixty</td></tr><tr><td lang="en"><b>70</b></td><td>seventy</td></tr><tr><td lang="en"><b>80</b></td><td>eighty</td></tr><tr><td lang="en"><b>90</b></td><td>ninety</td></tr><tr><td lang="en"><b>100</b></td><td>a hundred</td></tr></table></div>
+<p>Ондық пен бірліктің арасына сызықша қоямыз: 21 <b lang="en">twenty-one</b>, 34 <b lang="en">thirty-four</b>.</p>
+<h2>5. <span lang="en">-teen</span> бе, <span lang="en">-ty</span> ме?</h2><p><b lang="en">Thirteen</b> сөзінде екпін соңында, <b lang="en">thirty</b> сөзінде басында. Басып, салыстырыңыз.</p><ul id="n"></ul>
+<p>Тыңдап, дұрыс санды таңдаңыз.</p><div id="t"></div>
+<h2>6. Санды тыңдап, цифрмен жазыңыз</h2><div id="b"></div>
+<h2>7. Санды сөзбен жазыңыз</h2><div id="s"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "😊", "en": "happy", "kk": "бақытты, көңілді", "a": "w-happy.mp3"}, {"p": "😢", "en": "sad", "kk": "көңілсіз, мұңды", "a": "w-sad.mp3"}, {"p": "😴", "en": "tired", "kk": "шаршаған", "a": "w-tired.mp3"}, {"p": "😋", "en": "hungry", "kk": "қарны ашқан", "a": "w-hungry.mp3"}, {"p": "🥤", "en": "thirsty", "kk": "шөлдеген", "a": "w-thirsty.mp3"}, {"p": "🥶", "en": "cold", "kk": "тоңған, суық", "a": "w-cold.mp3"}, {"p": "🥵", "en": "hot", "kk": "ыстықтаған, ыстық", "a": "w-hot.mp3"}, {"p": "😠", "en": "angry", "kk": "ашулы", "a": "w-angry.mp3"}, {"p": "🧠", "en": "smart", "kk": "ақылды", "a": "w-smart.mp3"}, {"p": "🌹", "en": "beautiful", "kk": "әдемі", "a": "w-beautiful.mp3"}]);
+cards($('#n'),[{"p": "", "en": "thirteen", "kk": "13", "a": "w-n13.mp3"}, {"p": "", "en": "thirty", "kk": "30", "a": "w-n30.mp3"}, {"p": "", "en": "fifteen", "kk": "15", "a": "w-n15.mp3"}, {"p": "", "en": "fifty", "kk": "50", "a": "w-n50.mp3"}, {"p": "", "en": "eighteen", "kk": "18", "a": "w-n18.mp3"}, {"p": "", "en": "eighty", "kk": "80", "a": "w-n80.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["angry", "hungry", "happy"], "k": 1, "why": "Қарны ашқан: <b lang=\"en\">hungry<\/b>.", "a": "w-hungry.mp3"}, {"q": "", "opts": ["sad", "tired", "thirsty"], "k": 1, "why": "Шаршаған: <b lang=\"en\">tired<\/b>.", "a": "w-tired.mp3"}, {"q": "", "opts": ["hungry", "happy", "angry"], "k": 2, "why": "Ашулы: <b lang=\"en\">angry<\/b>.", "a": "w-angry.mp3"}, {"q": "", "opts": ["hot", "cold", "sad"], "k": 1, "why": "Тоңған, суық: <b lang=\"en\">cold<\/b>.", "a": "w-cold.mp3"}, {"q": "", "opts": ["smart", "sad", "beautiful"], "k": 0, "why": "Ақылды: <b lang=\"en\">smart<\/b>.", "a": "w-smart.mp3"}]);
+exercise($('#d'),[{"q": "Астана, қаңтар. Арман далада жүр, пальтосы жоқ.", "opts": ["smart", "hot", "cold"], "k": 2, "why": "Тоңған, суық: <b lang=\"en\">cold<\/b>."}, {"q": "Дана екі күн тамақ ішкен жоқ.", "opts": ["thirsty", "hungry", "angry"], "k": 1, "why": "Қарны ашқан: <b lang=\"en\">hungry<\/b>."}, {"q": "Том 12 сағат жұмыс істеді.", "opts": ["beautiful", "tired", "thirsty"], "k": 1, "why": "Шаршаған: <b lang=\"en\">tired<\/b>."}, {"q": "Анна су ішкісі келеді.", "opts": ["hungry", "tired", "thirsty"], "k": 2, "why": "Шөлдеген: <b lang=\"en\">thirsty<\/b>."}, {"q": "Сэм бүгін сыйлық алды.", "opts": ["happy", "sad", "angry"], "k": 0, "why": "Бақытты, көңілді: <b lang=\"en\">happy<\/b>."}]);
+exercise($('#t'),[{"q": "", "opts": ["30", "13"], "k": 0, "why": "30: <b lang=\"en\">thirty<\/b>.", "a": "w-n30.mp3"}, {"q": "", "opts": ["15", "50"], "k": 0, "why": "15: <b lang=\"en\">fifteen<\/b>.", "a": "w-n15.mp3"}, {"q": "", "opts": ["18", "80"], "k": 1, "why": "80: <b lang=\"en\">eighty<\/b>.", "a": "w-n80.mp3"}, {"q": "", "opts": ["30", "13"], "k": 1, "why": "13: <b lang=\"en\">thirteen<\/b>.", "a": "w-n13.mp3"}, {"q": "", "opts": ["15", "50"], "k": 1, "why": "50: <b lang=\"en\">fifty<\/b>.", "a": "w-n50.mp3"}]);
+exercise($('#b'),[{"q": "", "ok": ["21", "twenty-one"], "why": "21: <b lang=\"en\">twenty-one<\/b>.", "a": "w-n21.mp3"}, {"q": "", "ok": ["34", "thirty-four"], "why": "34: <b lang=\"en\">thirty-four<\/b>.", "a": "w-n34.mp3"}, {"q": "", "ok": ["47", "forty-seven"], "why": "47: <b lang=\"en\">forty-seven<\/b>.", "a": "w-n47.mp3"}, {"q": "", "ok": ["60", "sixty"], "why": "60: <b lang=\"en\">sixty<\/b>.", "a": "w-n60.mp3"}, {"q": "", "ok": ["90", "ninety"], "why": "90: <b lang=\"en\">ninety<\/b>.", "a": "w-n90.mp3"}]);
+exercise($('#s'),[{"q": "40", "ok": ["forty", "forty"], "why": "40: <b lang=\"en\">forty<\/b>."}, {"q": "25", "ok": ["twenty-five", "twenty five"], "why": "25: <b lang=\"en\">twenty-five<\/b>."}, {"q": "70", "ok": ["seventy", "seventy"], "why": "70: <b lang=\"en\">seventy<\/b>."}, {"q": "33", "ok": ["thirty-three", "thirty three"], "why": "33: <b lang=\"en\">thirty-three<\/b>."}]);
+</script></body></html>

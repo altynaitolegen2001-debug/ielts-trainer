@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 7. My Family. Vocabulary: Family</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Family</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul>
+<p>Қазақшада <b>әпке, қарындас, сіңлі</b> бөлек сөздер, ағылшынша бәрі <b lang="en">sister</b>. <b>Аға</b> мен <b>іні</b> де бір сөз: <b lang="en">brother</b>. Үлкен немесе кіші екенін қосып айтуға болады: <b lang="en">my big brother, my little sister</b>.</p>
+<p>Сөйлегенде <b lang="en">mum</b> (анам) және <b lang="en">dad</b> (әкем) деп айта береміз.</p>
+<h2>2. Қай сөзді естідіңіз?</h2><div id="a"></div>
+<h2>3. Бұл кім?</h2><p>Сөйлемді оқып, отбасы мүшесін табыңыз.</p><div id="d"></div>
+<h2>4. Жұбын табыңыз</h2><p>Мысалы: <span lang="en">a mother and a father</span>.</p><div id="m"></div>
+<h2>5. Тыңдап, жазыңыз</h2><p>Артикльмен жазыңыз.</p><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "👩", "en": "a mother", "kk": "ана", "a": "w-mother.mp3"}, {"p": "👨", "en": "a father", "kk": "әке", "a": "w-father.mp3"}, {"p": "👧", "en": "a sister", "kk": "әпке, қарындас, сіңлі", "a": "w-sister.mp3"}, {"p": "👦", "en": "a brother", "kk": "аға, іні", "a": "w-brother.mp3"}, {"p": "👩‍🍼", "en": "a daughter", "kk": "қыз (перзент)", "a": "w-daughter.mp3"}, {"p": "👶", "en": "a son", "kk": "ұл (перзент)", "a": "w-son.mp3"}, {"p": "👵", "en": "a grandmother", "kk": "әже", "a": "w-grandmother.mp3"}, {"p": "👴", "en": "a grandfather", "kk": "ата", "a": "w-grandfather.mp3"}, {"p": "👩‍❤️‍👨", "en": "a wife", "kk": "әйелі, жұбайы", "a": "w-wife.mp3"}, {"p": "🤵", "en": "a husband", "kk": "күйеуі, жұбайы", "a": "w-husband.mp3"}, {"p": "👨‍👩‍👧", "en": "parents", "kk": "ата-ана (екеуі)", "a": "w-parents.mp3"}, {"p": "👨‍👩‍👧‍👦", "en": "a family", "kk": "отбасы", "a": "w-family.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["a mother", "a brother", "a grandmother"], "k": 0, "why": "Ана: <b lang=\"en\">a mother<\/b>.", "a": "w-mother.mp3"}, {"q": "", "opts": ["a husband", "a sister", "a son"], "k": 2, "why": "Ұл (перзент): <b lang=\"en\">a son<\/b>.", "a": "w-son.mp3"}, {"q": "", "opts": ["a daughter", "a father", "a grandfather"], "k": 0, "why": "Қыз (перзент): <b lang=\"en\">a daughter<\/b>.", "a": "w-daughter.mp3"}, {"q": "", "opts": ["a son", "a wife", "a family"], "k": 1, "why": "Әйелі, жұбайы: <b lang=\"en\">a wife<\/b>.", "a": "w-wife.mp3"}, {"q": "", "opts": ["a father", "a brother", "a mother"], "k": 1, "why": "Аға, іні: <b lang=\"en\">a brother<\/b>.", "a": "w-brother.mp3"}]);
+exercise($('#d'),[{"q": "My mother’s mother is my …", "opts": ["grandmother", "daughter", "sister"], "k": 0, "why": "Әже: <b lang=\"en\">grandmother<\/b>."}, {"q": "My father’s father is my …", "opts": ["son", "brother", "grandfather"], "k": 2, "why": "Ата: <b lang=\"en\">grandfather<\/b>."}, {"q": "My mother and father are my …", "opts": ["sons", "parents", "brothers"], "k": 1, "why": "Ата-ана (екеуі): <b lang=\"en\">parents<\/b>."}, {"q": "My parents’ daughter is my …", "opts": ["sister", "mother", "wife"], "k": 0, "why": "Әпке, қарындас, сіңлі: <b lang=\"en\">sister<\/b>."}, {"q": "My mother is my father’s …", "opts": ["husband", "wife", "sister"], "k": 1, "why": "Әйелі, жұбайы: <b lang=\"en\">wife<\/b>."}]);
+exercise($('#m'),[{"q": "a sister and a …", "ok": ["brother", "a brother"], "why": "Аға, іні: <b lang=\"en\">a brother<\/b>."}, {"q": "a daughter and a …", "ok": ["son", "a son"], "why": "Ұл (перзент): <b lang=\"en\">a son<\/b>."}, {"q": "a grandmother and a …", "ok": ["grandfather", "a grandfather"], "why": "Ата: <b lang=\"en\">a grandfather<\/b>."}, {"q": "a wife and a …", "ok": ["husband", "a husband"], "why": "Күйеуі, жұбайы: <b lang=\"en\">a husband<\/b>."}]);
+exercise($('#b'),[{"q": "", "ok": ["a father"], "why": "Әке: <b lang=\"en\">a father<\/b>.", "a": "w-father.mp3"}, {"q": "", "ok": ["a sister"], "why": "Әпке, қарындас, сіңлі: <b lang=\"en\">a sister<\/b>.", "a": "w-sister.mp3"}, {"q": "", "ok": ["a daughter"], "why": "Қыз (перзент): <b lang=\"en\">a daughter<\/b>.", "a": "w-daughter.mp3"}, {"q": "", "ok": ["a family"], "why": "Отбасы: <b lang=\"en\">a family<\/b>.", "a": "w-family.mp3"}]);
+</script></body></html>

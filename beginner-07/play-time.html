@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 7. My Family. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Отбасы мүшелерін артикльсіз жазыңыз. Әріп санына қараңыз. Суретті бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "grandmother", "y": 3, "x": 6, "dn": true, "p": "👵", "kk": "әже"}, {"w": "daughter", "y": 10, "x": 1, "dn": false, "p": "👩‍🍼", "kk": "қыз (перзент)"}, {"w": "brother", "y": 4, "x": 0, "dn": false, "p": "👦", "kk": "аға, іні"}, {"w": "husband", "y": 1, "x": 0, "dn": true, "p": "🤵", "kk": "күйеуі, жұбайы"}, {"w": "father", "y": 1, "x": 4, "dn": true, "p": "👨", "kk": "әке"}, {"w": "mother", "y": 3, "x": 2, "dn": true, "p": "👩", "kk": "ана"}, {"w": "sister", "y": 12, "x": 2, "dn": false, "p": "👧", "kk": "әпке, қарындас, сіңлі"}, {"w": "wife", "y": 1, "x": 2, "dn": false, "p": "👩‍❤️‍👨", "kk": "әйелі, жұбайы"}, {"w": "son", "y": 12, "x": 2, "dn": true, "p": "👶", "kk": "ұл (перзент)"}, {"w": "grandfather", "y": 0, "x": 8, "dn": true, "p": "👴", "kk": "ата"}]);
+</script></body></html>

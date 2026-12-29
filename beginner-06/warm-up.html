@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 6. How Are You?. Warm-up: Where Are They From?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Warm-up: Where Are They From?</h1>
+<p>6-сабаққа қош келдіңіз! Сабақ соңында сіз:</p><ul><li>көңіл күйіңізді айтасыз;</li><li>100-ге дейін санап, жасыңызды айтасыз;</li><li><b lang="en">am, is, are</b> арқылы сұрақ қойып, «жоқ» деп жауап бересіз.</li></ul>
+<h2>1. Есіңізде ме? Елдер мен ұлттар</h2><div id="a"></div>
+<h2>2. Етістікті таңдаңыз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Ken is from Japan. He’s …", "opts": ["Chinese", "Japanese", "Korean"], "k": 1, "why": "<span lang=\"en\">Japan<\/span>, <b lang=\"en\">Japanese<\/b>.", "pic": "👨‍🍳"}, {"q": "Kate is from the UK. She’s …", "opts": ["British", "American", "German"], "k": 0, "why": "<span lang=\"en\">the UK<\/span>, <b lang=\"en\">British<\/b>.", "pic": "👩‍🏫"}, {"q": "I’m ___ Kazakhstan. (Қазақстаннан)", "ok": ["from"], "why": "Қайдан екенін <b lang=\"en\">from<\/b> арқылы айтамыз."}]);
+exercise($('#b'),[{"q": "We ___ friends.", "opts": ["am", "are", "is"], "k": 1, "why": "<b lang=\"en\">You, we, they<\/b> және бірнеше адам не зат: <b lang=\"en\">are<\/b>.", "pic": "👭"}, {"q": "My phone ___ new.", "opts": ["are", "am", "is"], "k": 2, "why": "<b lang=\"en\">He, she, it<\/b> және бір адам не зат: <b lang=\"en\">is<\/b>.", "pic": "📱"}, {"q": "I ___ a student.", "opts": ["am", "are", "is"], "k": 0, "why": "<b lang=\"en\">I<\/b> сөзімен <b lang=\"en\">am<\/b>."}, {"q": "The keys ___ in the bag.", "opts": ["is", "are", "am"], "k": 1, "why": "<b lang=\"en\">You, we, they<\/b> және бірнеше адам не зат: <b lang=\"en\">are<\/b>.", "pic": "🔑🔑"}]);
+</script></body></html>

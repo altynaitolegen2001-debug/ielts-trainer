@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 5. Hello, World!. Speaking: Where Are You From?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Speaking: Where Are You From?</h1>
+<h2>1. Керек сөйлемдер</h2><div class="wrap"><table><tr><td lang="en"><b>Where are you from?</b></td><td>Сіз қайдансыз?</td></tr><tr><td lang="en"><b>I’m from Kazakhstan.</b></td><td>Мен Қазақстаннанмын.</td></tr><tr><td lang="en"><b>Is he from Korea?</b></td><td>Ол Кореядан ба?</td></tr><tr><td lang="en"><b>Welcome to London!</b></td><td>Лондонға қош келдіңіз!</td></tr></table></div>
+<h2>2. Тыңдап, қайталаңыз</h2><audio controls preload="none" src="where-from.mp3" aria-label="Where are you from? әңгімесі"></audio><div class="dlg" lang="en"><p><b>Tom:</b> Hello! I’m Tom. I’m from the UK.</p><p><b>Dana:</b> Hi, Tom! I’m Dana.</p><p><b>Tom:</b> Where are you from, Dana?</p><p><b>Dana:</b> I’m from Kazakhstan. This is my friend Ken.</p><p><b>Tom:</b> Nice to meet you, Ken! Is he from Korea?</p><p><b>Dana:</b> No. He’s from Japan.</p><p><b>Tom:</b> Welcome to London!</p><p><b>Dana:</b> Thank you!</p></div>
+<h2>3. Қайдан екенін айтыңыз</h2><p>Екі сөйлем айтыңыз: <span lang="en">He’s from Japan. He’s Japanese.</span> Содан кейін басып, өзіңізді тексеріңіз. Дауысыңыз жазылмайды.</p><ul id="c"></ul>
+<h2>4. Не дейсіз?</h2><div id="a"></div>
+<h2>5. Жұппен немесе жалғыз</h2>
+<ul><li><b>Екеу болсаңыз:</b> әрқайсыңыз бір ел мен бір мамандық таңдап, жаңа адам болып танысыңыз.</li><li><b>Жалғыз болсаңыз:</b> өзіңіз және үш атақты адам туралы айтыңыз: аты, елі, мамандығы.</li></ul>
+<div class="task" lang="en"><p>Hello! I’m … What’s your name?</p><p>Where are you from? I’m from … I’m …</p><p>This is my friend … He’s / She’s from …</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "<span style=\"font-size:38px;line-height:1.3;display:inline-block\">👩🇮🇹<\/span>", "en": "She’s from Italy. She’s Italian.", "kk": "Ол Италиядан. Ол итальян.", "a": "w-sp1.mp3"}, {"p": "<span style=\"font-size:38px;line-height:1.3;display:inline-block\">👨🇰🇷<\/span>", "en": "He’s from Korea. He’s Korean.", "kk": "Ол Кореядан. Ол кәріс.", "a": "w-sp2.mp3"}, {"p": "<span style=\"font-size:38px;line-height:1.3;display:inline-block\">👨👩🇹🇷<\/span>", "en": "They’re from Turkey. They’re Turkish.", "kk": "Олар Түркиядан. Олар түрік.", "a": "w-sp3.mp3"}, {"p": "<span style=\"font-size:38px;line-height:1.3;display:inline-block\">👩🇩🇪<\/span>", "en": "She’s from Germany. She’s German.", "kk": "Ол Германиядан. Ол неміс.", "a": "w-sp4.mp3"}, {"p": "<span style=\"font-size:38px;line-height:1.3;display:inline-block\">👨🇺🇸<\/span>", "en": "He’s from the USA. He’s American.", "kk": "Ол АҚШ-тан. Ол америкалық.", "a": "w-sp5.mp3"}, {"p": "<span style=\"font-size:38px;line-height:1.3;display:inline-block\">👭🇰🇿<\/span>", "en": "We’re from Kazakhstan. We’re Kazakh.", "kk": "Біз Қазақстаннанбыз. Біз қазақпыз.", "a": "w-sp6.mp3"}],true);
+exercise($('#a'),[{"q": "Where are you from?", "opts": ["I’m from Turkey.", "I’m fine.", "I’m a student."], "k": 0, "why": "<b lang=\"en\">Where … from?<\/b> қайдан екенін сұрайды.", "pic": "🇹🇷"}, {"q": "Is she from Germany?", "opts": ["Yes. She’s Germany.", "Yes. She’s German.", "Yes. She German."], "k": 1, "why": "Елден ұлтқа: <span lang=\"en\">Germany<\/span>, <b lang=\"en\">German<\/b>.", "pic": "🇩🇪"}, {"q": "___ is Ken from? Japan.", "opts": ["What", "Where", "Who"], "k": 1, "why": "Орын туралы <b lang=\"en\">Where<\/b> деп сұраймыз."}, {"q": "Nice to meet you.", "opts": ["Nice to meet you, too.", "It’s a country.", "I’m from the UK."], "k": 0, "why": "<b lang=\"en\">Too<\/b>: мен де."}]);
+</script></body></html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 5. Hello, World!. Warm-up: My, His, Her</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Warm-up: My, His, Her</h1>
+<p>5-сабаққа қош келдіңіз! Сабақ соңында сіз:</p><ul><li>10 ел мен ұлттың атын айтасыз;</li><li><b lang="en">am, is, are</b> дұрыс қолданасыз;</li><li>өзіңізді таныстырып, қайдан екеніңізді айтасыз.</li></ul>
+<h2>1. Есіңізде ме? Кімнің заты?</h2><div id="a"></div>
+<h2>2. Танысамыз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Tom: ___ bag", "ok": ["his"], "why": "Иесі ер адам: <b lang=\"en\">his<\/b>.", "pic": "👨🎒"}, {"q": "Anna: ___ phone", "ok": ["her"], "why": "Иесі әйел адам: <b lang=\"en\">her<\/b>.", "pic": "👩📱"}, {"q": "Tom and Anna: ___ car", "ok": ["their"], "why": "Иесі екеу: <b lang=\"en\">their<\/b>.", "pic": "👨👩🚗"}, {"q": "Dana and I: ___ teacher", "ok": ["our"], "why": "Менің және тағы біреудің: <b lang=\"en\">our<\/b>.", "pic": "👩‍🏫"}]);
+exercise($('#b'),[{"q": "Who’s this?", "opts": ["My name’s Marat.", "This is my friend Marat.", "It’s a phone."], "k": 1, "why": "<b lang=\"en\">Who<\/b> адам туралы сұрайды.", "pic": "👨"}, {"q": "Nice to meet you.", "opts": ["Nice to meet you, too.", "I’m a pilot.", "Goodbye!"], "k": 0, "why": "<b lang=\"en\">Too<\/b>: мен де."}, {"q": "She’s ___ .", "opts": ["an singer", "singer", "a singer"], "k": 2, "why": "Мамандықтың алдында артикль: <b lang=\"en\">a singer<\/b>.", "pic": "👩‍🎤"}]);
+</script></body></html>

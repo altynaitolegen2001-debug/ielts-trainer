@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 7. My Family. Reading: My Family</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: My Family</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>little</b></td><td>кішкентай, кіші</td></tr><tr><td lang="en"><b>grandparents</b></td><td>ата мен әже</td></tr><tr><td lang="en"><b>a small town</b></td><td>кішкентай қала</td></tr><tr><td lang="en"><b>a house</b></td><td>үй</td></tr></table></div>
+<h2>2. Оқыңыз</h2><p>Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p><div class="essay" lang="en"><p>Hi! I’m Dana and this is my family. My father is a doctor and my mother is a teacher. I’ve got two brothers and a little sister. My brothers are students. My sister Asel is five. She’s got a white cat. Our grandparents are from a small town. They’ve got a big house and three dogs. I’ve got a good family!</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio>
+<h2>3. <span lang="en">True</span> немесе <span lang="en">False</span>?</h2><p><b lang="en">True</b> дұрыс, <b lang="en">False</b> бұрыс.</p><div id="a"></div>
+<h2>4. Мәтіннен тауып жазыңыз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Dana’s mother is a doctor.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">My father is a doctor and my mother is a teacher.<\/i>"}, {"q": "Dana has got two brothers.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">I’ve got two brothers<\/i>"}, {"q": "Asel is a student.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">My sister Asel is five.<\/i>"}, {"q": "Asel’s cat is white.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">She’s got a white cat.<\/i>"}, {"q": "Dana’s grandparents have got two dogs.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">three dogs<\/i>"}]);
+exercise($('#b'),[{"q": "Dana’s brothers are …", "ok": ["students"], "why": "Мәтінде: <i lang=\"en\">My brothers are students.<\/i>"}, {"q": "Asel is … years old.", "ok": ["five", "5"], "why": "Мәтінде: <i lang=\"en\">My sister Asel is five.<\/i>"}, {"q": "Her grandparents’ house is …", "ok": ["big"], "why": "Мәтінде: <i lang=\"en\">They’ve got a big house<\/i>"}, {"q": "Her grandparents are from a … town.", "ok": ["small"], "why": "Мәтінде: <i lang=\"en\">Our grandparents are from a small town.<\/i>"}]);
+</script></body></html>

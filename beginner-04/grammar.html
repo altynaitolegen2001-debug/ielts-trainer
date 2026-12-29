@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 4. My, Your, His, Her. Grammar: My, Your, His, Her</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Grammar: My, Your, His, Her</h1>
+<h2>1. Видеоны көріңіз</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/vFz0ZeKtDWI?start=36&amp;rel=0" title="Видео: My, your, his, her" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<h2>2. Кімдікі?</h2><p>Басып тыңдаңыз. Әр сөзді сөйлем ішінде естисіз.</p><ul id="c"></ul>
+<h2>3. <span lang="en">His</span> пе, <span lang="en">her</span> ме?</h2>
+<p>Қазақша бәріне «оның» дейміз. Ағылшынша <b>иесіне</b> қараймыз, затқа емес.</p>
+<div class="wrap"><table><tr><td lang="en"><b>his bag</b></td><td>Том: иесі ер адам</td></tr><tr><td lang="en"><b>her bag</b></td><td>Анна: иесі әйел адам</td></tr><tr><td lang="en"><b>their bag</b></td><td>Том мен Анна: иесі екеу</td></tr></table></div>
+<ul><li><b lang="en">My, your, his …</b> сөздерінің қасында артикль қойылмайды: <b lang="en">my book</b>. <span class="x">✗ <span lang="en">a my book</span></span></li>
+<li>Зат көп болса да, бұл сөздер өзгермейді: <b lang="en">my book, my books</b>.</li>
+<li><b lang="en">Its</b> «оның» дегенді білдіреді, ал <b lang="en">it’s</b> деген <span lang="en">it is</span>: <span lang="en">It’s a cat. Its box is big.</span></li></ul>
+<h2>4. <span lang="en">Marat’s pen</span>: Мараттың қаламы</h2>
+<p>Адамның атына <b lang="en">’s</b> қоссақ, «-ның, -нің» жалғауы сияқты болады.</p>
+<div class="wrap"><table><tr><td lang="en"><b>Marat’s pen</b></td><td>Мараттың қаламы</td></tr><tr><td lang="en"><b>the girl’s bag</b></td><td>қыздың сөмкесі (бір қыз)</td></tr><tr><td lang="en"><b>the girls’ bag</b></td><td>қыздардың сөмкесі (бірнеше қыз)</td></tr><tr><td lang="en"><b>Marat and Madina’s pen</b></td><td>Марат пен Мадинаның ортақ қаламы</td></tr><tr><td lang="en"><b>Marat’s and Madina’s pens</b></td><td>Мараттың және Мадинаның қаламдары, әркімнің өз қаламы</td></tr></table></div>
+<h2>Жаттығу 1. Иелік сөзін жазыңыз</h2><p>Мысалы: <span lang="en">I</span>, <b lang="en">my</b>.</p><div id="a"></div>
+<h2>Жаттығу 2. Иесіне қарап таңдаңыз</h2><div id="b"></div>
+<h2>Жаттығу 3. <span lang="en">His</span> немесе <span lang="en">her</span>? Тыңдаңыз</h2><div id="t"></div>
+<h2>Жаттығу 4. <span lang="en">’s</span> қайда?</h2><div id="s"></div>
+<h2>Жаттығу 5. Қай сөйлем дұрыс?</h2><div id="d"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "", "en": "I, my", "kk": "менің", "a": "w-my.mp3"}, {"p": "", "en": "you, your", "kk": "сенің, сіздің, сендердің", "a": "w-your.mp3"}, {"p": "", "en": "he, his", "kk": "оның (ер адам)", "a": "w-his.mp3"}, {"p": "", "en": "she, her", "kk": "оның (әйел адам)", "a": "w-her.mp3"}, {"p": "", "en": "it, its", "kk": "оның (зат, жануар)", "a": "w-its.mp3"}, {"p": "", "en": "we, our", "kk": "біздің", "a": "w-our.mp3"}, {"p": "", "en": "they, their", "kk": "олардың", "a": "w-their.mp3"}]);
+exercise($('#a'),[{"q": "he", "ok": ["his"], "why": "<b lang=\"en\">he<\/b> есімдігінің иелік түрі: <b lang=\"en\">his<\/b>."}, {"q": "we", "ok": ["our"], "why": "<b lang=\"en\">we<\/b> есімдігінің иелік түрі: <b lang=\"en\">our<\/b>."}, {"q": "you", "ok": ["your"], "why": "<b lang=\"en\">you<\/b> есімдігінің иелік түрі: <b lang=\"en\">your<\/b>."}, {"q": "she", "ok": ["her"], "why": "<b lang=\"en\">she<\/b> есімдігінің иелік түрі: <b lang=\"en\">her<\/b>."}, {"q": "they", "ok": ["their"], "why": "<b lang=\"en\">they<\/b> есімдігінің иелік түрі: <b lang=\"en\">their<\/b>."}]);
+exercise($('#b'),[{"q": "Tom and ___ phone", "opts": ["his", "her", "their"], "k": 0, "why": "Иесі ер адам: <b lang=\"en\">his<\/b>.", "pic": "👨📱"}, {"q": "Anna and ___ car", "opts": ["her", "his", "its"], "k": 0, "why": "Иесі әйел адам: <b lang=\"en\">her<\/b>.", "pic": "👩🚗"}, {"q": "Tom and Anna and ___ laptop", "opts": ["their", "her", "his"], "k": 0, "why": "Иесі бірнеше адам: <b lang=\"en\">their<\/b>.", "pic": "👨👩💻"}, {"q": "I and ___ coat", "opts": ["my", "our", "your"], "k": 0, "why": "<b lang=\"en\">I<\/b> есімдігінің иелік түрі: <b lang=\"en\">my<\/b>.", "pic": "🧥"}, {"q": "Dana and I and ___ teacher", "opts": ["their", "my", "our"], "k": 2, "why": "Менің және тағы біреудің: <b lang=\"en\">our<\/b>."}, {"q": "the cat and ___ box", "opts": ["its", "it’s", "his"], "k": 0, "why": "Жануардың заты: <b lang=\"en\">its<\/b>. <b lang=\"en\">It’s<\/b> деген <span lang=\"en\">it is<\/span>.", "pic": "🐈📦"}]);
+exercise($('#t'),[{"q": "", "opts": ["his", "her"], "k": 1, "why": "Толық сөйлем: <i lang=\"en\">This is her bag.<\/i>", "a": "w-hers.mp3"}, {"q": "", "opts": ["his", "her"], "k": 0, "why": "Толық сөйлем: <i lang=\"en\">This is his bag.<\/i>", "a": "w-hiss.mp3"}, {"q": "", "opts": ["her", "his"], "k": 1, "why": "Толық сөйлем: <i lang=\"en\">These are his shoes.<\/i>", "a": "w-hisp.mp3"}, {"q": "", "opts": ["his", "her"], "k": 1, "why": "Толық сөйлем: <i lang=\"en\">These are her shoes.<\/i>", "a": "w-herp.mp3"}]);
+exercise($('#s'),[{"q": "Тимурдың көлігі", "opts": ["Timur car’s", "Timur’s car", "Timurs car"], "k": 1, "why": "<b lang=\"en\">’s<\/b> иесінің атына қосылады.", "pic": "🚗"}, {"q": "қыздың қалпағы (бір қыз)", "opts": ["the girl’s hat", "the girls’ hat", "the girl hat"], "k": 0, "why": "Бір қыз: <b lang=\"en\">girl’s<\/b>.", "pic": "👒"}, {"q": "ұлдардың дәптерлері (бірнеше ұл)", "opts": ["the boys notebooks", "the boy’s notebooks", "the boys’ notebooks"], "k": 2, "why": "Көпше түрден кейін тек апостроф: <b lang=\"en\">boys’<\/b>.", "pic": "📓📓"}, {"q": "Марат пен Мадинаның ортақ үйі", "opts": ["Marat and Madina’s house", "Marat and Madina house", "Marat’s and Madina house"], "k": 0, "why": "Ортақ зат болса, <b lang=\"en\">’s<\/b> тек соңғы атқа қосылады.", "pic": "🏠"}]);
+exercise($('#d'),[{"q": "", "opts": ["This is a my laptop.", "This is my laptop.", "This is I laptop."], "k": 1, "why": "<b lang=\"en\">My<\/b> сөзінің қасында артикль қойылмайды.", "pic": "💻"}, {"q": "", "opts": ["They’re her shoes.", "They’re hers shoes.", "They’re she shoes."], "k": 0, "why": "Иесі әйел адам: <b lang=\"en\">her<\/b>.", "pic": "👟"}, {"q": "", "opts": ["Our teacher is Anna.", "Ours teacher is Anna.", "We teacher is Anna."], "k": 0, "why": "Менің және тағы біреудің: <b lang=\"en\">our<\/b>.", "pic": "👩‍🏫"}, {"q": "", "opts": ["It’s Dana ring.", "Its Dana’s ring.", "It’s Dana’s ring."], "k": 2, "why": "<b lang=\"en\">It’s<\/b>: <span lang=\"en\">it is<\/span>. Иесінің аты: <b lang=\"en\">Dana’s<\/b>.", "pic": "💍"}]);
+</script></body></html>

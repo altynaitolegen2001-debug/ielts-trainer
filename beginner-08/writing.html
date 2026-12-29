@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 8. Blue Eyes, Black Hair. Writing: My Best Friend</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: My Best Friend</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>My best friend is Madina. She’s 21 and she’s from Almaty. She’s tall. She’s got long dark hair and brown eyes. She hasn’t got glasses. She’s got a brother and a little cat. She’s a student and she’s very smart!</p></div>
+<p><b lang="en">best friend</b>: ең жақын дос. <b lang="en">very</b>: өте.</p>
+<h2>2. Байқадыңыз ба?</h2><div id="a"></div>
+<h2>3. Бір адамды сипаттаңыз</h2><p>Досыңызды немесе отбасы мүшесін сипаттап, кемінде бес сөйлем жазыңыз.</p>
+<div class="task" lang="en"><p>My best friend is … / This is my …</p><p>He’s / She’s … (жасы, қайдан, бойы)</p><p>He’s / She’s got … hair and … eyes.</p><p>He / She hasn’t got …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Жасы, бойы, мамандығы: <span lang="en">is</span>. Шашы, көзі, заттары: <span lang="en">has got</span>.</span></label><label class="o"><input type="checkbox"><span><span lang="en">Hair</span> сөзінің қасында <span lang="en">a</span> жоқ.</span></label><label class="o"><input type="checkbox"><span>Кемінде бір болымсыз сөйлем бар.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>My best friend is Timur. He’s 25 and he’s a cook. He isn’t tall. He’s got short black hair and a beard. He hasn’t got a car, but he’s got a big dog!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Is</b> пен <b lang="en">has got</b> дұрыс тұр ма, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "She ___ tall.", "opts": ["’s got (has got)", "’s (is)"], "k": 1, "why": "<b lang=\"en\">Tall<\/b> сын есім, сондықтан <b lang=\"en\">is<\/b> керек."}, {"q": "She ___ long dark hair.", "opts": ["’s (is)", "’s got (has got)"], "k": 1, "why": "Несі бар: шашы."}, {"q": "Madina ___ glasses.", "opts": ["hasn’t got", "haven’t got", "isn’t"], "k": 0, "why": "Болымсыз түр: <b lang=\"en\">haven’t got, hasn’t got<\/b>."}]);
+writing({key:'beginner-08-write',min:5});
+</script></body></html>
