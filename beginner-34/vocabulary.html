@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 34. Bigger, Better, Cheaper. Vocabulary: Opposites</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Opposites</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul><p>Сын есім көпше түрде өзгермейді: <b lang="en">fast cars</b>. <span class="x">✗ <span lang="en">fasts cars</span></span></p><h2>2. Не естідіңіз?</h2><div id="bk0"></div><h2>3. Бұл не?</h2><div id="bk1"></div><h2>4. Қарама-қарсысы қайсы?</h2><div id="bk2"></div><h2>5. Сөз жазыңыз</h2><div id="bk3"></div><h2>6. Тыңдап, жазыңыз</h2><p>Тыңдап, естігеніңізді жазыңыз.</p><div id="bk4"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🐘", "en": "big", "kk": "үлкен", "a": "w-big.mp3"}, {"p": "🐁", "en": "small", "kk": "кішкентай", "a": "w-small.mp3"}, {"p": "🚀", "en": "fast", "kk": "жылдам", "a": "w-fast.mp3"}, {"p": "🐢", "en": "slow", "kk": "баяу", "a": "w-slow.mp3"}, {"p": "💎", "en": "expensive", "kk": "қымбат", "a": "w-expensive.mp3"}, {"p": "🪙", "en": "cheap", "kk": "арзан", "a": "w-cheap.mp3"}, {"p": "🆕", "en": "new", "kk": "жаңа", "a": "w-new.mp3"}, {"p": "🏚️", "en": "old", "kk": "ескі, кәрі", "a": "w-old.mp3"}, {"p": "🛡️", "en": "safe", "kk": "қауіпсіз", "a": "w-safe.mp3"}, {"p": "⚠️", "en": "dangerous", "kk": "қауіпті", "a": "w-dangerous.mp3"}, {"p": "😌", "en": "easy", "kk": "оңай", "a": "w-easy.mp3"}, {"p": "🤯", "en": "difficult", "kk": "қиын", "a": "w-difficult.mp3"}]);
+exercise($('#bk0'),[{"q": "", "opts": ["cheap", "expensive", "easy"], "k": 1, "why": "Қымбат: <b lang=\"en\">expensive<\/b>.", "a": "w-expensive.mp3"}, {"q": "", "opts": ["safe", "slow", "small"], "k": 0, "why": "Қауіпсіз: <b lang=\"en\">safe<\/b>.", "a": "w-safe.mp3"}, {"q": "", "opts": ["dangerous", "expensive", "difficult"], "k": 0, "why": "Қауіпті: <b lang=\"en\">dangerous<\/b>.", "a": "w-dangerous.mp3"}, {"q": "", "opts": ["small", "old", "slow"], "k": 2, "why": "Баяу: <b lang=\"en\">slow<\/b>.", "a": "w-slow.mp3"}, {"q": "", "opts": ["safe", "easy", "cheap"], "k": 1, "why": "Оңай: <b lang=\"en\">easy<\/b>.", "a": "w-easy.mp3"}]);
+exercise($('#bk1'),[{"q": "", "opts": ["old", "fast", "slow"], "k": 1, "why": "Жылдам: <b lang=\"en\">fast<\/b>.", "pic": "🚀"}, {"q": "", "opts": ["new", "big", "small"], "k": 2, "why": "Кішкентай: <b lang=\"en\">small<\/b>.", "pic": "🐁"}, {"q": "", "opts": ["expensive", "cheap", "fast"], "k": 1, "why": "Арзан: <b lang=\"en\">cheap<\/b>.", "pic": "🪙"}]);
+exercise($('#bk2'),[{"q": "fast", "opts": ["slow", "easy", "new"], "k": 0, "why": "", "pic": "🚀"}, {"q": "difficult", "opts": ["small", "easy", "safe"], "k": 1, "why": "", "pic": "🤯"}, {"q": "safe", "opts": ["slow", "cheap", "dangerous"], "k": 2, "why": "", "pic": "🛡️"}, {"q": "new", "opts": ["old", "big", "fast"], "k": 0, "why": "", "pic": "🆕"}]);
+exercise($('#bk3'),[{"q": "cheap, …", "ok": ["expensive"], "why": ""}, {"q": "slow, …", "ok": ["fast"], "why": "", "pic": "🐢"}, {"q": "small, …", "ok": ["big", "large"], "why": "", "pic": "🐁"}]);
+exercise($('#bk4'),[{"q": "", "ok": ["fast"], "why": "Жылдам: <b lang=\"en\">fast<\/b>.", "a": "w-fast.mp3"}, {"q": "", "ok": ["cheap"], "why": "Арзан: <b lang=\"en\">cheap<\/b>.", "a": "w-cheap.mp3"}, {"q": "", "ok": ["safe"], "why": "Қауіпсіз: <b lang=\"en\">safe<\/b>.", "a": "w-safe.mp3"}, {"q": "", "ok": ["difficult"], "why": "Қиын: <b lang=\"en\">difficult<\/b>.", "a": "w-difficult.mp3"}]);
+</script></body></html>

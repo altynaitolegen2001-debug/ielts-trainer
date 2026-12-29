@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 32. Tell Me a Story. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Дауыстап айтыңыз</h2><p>Жазған оқиғаңызды досыңызға немесе отбасыңызға ағылшынша айтып беріңіз. Телефоныңызға жазып, өзіңіз тыңдап көріңіз.</p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Мен ұйықтап жатыр едім, кенеттен дыбыс естідім.<\/span>", "ok": ["I was sleeping when I heard a noise", "I was sleeping and suddenly I heard a noise", "I was sleeping, suddenly I heard a noise"], "why": "Жүріп жатқан ұзақ іс: <b lang=\"en\">was / were + -ing<\/b>.", "pic": "🔊"}, {"q": "<span lang=\"kk\">Кенеттен ит қашып кетті.<\/span>", "ok": ["Suddenly the dog ran away", "Suddenly, the dog ran away"], "why": "Бір сәтте болған қысқа іс: <b lang=\"en\">Past Simple<\/b>.", "pic": "🐕"}, {"q": "<span lang=\"kk\">Ақырында біз үйге қайттық.<\/span>", "ok": ["Finally, we went home", "Finally we went home"], "why": "Бір сәтте болған қысқа іс: <b lang=\"en\">Past Simple<\/b>.", "pic": "🏠"}, {"q": "<span lang=\"kk\">Не болды?<\/span>", "ok": ["What happened"], "why": ""}]);
+exercise($('#b'),[{"q": "While I walked home, I saw a cat.", "ok": ["While I was walking home, I saw a cat"], "why": "Жүріп жатқан ұзақ іс: <b lang=\"en\">was / were + -ing<\/b>.", "pic": "🐈"}, {"q": "He was fall down.", "ok": ["He fell down"], "why": "Бір сәтте болған қысқа іс: <b lang=\"en\">Past Simple<\/b>."}, {"q": "When I saw her, she slept in a chair. (ұйықтап отырған)", "ok": ["When I saw her, she was sleeping in a chair"], "why": "Жүріп жатқан ұзақ іс: <b lang=\"en\">was / were + -ing<\/b>.", "pic": "😴"}]);
+crossword($('#cw'),[{"w": "suddenly", "y": 1, "x": 8, "dn": true, "p": "⚡", "kk": "кенеттен"}, {"w": "finally", "y": 8, "x": 2, "dn": false, "p": "🏁", "kk": "ақырында"}, {"w": "scared", "y": 3, "x": 3, "dn": false, "p": "😨", "kk": "қорқып кеткен"}, {"w": "while", "y": 5, "x": 6, "dn": true, "p": "⏳", "kk": "бір нәрсе болып жатқанда"}, {"w": "lucky", "y": 1, "x": 4, "dn": true, "p": "🍀", "kk": "жолы болғыш"}, {"w": "first", "y": 7, "x": 3, "dn": true, "p": "1️⃣", "kk": "алдымен"}, {"w": "noise", "y": 10, "x": 0, "dn": false, "p": "🔊", "kk": "дыбыс, шу"}, {"w": "story", "y": 5, "x": 0, "dn": false, "p": "📖", "kk": "оқиға, әңгіме"}, {"w": "after", "y": 3, "x": 1, "dn": true, "p": "⏭️", "kk": "кейін"}, {"w": "door", "y": 0, "x": 6, "dn": true, "p": "🚪", "kk": "есік"}, {"w": "then", "y": 6, "x": 5, "dn": false, "p": "➡️", "kk": "содан кейін"}, {"w": "dog", "y": 9, "x": 1, "dn": true, "p": "🐕", "kk": "ит"}]);
+</script></body></html>

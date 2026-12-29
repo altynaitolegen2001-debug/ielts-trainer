@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 21. Where Is the Bank?. Reading: Marat’s Street</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: Marat’s Street</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>I live</b></td><td>мен тұрамын</td></tr><tr><td lang="en"><b>in summer</b></td><td>жазда</td></tr><tr><td lang="en"><b>a street</b></td><td>көше</td></tr><tr><td lang="en"><b>quiet</b></td><td>тыныш</td></tr></table></div><h2>2. Оқыңыз</h2><p>Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p><div class="essay" lang="en"><p>Hello! I’m Marat and I’m from Shymkent. I live on a small street, and I like it a lot. There is a school on the left, and my little sister is a student there. Next to the school there is a library. The library is quiet, and there are plenty of interesting books. Opposite the library there is a big park. In summer there are always children in the park. There isn’t a supermarket on my street, but there is a small shop between the park and the bus stop. The bank is behind the shop. I love my street!</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio><h2>3. True немесе False?</h2><div id="bk0"></div><h2>4. Сұрақтарға жауап беріңіз</h2><div id="bk1"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#bk0'),[{"q": "The library is next to the school.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">Next to the school there is a library.<\/i>"}, {"q": "The park is behind the library.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">Opposite the library there is a big park.<\/i>"}, {"q": "There is a supermarket on the street.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">There isn’t a supermarket on my street<\/i>"}, {"q": "The shop is between the park and the bus stop.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">a small shop between the park and the bus stop<\/i>"}, {"q": "The bank is in front of the shop.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">The bank is behind the shop.<\/i>"}]);
+exercise($('#bk1'),[{"q": "Where is the school?", "opts": ["on the left", "on the right", "behind the park"], "k": 0, "why": "Мәтінде: <i lang=\"en\">There is a school on the left<\/i>"}, {"q": "What is the library like?", "opts": ["quiet", "big and new", "boring"], "k": 0, "why": "Мәтінде: <i lang=\"en\">The library is quiet<\/i>"}, {"q": "Who is a student at the school? His little …", "ok": ["sister"], "why": "Мәтінде: <i lang=\"en\">my little sister is a student there<\/i>"}]);
+</script></body></html>

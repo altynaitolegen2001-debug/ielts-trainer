@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 28. Summer Plans. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Дауыстап айтыңыз</h2><p>Ертеңгі күніңізге үш жоспар және бір болжам айтыңыз: <span lang="en">I’m going to … I think it will …</span></p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Мен ақша жинамақпын.<\/span>", "ok": ["I’m going to save money", "I am going to save money"], "why": "<b lang=\"en\">am, is, are<\/b> + <b lang=\"en\">going to<\/b> + етістік.", "pic": "💰"}, {"q": "<span lang=\"kk\">Біз үйде қалмаймыз. (going to)<\/span>", "ok": ["We aren’t going to stay at home", "We are not going to stay at home", "We’re not going to stay at home", "We’re not going to stay at home", "We are not going to stay at home"], "why": "Болымсыз: <b lang=\"en\">am, is, are<\/b> + <b lang=\"en\">not going to<\/b>.", "pic": "🏡"}, {"q": "<span lang=\"kk\">Бұл жазда не істемексің?<\/span>", "ok": ["What are you going to do this summer"], "why": "<b lang=\"en\">am, is, are<\/b> + <b lang=\"en\">going to<\/b> + етістік.", "pic": "☀️"}, {"q": "<span lang=\"kk\">Менімен бірге барғың келе ме?<\/span>", "ok": ["Would you like to come with me", "Would you like to go with me"], "why": ""}]);
+exercise($('#b'),[{"q": "I going to visit my aunt.", "ok": ["I’m going to visit my aunt", "I am going to visit my aunt"], "why": "<b lang=\"en\">am, is, are<\/b> + <b lang=\"en\">going to<\/b> + етістік."}, {"q": "She’s going to works in a bank.", "ok": ["She’s going to work in a bank", "She is going to work in a bank"], "why": "<b lang=\"en\">am, is, are<\/b> + <b lang=\"en\">going to<\/b> + етістік."}, {"q": "Do you going to come?", "ok": ["Are you going to come"], "why": "Сұрақ <b lang=\"en\">Are you<\/b> арқылы."}]);
+crossword($('#cw'),[{"w": "relatives", "y": 6, "x": 7, "dn": true, "p": "👵", "kk": "туыстарға бару"}, {"w": "language", "y": 13, "x": 0, "dn": false, "p": "🗣️", "kk": "тіл"}, {"w": "festival", "y": 6, "x": 0, "dn": true, "p": "🎤", "kk": "фестивальге бару"}, {"w": "mountain", "y": 8, "x": 5, "dn": true, "p": "🥾", "kk": "тауға шығу"}, {"w": "camping", "y": 8, "x": 2, "dn": true, "p": "🏕️", "kk": "шатырмен демалу"}, {"w": "summer", "y": 6, "x": 2, "dn": false, "p": "☀️", "kk": "жаз"}, {"w": "drive", "y": 2, "x": 6, "dn": true, "p": "🚗", "kk": "көлік жүргізу"}, {"w": "plan", "y": 11, "x": 2, "dn": false, "p": "📝", "kk": "жоспар"}, {"w": "course", "y": 3, "x": 3, "dn": false, "p": "📚", "kk": "курсқа жазылу, оқу"}, {"w": "beach", "y": 0, "x": 3, "dn": true, "p": "🏖️", "kk": "жағажайда демалу"}, {"w": "money", "y": 1, "x": 0, "dn": false, "p": "💰", "kk": "ақша жинау"}, {"w": "job", "y": 0, "x": 1, "dn": true, "p": "💼", "kk": "жұмысқа тұру"}]);
+</script></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 27. It Will Be Sunny. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Жазыңыз: <span lang="en">The Weather Next Week</span></h2><p>Келесі аптаның ауа райы туралы кемінде бес сөйлем жазыңыз. Болжам ғана, ойдан құрауға болады.</p><div class="task" lang="en"><p>On Monday it will be …</p><p>It won’t be …</p><p>On … there will be …</p><p>I think …</p><p>Take your …!</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>On Monday it will be cool and cloudy. On Tuesday it will rain, so take your umbrella. I think Wednesday will be sunny. It won’t be very windy. On Friday there will be some snow. At the weekend it will be cold, but I’ll go for a walk.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Will</b> сөзінен кейін етістік бастапқы түрінде ме, соны тексеріңіз.</p></div><h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p><div><label class="o"><input type="checkbox"><span>Ауа райын айта аламын.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Will</b> және <b lang="en">won’t</b> дұрыс қолданамын.</span></label><label class="o"><input type="checkbox"><span>Болжам айта аламын.</span></label><label class="o"><input type="checkbox"><span>Көмек ұсынып, уәде бере аламын.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Ертең жаңбырлы болады.<\/span>", "ok": ["It will be rainy tomorrow", "Tomorrow it will be rainy", "It’ll be rainy tomorrow", "It will rain tomorrow"], "why": "Барлық жаққа бірдей: <b lang=\"en\">will<\/b> + етістік.", "pic": "🌧️"}, {"q": "<span lang=\"kk\">Мен саған көмектесемін.<\/span>", "ok": ["I’ll help you", "I will help you"], "why": "Барлық жаққа бірдей: <b lang=\"en\">will<\/b> + етістік.", "pic": "🤝"}, {"q": "<span lang=\"kk\">Ол (әйел адам) келмейді.<\/span>", "ok": ["She won’t come", "She will not come"], "why": "Болымсыз түрі: <b lang=\"en\">won’t<\/b> + етістік."}, {"q": "<span lang=\"kk\">Жексенбіде суық бола ма?<\/span>", "ok": ["Will it be cold on Sunday"], "why": "", "pic": "🥶"}]);
+exercise($('#b'),[{"q": "He will goes to school.", "ok": ["He will go to school", "He’ll go to school"], "why": "Барлық жаққа бірдей: <b lang=\"en\">will<\/b> + етістік."}, {"q": "It will sunny tomorrow.", "ok": ["It will be sunny tomorrow", "It’ll be sunny tomorrow"], "why": "Сын есім алдында <b lang=\"en\">be<\/b> керек."}, {"q": "I don’t will come.", "ok": ["I won’t come", "I will not come"], "why": "Болымсыз түрі: <b lang=\"en\">won’t<\/b> + етістік."}]);
+writing({key:'beginner-27-write',min:5});
+</script></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 21. Where Is the Bank?. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Жазыңыз: <span lang="en">My Street</span></h2><p>Көшеңіз туралы кемінде бес сөйлем жазыңыз.</p><div class="task" lang="en"><p>I live on … street.</p><p>There is a … next to …</p><p>Opposite the … there is …</p><p>There isn’t a …</p><p>I like my street because …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>I live on Abay Street. There is a big supermarket next to my house. Opposite the supermarket there is a school. Between the school and the bank there is a small park. There isn’t a museum. I like my street because it’s green and quiet.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Әр орынның алдында <b lang="en">a</b> немесе <b lang="en">the</b> бар ма, соны тексеріңіз.</p></div><h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p><div><label class="o"><input type="checkbox"><span>Қаладағы орындарды атай аламын.</span></label><label class="o"><input type="checkbox"><span>Орынның қайда екенін айта аламын.</span></label><label class="o"><input type="checkbox"><span>Жол сұрай аламын.</span></label><label class="o"><input type="checkbox"><span>Жол көрсете аламын.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Банк мектептің жанында.<\/span>", "ok": ["The bank is next to the school"], "why": "", "pic": "🏦"}, {"q": "<span lang=\"kk\">Кешіріңіз, вокзал қайда?<\/span>", "ok": ["Excuse me, where is the station"], "why": "Белгілі орын: <b lang=\"en\">the<\/b>.", "pic": "🚉"}, {"q": "<span lang=\"kk\">Кітапхана саябақтың қарсысында.<\/span>", "ok": ["The library is opposite the park"], "why": "", "pic": "📚"}, {"q": "<span lang=\"kk\">Солға бұрылыңыз.<\/span>", "ok": ["Turn left"], "why": "", "pic": "⬅️"}]);
+exercise($('#b'),[{"q": "She is on Almaty.", "ok": ["She is in Almaty", "She’s in Almaty", "She is in Almaty"], "why": "Қала: <b lang=\"en\">in<\/b>."}, {"q": "The café is between the bank.", "ok": ["The café is next to the bank", "The cafe is next to the bank", "The café is opposite the bank", "The café is behind the bank", "The café is in front of the bank", "The café is near the bank"], "why": "<b lang=\"en\">Between<\/b> екі орынды керек етеді. Мұнда <b lang=\"en\">next to<\/b>."}, {"q": "The shop is next the hotel.", "ok": ["The shop is next to the hotel"], "why": "<b lang=\"en\">next to<\/b>"}]);
+writing({key:'beginner-21-write',min:5});
+</script></body></html>

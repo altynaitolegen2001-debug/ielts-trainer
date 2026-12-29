@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 29. What Are You Wearing?. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Жазыңыз: <span lang="en">A Photo</span></h2><p>Телефоныңыздағы бір фотоны таңдап, кемінде алты сөйлеммен сипаттаңыз.</p><div class="task" lang="en"><p>In this photo I am with …</p><p>… is wearing …</p><p>He / She is …ing</p><p>They are …ing</p><p>We aren’t …</p><p>Everybody is …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>In this photo I’m with my family. We are in the garden. My mother is wearing a white dress. My father is cooking and my brother is helping him. My little sister is running with the dog. We aren’t working because it’s Sunday. Everybody is happy.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Әр сөйлемде <b lang="en">am, is, are</b> де, <b lang="en">-ing</b> де бар ма, соны тексеріңіз.</p></div><h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p><div><label class="o"><input type="checkbox"><span>Киім атауларын айта аламын.</span></label><label class="o"><input type="checkbox"><span><b lang="en">-ing</b> жалғауын дұрыс жазамын.</span></label><label class="o"><input type="checkbox"><span>Адамның не істеп жатқанын айта аламын.</span></label><label class="o"><input type="checkbox"><span>Адамның не киіп тұрғанын айта аламын.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Мен кітап оқып отырмын.<\/span>", "ok": ["I am reading a book"], "why": "<b lang=\"en\">am, is, are<\/b> + етістік + <b lang=\"en\">-ing<\/b>.", "pic": "📖"}, {"q": "<span lang=\"kk\">Ол (әйел адам) көйлек киіп тұр.<\/span>", "ok": ["She is wearing a dress"], "why": "<b lang=\"en\">am, is, are<\/b> + етістік + <b lang=\"en\">-ing<\/b>.", "pic": "👗"}, {"q": "<span lang=\"kk\">Не істеп жатырсың?<\/span>", "ok": ["What are you doing"], "why": "<b lang=\"en\">am, is, are<\/b> + етістік + <b lang=\"en\">-ing<\/b>."}, {"q": "<span lang=\"kk\">Олар ойнап жатқан жоқ.<\/span>", "ok": ["They aren’t playing", "They are not playing", "They’re not playing", "They’re not playing", "They are not playing"], "why": "<b lang=\"en\">am, is, are<\/b> + етістік + <b lang=\"en\">-ing<\/b>."}]);
+exercise($('#b'),[{"q": "He is run in the park.", "ok": ["He is running in the park"], "why": "<b lang=\"en\">am, is, are<\/b> + етістік + <b lang=\"en\">-ing<\/b>.", "pic": "🏃"}, {"q": "She wearing a scarf.", "ok": ["She is wearing a scarf"], "why": "<b lang=\"en\">am, is, are<\/b> + етістік + <b lang=\"en\">-ing<\/b>.", "pic": "🧣"}, {"q": "They are writeing a test.", "ok": ["They are writing a test"], "why": "-e түседі."}]);
+writing({key:'beginner-29-write',min:6});
+</script></body></html>

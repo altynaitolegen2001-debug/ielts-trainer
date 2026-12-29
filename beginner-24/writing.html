@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 24. In My Free Time. Writing: My Best Friend’s Free Time</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: My Best Friend’s Free Time</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>My best friend is Timur. He is always busy. He usually gets up at six and goes to the gym. After work he often meets friends or goes for a walk. He sometimes takes photos in the park. He doesn’t watch TV and he never plays computer games. At the weekend he goes fishing with his father. I like him because he’s really interesting!</p></div><p><b lang="en">busy</b>: қолы бос емес. <b lang="en">at the weekend</b>: демалыс күндері.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Досыңыздың немесе туысыңыздың бос уақыты туралы кемінде алты сөйлем жазыңыз.</p><div class="task" lang="en"><p>My best friend is …</p><p>He / She usually …</p><p>He / She often … or …</p><p>He / She sometimes …</p><p>He / She doesn’t … and never …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Кемінде үш жиілік сөзі бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Doesn’t</b> бар сөйлем бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">-s</b> жалғаулары тұр.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>My sister is Madina. She usually gets up early. After school she often reads books or listens to music. She sometimes goes for a walk with me. She doesn’t like sport and she never goes to the gym. On Sunday she sleeps late. She’s funny and I love her.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">He, she</b> сөйлемдерінде: болымдыда <b lang="en">-s</b>, болымсызда <b lang="en">doesn’t</b> + жалғаусыз етістік.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "He ___ watch TV.", "opts": ["isn’t", "don’t", "doesn’t"], "k": 2, "why": "I, you, we, they: <b lang=\"en\">don’t<\/b>. He, she, it: <b lang=\"en\">doesn’t<\/b>.", "pic": "📺"}, {"q": "How often does Timur play computer games?", "opts": ["always", "never", "sometimes"], "k": 1, "why": "Мәтінде: <span lang=\"en\">he never plays computer games<\/span>", "pic": "🎮"}, {"q": "He is ___ busy.", "opts": ["never", "always", "don’t"], "k": 1, "why": "Мәтінде: <span lang=\"en\">He is always busy.<\/span>"}]);
+writing({key:'beginner-24-write',min:6});
+</script></body></html>

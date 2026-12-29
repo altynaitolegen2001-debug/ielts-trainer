@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 28. Summer Plans. Writing: My Summer Plans</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: My Summer Plans</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>This summer I’m going to be very busy! In June I’m going to take an English course. In July I’m going to visit my relatives in Taraz. We’re going to climb a mountain and go camping. I’m not going to play computer games every day. In August I’m going to get a job in a café because I want to save money for a new phone. It will be a great summer!</p></div><p><b lang="en">a new phone</b>: жаңа телефон.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Жазғы немесе келесі айдағы жоспарларыңыз туралы кемінде алты сөйлем жазыңыз.</p><div class="task" lang="en"><p>This summer I’m going to …</p><p>In June …</p><p>I’m going to … with …</p><p>I’m not going to …</p><p>I want to … because …</p><p>It will be …!</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Кемінде төрт рет <b lang="en">going to</b> бар.</span></label><label class="o"><input type="checkbox"><span>Бір болымсыз сөйлем бар.</span></label><label class="o"><input type="checkbox"><span>Себебі <b lang="en">because</b> арқылы айтылған.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Next month I’m going to start a new course. I’m going to learn Turkish because I want to go to Istanbul. My sister is going to help me. We’re going to watch Turkish films together. I’m not going to go to parties every weekend. I’m going to save money, too. It will be interesting!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Am, is, are</b> сөзін тастап кетпеңіз: <span class="x">✗ <span lang="en">I going to travel.</span></span></p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "In July I ___ going to visit my relatives.", "opts": ["’s", "’re", "’m"], "k": 2, "why": "<b lang=\"en\">am, is, are<\/b> + <b lang=\"en\">going to<\/b> + етістік."}, {"q": "Why is he going to get a job?", "opts": ["to save money", "to learn English", "to go camping"], "k": 0, "why": "Мәтінде: <span lang=\"en\">because I want to save money<\/span>", "pic": "💰"}, {"q": "I’m ___ going to play computer games every day.", "opts": ["don’t", "no", "not"], "k": 2, "why": "Болымсыз: <b lang=\"en\">am, is, are<\/b> + <b lang=\"en\">not going to<\/b>.", "pic": "🎮"}]);
+writing({key:'beginner-28-write',min:6});
+</script></body></html>

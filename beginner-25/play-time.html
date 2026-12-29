@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 25. Last Weekend. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Сөздерді жазыңыз. Әріп санына қараңыз. Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "yesterday", "y": 8, "x": 8, "dn": true, "p": "📆", "kk": "кеше"}, {"w": "mountains", "y": 10, "x": 0, "dn": false, "p": "⛰️", "kk": "таулар"}, {"w": "holiday", "y": 5, "x": 5, "dn": true, "p": "🏖️", "kk": "демалыс, каникул"}, {"w": "watched", "y": 5, "x": 1, "dn": false, "p": "📺", "kk": "көрді"}, {"w": "weekend", "y": 14, "x": 2, "dn": false, "p": "🛌", "kk": "демалыс күндері"}, {"w": "cooked", "y": 8, "x": 1, "dn": true, "p": "🍲", "kk": "пісірді"}, {"w": "market", "y": 0, "x": 3, "dn": true, "p": "🛍️", "kk": "базарға бару"}, {"w": "danced", "y": 0, "x": 7, "dn": true, "p": "💃", "kk": "биледі"}, {"w": "party", "y": 2, "x": 1, "dn": false, "p": "🎉", "kk": "той, кеш"}, {"w": "were", "y": 13, "x": 4, "dn": true, "p": "", "kk": "болды (we, they)"}, {"w": "sea", "y": 12, "x": 0, "dn": false, "p": "🌊", "kk": "теңіз"}, {"w": "was", "y": 1, "x": 6, "dn": false, "p": "", "kk": "болды (I, he, she)"}, {"w": "played", "y": 16, "x": 0, "dn": false, "p": "⚽", "kk": "ойнады"}]);
+</script></body></html>

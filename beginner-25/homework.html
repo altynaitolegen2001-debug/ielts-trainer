@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 25. Last Weekend. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Жазыңыз: <span lang="en">My Last Weekend</span></h2><p>Өткен демалыс күндеріңіз туралы кемінде алты сөйлем жазыңыз.</p><div class="task" lang="en"><p>Last weekend was …</p><p>On Saturday I was …</p><p>I … and …</p><p>In the evening we …</p><p>On Sunday …</p><p>I was … because …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>Last weekend was nice. On Saturday I was at home. I cleaned my room and cooked lunch. In the evening I watched a cartoon with my little brother. On Sunday we visited our grandparents. The weather was cold, but we were happy.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Барлық етістік өткен шақта ма, соны тексеріңіз: <b lang="en">was, were</b> немесе <b lang="en">-ed</b>.</p></div><h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p><div><label class="o"><input type="checkbox"><span>Өткен уақытты атай аламын.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Was</b> және <b lang="en">were</b> дұрыс қолданамын.</span></label><label class="o"><input type="checkbox"><span><b lang="en">-ed</b> жалғауын қоса аламын.</span></label><label class="o"><input type="checkbox"><span>Өткен демалысымды айта аламын.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Кеше мен үйде болдым.<\/span>", "ok": ["I was at home yesterday", "Yesterday I was at home", "I stayed at home yesterday"], "why": "I, he, she, it: <b lang=\"en\">was<\/b>. You, we, they: <b lang=\"en\">were<\/b>.", "pic": "🏡"}, {"q": "<span lang=\"kk\">Біз фильм көрдік.<\/span>", "ok": ["We watched a film", "We watched a movie"], "why": "Дұрыс етістік: <b lang=\"en\">-ed<\/b>.", "pic": "🎬"}, {"q": "<span lang=\"kk\">Олар тауда болды.<\/span>", "ok": ["They were in the mountains"], "why": "I, he, she, it: <b lang=\"en\">was<\/b>. You, we, they: <b lang=\"en\">were<\/b>.", "pic": "⛰️"}, {"q": "<span lang=\"kk\">Кеш жақсы болды ма?<\/span>", "ok": ["Was the party good"], "why": "I, he, she, it: <b lang=\"en\">was<\/b>. You, we, they: <b lang=\"en\">were<\/b>.", "pic": "🎉"}]);
+exercise($('#b'),[{"q": "We was at the sea.", "ok": ["We were at the sea"], "why": "I, he, she, it: <b lang=\"en\">was<\/b>. You, we, they: <b lang=\"en\">were<\/b>."}, {"q": "She play tennis yesterday.", "ok": ["She played tennis yesterday"], "why": "Дұрыс етістік: <b lang=\"en\">-ed<\/b>."}, {"q": "He studyed English last night.", "ok": ["He studied English last night"], "why": "<b lang=\"en\">study, studied<\/b>"}]);
+writing({key:'beginner-25-write',min:6});
+</script></body></html>

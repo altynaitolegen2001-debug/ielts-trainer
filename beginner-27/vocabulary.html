@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 27. It Will Be Sunny. Vocabulary: Weather</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Weather</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul><p>Ауа райын <b lang="en">It is</b> арқылы айтамыз: <span lang="en">It’s sunny. It’s cold.</span> Сұрау: <span lang="en">What’s the weather like?</span> <b lang="en">Rain, snow</b> етістік те бола алады: <span lang="en">It rains a lot in autumn.</span></p><h2>2. Не естідіңіз?</h2><div id="bk0"></div><h2>3. Бұл не?</h2><div id="bk1"></div><h2>4. Сөйлемге сай сөз</h2><div id="bk2"></div><h2>5. Қарама-қарсысы</h2><div id="bk3"></div><h2>6. Тыңдап, жазыңыз</h2><p>Тыңдап, естігеніңізді жазыңыз.</p><div id="bk4"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "☀️", "en": "sunny", "kk": "шуақты, күн ашық", "a": "w-sunny.mp3"}, {"p": "☁️", "en": "cloudy", "kk": "бұлтты", "a": "w-cloudy.mp3"}, {"p": "🌧️", "en": "rainy", "kk": "жаңбырлы", "a": "w-rainy.mp3"}, {"p": "🌬️", "en": "windy", "kk": "желді", "a": "w-windy.mp3"}, {"p": "🌨️", "en": "snowy", "kk": "қарлы", "a": "w-snowy.mp3"}, {"p": "🌫️", "en": "foggy", "kk": "тұманды", "a": "w-foggy.mp3"}, {"p": "🌡️", "en": "warm", "kk": "жылы", "a": "w-warm.mp3"}, {"p": "🧊", "en": "cool", "kk": "салқын", "a": "w-cool.mp3"}, {"p": "⛈️", "en": "a storm", "kk": "дауыл", "a": "w-storm.mp3"}, {"p": "⛄", "en": "snow", "kk": "қар", "a": "w-snow.mp3"}, {"p": "☔", "en": "rain", "kk": "жаңбыр", "a": "w-rain.mp3"}, {"p": "🌈", "en": "a rainbow", "kk": "кемпірқосақ", "a": "w-rainbow.mp3"}]);
+exercise($('#bk0'),[{"q": "", "opts": ["windy", "snowy", "sunny"], "k": 2, "why": "Шуақты, күн ашық: <b lang=\"en\">sunny<\/b>.", "a": "w-sunny.mp3"}, {"q": "", "opts": ["rainy", "cloudy", "foggy"], "k": 1, "why": "Бұлтты: <b lang=\"en\">cloudy<\/b>.", "a": "w-cloudy.mp3"}, {"q": "", "opts": ["a rainbow", "a storm", "snow"], "k": 1, "why": "Дауыл: <b lang=\"en\">a storm<\/b>.", "a": "w-storm.mp3"}, {"q": "", "opts": ["warm", "windy", "cool"], "k": 0, "why": "Жылы: <b lang=\"en\">warm<\/b>.", "a": "w-warm.mp3"}, {"q": "", "opts": ["rainy", "rain", "snow"], "k": 1, "why": "Жаңбыр: <b lang=\"en\">rain<\/b>.", "a": "w-rain.mp3"}]);
+exercise($('#bk1'),[{"q": "", "opts": ["rainy", "sunny", "snowy"], "k": 2, "why": "Қарлы: <b lang=\"en\">snowy<\/b>.", "pic": "🌨️"}, {"q": "", "opts": ["foggy", "cloudy", "windy"], "k": 2, "why": "Желді: <b lang=\"en\">windy<\/b>.", "pic": "🌬️"}, {"q": "", "opts": ["a rainbow", "snow", "a storm"], "k": 0, "why": "Кемпірқосақ: <b lang=\"en\">a rainbow<\/b>.", "pic": "🌈"}, {"q": "", "opts": ["snowy", "sunny", "rainy"], "k": 2, "why": "Жаңбырлы: <b lang=\"en\">rainy<\/b>.", "pic": "🌧️"}]);
+exercise($('#bk2'),[{"q": "Take your umbrella! It’s …", "opts": ["rainy", "warm", "sunny"], "k": 0, "why": "Қолшатыр керек.", "pic": "☂️"}, {"q": "I can’t see the road. It’s …", "opts": ["cool", "sunny", "foggy"], "k": 2, "why": "Жол көрінбейді: тұман."}, {"q": "Children make a snowman. It’s …", "opts": ["windy", "warm", "snowy"], "k": 2, "why": "Аққала жасайды.", "pic": "⛄"}, {"q": "It’s not cold and not hot. It’s …", "opts": ["foggy", "warm", "snowy"], "k": 1, "why": ""}]);
+exercise($('#bk3'),[{"q": "cold, …", "ok": ["hot"], "why": ""}, {"q": "warm, …", "ok": ["cool"], "why": ""}, {"q": "sunny, … (бұлтты)", "ok": ["cloudy"], "why": "", "pic": "☁️"}]);
+exercise($('#bk4'),[{"q": "", "ok": ["sunny"], "why": "Шуақты, күн ашық: <b lang=\"en\">sunny<\/b>.", "a": "w-sunny.mp3"}, {"q": "", "ok": ["windy"], "why": "Желді: <b lang=\"en\">windy<\/b>.", "a": "w-windy.mp3"}, {"q": "", "ok": ["snow"], "why": "Қар: <b lang=\"en\">snow<\/b>.", "a": "w-snow.mp3"}, {"q": "", "ok": ["warm"], "why": "Жылы: <b lang=\"en\">warm<\/b>.", "a": "w-warm.mp3"}]);
+</script></body></html>

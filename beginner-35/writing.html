@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 35. Review: My Life. Writing: My Life</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: My Life</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>My name is Marco and I live in Rome with my sister. There are three rooms in our flat. Every day I get up at eight and go to university on foot. Last summer I went to Kazakhstan. It was the best trip of my life! Now I’m sitting in a café and writing this text. Next month I’m going to visit Tom in London. In five years I’ll be working as a cook.</p></div><p>Мәтіннің жоспары: үйім; күн тәртібім; өткен жыл; дәл қазір; жоспарым; бес жылдан кейін.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Өз өміріңіз туралы кемінде он сөйлем жазыңыз. Бұл сіздің шағын жобаңыз: дайын мәтінді қағазға көшіріп, фото немесе сурет қосып, тобыңызға көрсетіңіз.</p><div class="task" lang="en"><p>I live in … There is / are …</p><p>Every day I …</p><p>Last year I …</p><p>While I was …, …</p><p>Now I’m …ing</p><p>Next year I’m going to …</p><p>In five years I’ll be …ing</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Жоспардағы алты бөлімнің бәрі бар.</span></label><label class="o"><input type="checkbox"><span>Өткен, осы және келер шақ дұрыс.</span></label><label class="o"><input type="checkbox"><span><b lang="en">There is</b> немесе <b lang="en">there are</b> бар.</span></label><label class="o"><input type="checkbox"><span>Әр сөйлем бас әріптен басталып, нүктемен аяқталады.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>My name is Alua and I live in Taraz. There are two bedrooms and a big kitchen in our house. Every day I get up at half past six and go to work by bus. In my free time I read books and draw. Last year I started this English course. While I was studying, I met new friends. Now I’m writing my last essay! Next year I’m going to travel to Italy. In five years I’ll be speaking English very well. This is the most interesting time of my life.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Үлгіде жоспардағы алты бөлімнің бәрі бар, ретін салыстырыңыз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "There ___ three rooms in our flat.", "opts": ["is", "are", "be"], "k": 1, "why": "Қайталау: 19-сабақ."}, {"q": "Last summer I ___ to Kazakhstan.", "opts": ["go", "went", "was go"], "k": 1, "why": "Қайталау: 26-сабақ."}, {"q": "In five years I ___ working as a cook.", "opts": ["was", "will be", "am"], "k": 1, "why": "Қайталау: 33-сабақ.", "pic": "👨‍🍳"}]);
+writing({key:'beginner-35-write',min:10});
+</script></body></html>

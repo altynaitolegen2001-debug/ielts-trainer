@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 34. Bigger, Better, Cheaper. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Дауыстап айтыңыз</h2><p>Отбасыңыз туралы бес сөйлем айтыңыз: <span lang="en">My brother is taller than me. My grandmother is the oldest.</span></p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Ұшақ пойыздан жылдам.<\/span>", "ok": ["A plane is faster than a train", "The plane is faster than the train", "Planes are faster than trains"], "why": "Қысқа сөз: <b lang=\"en\">-er than<\/b>.", "pic": "✈️"}, {"q": "<span lang=\"kk\">Бұл телефон қымбатырақ.<\/span>", "ok": ["This phone is more expensive"], "why": "Ұзын сөз: <b lang=\"en\">more … than<\/b>.", "pic": "📱"}, {"q": "<span lang=\"kk\">Бұл қаладағы ең жақсы кафе.<\/span>", "ok": ["It is the best cafe in the city", "It is the best café in the city", "This is the best cafe in the city", "This is the best café in the city"], "why": "Ерекше сөз: <b lang=\"en\">good, better, the best; bad, worse, the worst<\/b>.", "pic": "☕"}, {"q": "<span lang=\"kk\">Қайсысы жақсырақ?<\/span>", "ok": ["Which one is better", "Which is better"], "why": "Ерекше сөз: <b lang=\"en\">good, better, the best; bad, worse, the worst<\/b>."}]);
+exercise($('#b'),[{"q": "Dana is more older than Mira.", "ok": ["Dana is older than Mira"], "why": "Екеуін қоспаңыз."}, {"q": "He is the tallest than me.", "ok": ["He is taller than me"], "why": "Қысқа сөз: <b lang=\"en\">-er than<\/b>."}, {"q": "This is most expensive car.", "ok": ["This is the most expensive car"], "why": "Ішіндегі ең…: <b lang=\"en\">the -est, the most<\/b>.", "pic": "🚗"}]);
+crossword($('#cw'),[{"w": "dangerous", "y": 3, "x": 0, "dn": true, "p": "⚠️", "kk": "қауіпті"}, {"w": "difficult", "y": 3, "x": 0, "dn": false, "p": "🤯", "kk": "қиын"}, {"w": "expensive", "y": 7, "x": 0, "dn": false, "p": "💎", "kk": "қымбат"}, {"w": "better", "y": 6, "x": 8, "dn": true, "p": "👍", "kk": "жақсырақ"}, {"w": "worse", "y": 10, "x": 4, "dn": false, "p": "👎", "kk": "нашарырақ"}, {"w": "small", "y": 0, "x": 7, "dn": true, "p": "🐁", "kk": "кішкентай"}, {"w": "cheap", "y": 5, "x": 3, "dn": true, "p": "🪙", "kk": "арзан"}, {"w": "easy", "y": 0, "x": 5, "dn": false, "p": "😌", "kk": "оңай"}, {"w": "safe", "y": 1, "x": 2, "dn": true, "p": "🛡️", "kk": "қауіпсіз"}, {"w": "best", "y": 5, "x": 5, "dn": true, "p": "🥇", "kk": "ең жақсы"}, {"w": "slow", "y": 11, "x": 0, "dn": false, "p": "🐢", "kk": "баяу"}, {"w": "fast", "y": 1, "x": 0, "dn": false, "p": "🚀", "kk": "жылдам"}]);
+</script></body></html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 29. What Are You Wearing?. Reading: A Photo from the Park</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: A Photo from the Park</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>a ball</b></td><td>доп</td></tr><tr><td lang="en"><b>run after</b></td><td>қуып жүгіру</td></tr><tr><td lang="en"><b>everybody</b></td><td>бәрі</td></tr><tr><td lang="en"><b>under a tree</b></td><td>ағаштың астында</td></tr></table></div><h2>2. Оқыңыз</h2><p>Дана саябақтағы фотосын сипаттап отыр. Алдымен өзіңіз оқыңыз.</p><div class="essay" lang="en"><p>Look at this photo! It is a sunny day and my friends are in the park. Tom is wearing blue shorts and a white T-shirt. He is playing the guitar and Sofia is singing. She is wearing a long yellow dress. Marco is cooking meat for our lunch. He isn’t wearing a cap, and he is very hot! Anna is sitting under a tree. She is reading a book and drinking juice. Two dogs are running after a ball. I’m not in the photo because I’m taking it! Everybody is happy.</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio><h2>3. Бұл кім?</h2><div id="bk0"></div><h2>4. True немесе False?</h2><div id="bk1"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#bk0'),[{"q": "Who is singing?", "opts": ["Anna", "Tom", "Sofia"], "k": 2, "why": "Мәтінде: <i lang=\"en\">Sofia is singing<\/i>", "pic": "🎤"}, {"q": "Who is cooking?", "opts": ["Tom", "Anna", "Marco"], "k": 2, "why": "Мәтінде: <i lang=\"en\">Marco is cooking meat<\/i>", "pic": "🍖"}, {"q": "Who is reading?", "opts": ["Anna", "Marco", "Sofia"], "k": 0, "why": "Мәтінде: <i lang=\"en\">She is reading a book<\/i>", "pic": "📖"}, {"q": "Who is wearing shorts?", "opts": ["Marco", "Sofia", "Tom"], "k": 2, "why": "Мәтінде: <i lang=\"en\">Tom is wearing blue shorts<\/i>", "pic": "🩳"}]);
+exercise($('#bk1'),[{"q": "Sofia is wearing a dress.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">She is wearing a long yellow dress.<\/i>"}, {"q": "Marco is wearing a cap.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">He isn’t wearing a cap<\/i>"}, {"q": "The dogs are sleeping.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">Two dogs are running after a ball.<\/i>"}, {"q": "Dana is in the photo.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">I’m not in the photo because I’m taking it!<\/i>"}]);
+</script></body></html>

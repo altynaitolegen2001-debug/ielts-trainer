@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 23. My Day. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Жазыңыз: <span lang="en">My Day</span></h2><p>Күніңіз туралы кемінде алты сөйлем жазыңыз. Соңғы екі сөйлем отбасыңыздағы бір адам туралы болсын.</p><div class="task" lang="en"><p>I get up at …</p><p>Then I …</p><p>After school / work I …</p><p>In the evening I …</p><p>My mother gets up at … She …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>I get up at half past seven and take a shower. Then I have breakfast with my family. I go to school at eight o’clock. After school I play football with my friends. In the evening I do my homework and relax. My mother gets up at six. She goes to work by bus and comes home at five.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">He, she</b> сөйлемдерінде <b lang="en">-s</b> бар ма, соны тексеріңіз.</p></div><h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p><div><label class="o"><input type="checkbox"><span>Күнделікті істерді атай аламын.</span></label><label class="o"><input type="checkbox"><span><b lang="en">-s</b> жалғауын дұрыс қосамын.</span></label><label class="o"><input type="checkbox"><span>Өз күнімді айта аламын.</span></label><label class="o"><input type="checkbox"><span>Басқа адамның күнін айта аламын.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Мен сағат алтыда тұрамын.<\/span>", "ok": ["I get up at six", "I get up at six o’clock", "I get up at 6", "I get up at 6 o’clock"], "why": "I, you, we, they: <b lang=\"en\">-s<\/b> жоқ.", "pic": "⏰"}, {"q": "<span lang=\"kk\">Ол (ер адам) сағат тоғызда жұмысын бастайды.<\/span>", "ok": ["He starts work at nine", "He starts work at nine o’clock", "He starts work at 9", "He starts work at 9 o’clock"], "why": "He, she, it: етістікке <b lang=\"en\">-s<\/b>.", "pic": "💼"}, {"q": "<span lang=\"kk\">Анам кешкі ас пісіреді.<\/span>", "ok": ["My mother cooks dinner"], "why": "He, she, it: етістікке <b lang=\"en\">-s<\/b>.", "pic": "🍲"}, {"q": "<span lang=\"kk\">Біз кешке теледидар көреміз.<\/span>", "ok": ["We watch TV in the evening", "In the evening we watch TV"], "why": "I, you, we, they: <b lang=\"en\">-s<\/b> жоқ.", "pic": "📺"}]);
+exercise($('#b'),[{"q": "She go to bed at ten.", "ok": ["She goes to bed at ten"], "why": "<b lang=\"en\">goes<\/b>"}, {"q": "My brother haves lunch at school.", "ok": ["My brother has lunch at school"], "why": "<b lang=\"en\">has<\/b>"}, {"q": "I gets up early.", "ok": ["I get up early"], "why": "I, you, we, they: <b lang=\"en\">-s<\/b> жоқ."}]);
+writing({key:'beginner-23-write',min:6});
+</script></body></html>

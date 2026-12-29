@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 21. Where Is the Bank?. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Сөздерді жазыңыз. Әріп санына қараңыз. Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "supermarket", "y": 0, "x": 3, "dn": true, "p": "🛒", "kk": "супермаркет"}, {"w": "hospital", "y": 2, "x": 0, "dn": false, "p": "🏥", "kk": "аурухана"}, {"w": "pharmacy", "y": 7, "x": 0, "dn": false, "p": "💊", "kk": "дәріхана"}, {"w": "library", "y": 4, "x": 0, "dn": false, "p": "📚", "kk": "кітапхана"}, {"w": "station", "y": 10, "x": 2, "dn": false, "p": "🚉", "kk": "вокзал, станция"}, {"w": "school", "y": 10, "x": 2, "dn": true, "p": "🏫", "kk": "мектеп"}, {"w": "street", "y": 9, "x": 5, "dn": true, "p": "🛣️", "kk": "көше"}, {"w": "museum", "y": 0, "x": 1, "dn": false, "p": "🏛️", "kk": "мұражай"}, {"w": "hotel", "y": 12, "x": 2, "dn": false, "p": "🏨", "kk": "қонақүй"}, {"w": "bank", "y": 8, "x": 8, "dn": true, "p": "🏦", "kk": "банк"}, {"w": "town", "y": 14, "x": 5, "dn": false, "p": "🏘️", "kk": "қала"}, {"w": "park", "y": 7, "x": 0, "dn": true, "p": "🌳", "kk": "саябақ"}, {"w": "shop", "y": 14, "x": 0, "dn": false, "p": "🏪", "kk": "дүкен"}]);
+</script></body></html>

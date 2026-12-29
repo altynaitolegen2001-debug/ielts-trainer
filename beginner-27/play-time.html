@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 27. It Will Be Sunny. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Сөздерді жазыңыз. Әріп санына қараңыз. Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "tomorrow", "y": 0, "x": 3, "dn": true, "p": "📆", "kk": "ертең"}, {"w": "weather", "y": 0, "x": 0, "dn": false, "p": "🌦️", "kk": "ауа райы"}, {"w": "rainbow", "y": 0, "x": 6, "dn": true, "p": "🌈", "kk": "кемпірқосақ"}, {"w": "storm", "y": 4, "x": 0, "dn": false, "p": "⛈️", "kk": "дауыл"}, {"w": "snowy", "y": 7, "x": 0, "dn": false, "p": "🌨️", "kk": "қарлы"}, {"w": "sunny", "y": 7, "x": 0, "dn": true, "p": "☀️", "kk": "шуақты, күн ашық"}, {"w": "cool", "y": 5, "x": 5, "dn": false, "p": "🧊", "kk": "салқын"}, {"w": "warm", "y": 2, "x": 0, "dn": false, "p": "🌡️", "kk": "жылы"}, {"w": "cloudy", "y": 4, "x": 8, "dn": true, "p": "☁️", "kk": "бұлтты"}, {"w": "rainy", "y": 9, "x": 4, "dn": false, "p": "🌧️", "kk": "жаңбырлы"}, {"w": "windy", "y": 8, "x": 6, "dn": true, "p": "🌬️", "kk": "желді"}, {"w": "foggy", "y": 12, "x": 2, "dn": false, "p": "🌫️", "kk": "тұманды"}]);
+</script></body></html>

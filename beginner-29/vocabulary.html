@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 29. What Are You Wearing?. Vocabulary: Clothes</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Clothes</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul><p>Әрқашан көпше түрде: <b lang="en">jeans, shorts, trousers</b> (шалбар), <b lang="en">clothes</b> (киім). <span lang="en">These jeans are nice.</span> Бір жұп: <b lang="en">a pair of jeans</b>.</p><h2>2. Не естідіңіз?</h2><div id="bk0"></div><h2>3. Бұл не?</h2><div id="bk1"></div><h2>4. Қай ауа райына?</h2><div id="bk2"></div><h2>5. Is немесе are?</h2><div id="bk3"></div><h2>6. Тыңдап, жазыңыз</h2><p>Тыңдап, естігеніңізді жазыңыз.</p><div id="bk4"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "👕", "en": "a T-shirt", "kk": "футболка", "a": "w-t-shirt.mp3"}, {"p": "👔", "en": "a shirt", "kk": "жейде", "a": "w-shirt.mp3"}, {"p": "👖", "en": "jeans", "kk": "джинсы", "a": "w-jeans.mp3"}, {"p": "👗", "en": "a dress", "kk": "көйлек", "a": "w-dress.mp3"}, {"p": "🧥", "en": "a jacket", "kk": "күрте", "a": "w-jacket.mp3"}, {"p": "🧣", "en": "a scarf", "kk": "мойын орағыш", "a": "w-scarf.mp3"}, {"p": "🧤", "en": "gloves", "kk": "қолғап", "a": "w-gloves.mp3"}, {"p": "👢", "en": "boots", "kk": "етік", "a": "w-boots.mp3"}, {"p": "👟", "en": "trainers", "kk": "спорт аяқ киімі", "a": "w-trainers.mp3"}, {"p": "🧦", "en": "socks", "kk": "шұлық", "a": "w-socks.mp3"}, {"p": "🧢", "en": "a cap", "kk": "кепка", "a": "w-cap.mp3"}, {"p": "🩳", "en": "shorts", "kk": "шорты", "a": "w-shorts.mp3"}]);
+exercise($('#bk0'),[{"q": "", "opts": ["a shirt", "a scarf", "shorts"], "k": 0, "why": "Жейде: <b lang=\"en\">a shirt<\/b>.", "a": "w-shirt.mp3"}, {"q": "", "opts": ["boots", "gloves", "socks"], "k": 1, "why": "Қолғап: <b lang=\"en\">gloves<\/b>.", "a": "w-gloves.mp3"}, {"q": "", "opts": ["a dress", "a cap", "a jacket"], "k": 0, "why": "Көйлек: <b lang=\"en\">a dress<\/b>.", "a": "w-dress.mp3"}, {"q": "", "opts": ["a T-shirt", "jeans", "trainers"], "k": 2, "why": "Спорт аяқ киімі: <b lang=\"en\">trainers<\/b>.", "a": "w-trainers.mp3"}, {"q": "", "opts": ["trainers", "gloves", "boots"], "k": 2, "why": "Етік: <b lang=\"en\">boots<\/b>.", "a": "w-boots.mp3"}]);
+exercise($('#bk1'),[{"q": "", "opts": ["a cap", "gloves", "a scarf"], "k": 2, "why": "Мойын орағыш: <b lang=\"en\">a scarf<\/b>.", "pic": "🧣"}, {"q": "", "opts": ["a dress", "shorts", "jeans"], "k": 2, "why": "Джинсы: <b lang=\"en\">jeans<\/b>.", "pic": "👖"}, {"q": "", "opts": ["boots", "socks", "a shirt"], "k": 1, "why": "Шұлық: <b lang=\"en\">socks<\/b>.", "pic": "🧦"}, {"q": "", "opts": ["a scarf", "a T-shirt", "a jacket"], "k": 1, "why": "Футболка: <b lang=\"en\">a T-shirt<\/b>.", "pic": "👕"}]);
+exercise($('#bk2'),[{"q": "It’s -20 and snowy.", "opts": ["shorts and a cap", "boots and gloves", "a T-shirt"], "k": 1, "why": "Суық.", "pic": "🥶"}, {"q": "It’s +35 and sunny.", "opts": ["a scarf and boots", "a jacket and gloves", "shorts and a T-shirt"], "k": 2, "why": "Ыстық.", "pic": "☀️"}, {"q": "I’m going to go running.", "opts": ["boots", "a dress", "trainers"], "k": 2, "why": "", "pic": "🏃"}]);
+exercise($('#bk3'),[{"q": "These jeans ___ nice.", "opts": ["is", "are"], "k": 1, "why": "Көпше түр.", "pic": "👖"}, {"q": "This dress ___ beautiful.", "opts": ["are", "is"], "k": 1, "why": "Бір зат.", "pic": "👗"}, {"q": "His shorts ___ blue.", "opts": ["is", "are"], "k": 1, "why": "Көпше түр.", "pic": "🩳"}]);
+exercise($('#bk4'),[{"q": "", "ok": ["a dress", "dress"], "why": "Көйлек: <b lang=\"en\">a dress<\/b>.", "a": "w-dress.mp3"}, {"q": "", "ok": ["jeans"], "why": "Джинсы: <b lang=\"en\">jeans<\/b>.", "a": "w-jeans.mp3"}, {"q": "", "ok": ["a jacket", "jacket"], "why": "Күрте: <b lang=\"en\">a jacket<\/b>.", "a": "w-jacket.mp3"}, {"q": "", "ok": ["socks"], "why": "Шұлық: <b lang=\"en\">socks<\/b>.", "a": "w-socks.mp3"}]);
+</script></body></html>

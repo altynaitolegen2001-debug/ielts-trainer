@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 20. What’s in the Kitchen?. Writing: In My Kitchen</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: In My Kitchen</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>My kitchen is small, but it’s really nice. There is a table, four chairs and a big fridge. In the fridge there is some cheese and there are some eggs. There isn’t any meat because I don’t like it. There are a lot of bananas on the table. My favourite food is pasta with tomatoes.</p></div><p><b lang="en">with</b>: … бар, … қосылған.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Ас үйіңізде не бар, не жоғы туралы кемінде бес сөйлем жазыңыз.</p><div class="task" lang="en"><p>My kitchen is …</p><p>There is a … and a …</p><p>In the fridge there is some … and there are some …</p><p>There isn’t any … There aren’t any …</p><p>My favourite food is …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">Some</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Any</b> бар.</span></label><label class="o"><input type="checkbox"><span>Саналмайтын затпен <b lang="en">is</b> тұр.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>My kitchen is big. There is a white fridge and a long table. In the fridge there is some milk and butter. There are some potatoes and onions, too. There aren’t any bananas. There isn’t any honey, but there is a lot of sugar. My favourite food is soup.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Some</b> болымды сөйлемде, <b lang="en">any</b> болымсыз сөйлемде тұр ма, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "There isn’t any meat. Неге?", "opts": ["Because she doesn’t like it.", "Because it’s small.", "Because there are eggs."], "k": 0, "why": "Мәтінде: <span lang=\"en\">because I don’t like it<\/span>", "pic": "🥩"}, {"q": "___ some eggs.", "opts": ["They are", "There are", "There is"], "k": 1, "why": "Көп зат."}, {"q": "There isn’t ___ meat.", "opts": ["any", "many", "some"], "k": 0, "why": "Болымсыз сөйлем мен сұрақ: <b lang=\"en\">any<\/b>."}]);
+writing({key:'beginner-20-write',min:5});
+</script></body></html>

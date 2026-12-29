@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 30. At the Clothes Shop. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Дауыстап айтыңыз</h2><p>Отбасыңыздағы әр адам туралы екі сөйлем айтыңыз: <span lang="en">He usually wears … Today he is wearing …</span></p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Мен күрте іздеп жүрмін.<\/span>", "ok": ["I am looking for a jacket"], "why": "Дәл қазір: <b lang=\"en\">Present Continuous<\/b>.", "pic": "🧥"}, {"q": "<span lang=\"kk\">Киіп көруге бола ма? (көйлек)<\/span>", "ok": ["Can I try it on"], "why": "", "pic": "👗"}, {"q": "<span lang=\"kk\">Ол (әйел адам) әдетте джинсы киеді.<\/span>", "ok": ["She usually wears jeans"], "why": "Күнде, әдетте: <b lang=\"en\">Present Simple<\/b>.", "pic": "👖"}, {"q": "<span lang=\"kk\">Картамен төлеуге бола ма?<\/span>", "ok": ["Can I pay by card"], "why": "", "pic": "💳"}]);
+exercise($('#b'),[{"q": "I am wanting a new phone.", "ok": ["I want a new phone"], "why": "<b lang=\"en\">Like, want, know, need<\/b> көбіне <b lang=\"en\">-ing<\/b> алмайды."}, {"q": "Look! It rains.", "ok": ["Look! It is raining", "Look! It’s raining", "Look! It is raining"], "why": "Дәл қазір: <b lang=\"en\">Present Continuous<\/b>.", "pic": "🌧️"}, {"q": "These jeans is too big.", "ok": ["These jeans are too big"], "why": "Көпше түр.", "pic": "👖"}]);
+crossword($('#cw'),[{"w": "expensive", "y": 2, "x": 4, "dn": true, "p": "💸", "kk": "қымбат"}, {"w": "mirror", "y": 8, "x": 3, "dn": false, "p": "🪞", "kk": "айна"}, {"w": "jacket", "y": 10, "x": 0, "dn": false, "p": "🧥", "kk": "күрте"}, {"w": "price", "y": 4, "x": 4, "dn": false, "p": "🏷️", "kk": "баға"}, {"w": "cheap", "y": 7, "x": 1, "dn": true, "p": "🪙", "kk": "арзан"}, {"w": "large", "y": 0, "x": 8, "dn": true, "p": "🐘", "kk": "үлкен"}, {"w": "shirt", "y": 2, "x": 6, "dn": true, "p": "👔", "kk": "жейде"}, {"w": "small", "y": 0, "x": 4, "dn": false, "p": "🤏", "kk": "кішкентай"}, {"w": "card", "y": 6, "x": 8, "dn": true, "p": "💳", "kk": "карта"}, {"w": "size", "y": 5, "x": 1, "dn": false, "p": "📏", "kk": "өлшем"}, {"w": "sale", "y": 2, "x": 1, "dn": false, "p": "🔴", "kk": "жеңілдік, сатылым"}, {"w": "cash", "y": 0, "x": 1, "dn": true, "p": "💵", "kk": "қолма-қол төлеу"}]);
+</script></body></html>

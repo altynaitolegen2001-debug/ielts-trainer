@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 26. My Trip. Writing: A Great Trip</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: A Great Trip</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Last June I went to Almaty with my friends. We went by train and it took twelve hours. We stayed in a small hotel near the park. On the first day we saw the mountains and took a lot of photos. Then we went to a museum. We ate pizza and drank juice in a nice café. I didn’t buy any souvenirs because I lost my money! But it was a great trip.</p></div><p><b lang="en">it took twelve hours</b>: он екі сағат кетті.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Бір сапарыңыз туралы кемінде жеті сөйлем жазыңыз. Нақты сапар болмаса, ойдан шығарыңыз.</p><div class="task" lang="en"><p>Last … I went to … with …</p><p>We went by …</p><p>We stayed …</p><p>I saw … and …</p><p>We ate … and drank …</p><p>I didn’t …</p><p>It was …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Кемінде бес бұрыс етістік бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Didn’t</b> бар сөйлем бар.</span></label><label class="o"><input type="checkbox"><span>Қашан, қайда, немен барғаным айтылды.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Last summer I went to Turkistan with my family. We went by car. We stayed with our grandparents. I saw old buildings and took a lot of photos. We ate meat and drank tea. I bought a small souvenir for my friend. I didn’t sleep in the car because the trip was interesting. It was a great holiday!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Didn’t</b> сөзінен кейін етістік бастапқы түрінде ме, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "How did they travel?", "opts": ["on foot", "by train", "by bus"], "k": 1, "why": "Мәтінде: <span lang=\"en\">We went by train<\/span>", "pic": "🚆"}, {"q": "I ___ buy any souvenirs.", "opts": ["wasn’t", "didn’t", "don’t"], "k": 1, "why": "<b lang=\"en\">Did<\/b> және <b lang=\"en\">didn’t<\/b> сөзінен кейін етістік бастапқы түрінде.", "pic": "🎁"}, {"q": "We ___ the mountains.", "opts": ["seed", "see", "saw"], "k": 2, "why": "<b lang=\"en\">see, saw<\/b>", "pic": "⛰️"}]);
+writing({key:'beginner-26-write',min:7});
+</script></body></html>

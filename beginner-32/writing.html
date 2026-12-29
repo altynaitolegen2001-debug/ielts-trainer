@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 32. Tell Me a Story. Writing: A Funny Day</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: A Funny Day</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Last Saturday it was raining and I was walking home. Suddenly I saw a small cat under a tree. It was very scared. First, I gave it some bread. Then I took it home. While I was making tea, the cat ran away! We looked for it for an hour. Finally, we found it. It was sleeping in my mother’s bag.</p></div><p><b lang="en">give, gave</b>: бердім. <b lang="en">an hour</b>: бір сағат.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Өз оқиғаңызды (шын немесе ойдан) кемінде жеті сөйлеммен жазыңыз.</p><div class="task" lang="en"><p>It was …ing and I was …ing.</p><p>Suddenly …</p><p>First, I … Then I …</p><p>While I was …, …</p><p>After that, …</p><p>Finally, …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Басы, ортасы және соңы бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Suddenly, then, finally</b> сөздерін қолдандым.</span></label><label class="o"><input type="checkbox"><span><b lang="en">While</b> немесе <b lang="en">when</b> бар сөйлем бар.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Last summer I was riding my bike in the park. It was sunny and people were playing football. Suddenly a ball hit my bike and I fell down. First, I was angry. Then I looked at the boy. He was my old friend from school! After that, we went to a café. Finally, we played football together.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Көрініске <b lang="en">was / were + -ing</b>, оқиғаға <b lang="en">Past Simple</b> қолдандыңыз ба, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Басында не болып жатты?", "opts": ["They found the cat.", "The cat ran away.", "It was raining."], "k": 2, "why": "Жүріп жатқан ұзақ іс: <b lang=\"en\">was / were + -ing<\/b>.", "pic": "🌧️"}, {"q": "While I ___ tea, the cat ran away.", "opts": ["was making", "make", "made to"], "k": 0, "why": "Жүріп жатқан ұзақ іс: <b lang=\"en\">was / were + -ing<\/b>.", "pic": "☕"}, {"q": "Соңғы бөлік қай сөзден басталады?", "opts": ["First", "Then", "Finally"], "k": 2, "why": "", "pic": "🏁"}]);
+writing({key:'beginner-32-write',min:7});
+</script></body></html>

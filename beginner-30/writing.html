@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 30. At the Clothes Shop. Writing: My Clothes</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: My Clothes</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>I usually wear jeans and a T-shirt because I’m a student. I don’t like expensive clothes. In winter I always wear warm boots and gloves. Today I’m wearing a grey dress and a black jacket because I’m going to a party. My favourite thing is my blue scarf. My grandmother bought it for me last year. I love it!</p></div><p><b lang="en">my favourite thing</b>: сүйікті затым.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Киіміңіз туралы кемінде алты сөйлем жазыңыз: әдетте не киесіз, бүгін не киіп отырсыз.</p><div class="task" lang="en"><p>I usually wear …</p><p>In winter / summer I …</p><p>Today I’m wearing … because …</p><p>I don’t like …</p><p>My favourite thing is my …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">Usually</b> бар сөйлем бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Today</b> бар сөйлемде <b lang="en">-ing</b> бар.</span></label><label class="o"><input type="checkbox"><span>Себебі айтылған.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>I usually wear a white shirt and black trousers at school. At home I wear shorts and socks. Today I’m wearing a green T-shirt and new trainers because I’m going to play football. I don’t like caps. My favourite thing is my warm jacket. I bought it on sale!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Usually</b> жанында <b lang="en">wear</b>, <b lang="en">today</b> жанында <b lang="en">I’m wearing</b> тұр ма, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Әдетте не киеді?", "opts": ["a black jacket", "a grey dress", "jeans and a T-shirt"], "k": 2, "why": "Мәтінде: <span lang=\"en\">I usually wear jeans<\/span>", "pic": "👖"}, {"q": "Today I ___ a grey dress.", "opts": ["wears", "wear", "’m wearing"], "k": 2, "why": "Дәл қазір: <b lang=\"en\">Present Continuous<\/b>.", "pic": "👗"}, {"q": "I love my scarf. My grandmother bought ___ .", "opts": ["it", "them", "her"], "k": 0, "why": "Бір зат.", "pic": "🧣"}]);
+writing({key:'beginner-30-write',min:6});
+</script></body></html>

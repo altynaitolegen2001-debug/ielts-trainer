@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 27. It Will Be Sunny. Reading: Weekend Weather</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: Weekend Weather</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>much better</b></td><td>әлдеқайда жақсы</td></tr><tr><td lang="en"><b>twenty degrees</b></td><td>жиырма градус</td></tr><tr><td lang="en"><b>again</b></td><td>қайтадан</td></tr><tr><td lang="en"><b>the first</b></td><td>бірінші</td></tr></table></div><h2>2. Оқыңыз</h2><p>Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p><div class="essay" lang="en"><p>Hello and welcome to the weather for the weekend! On Friday it will be cloudy and cool in Astana. In the evening there will be some rain, so take your umbrella. Saturday will be very windy, but it won’t rain. Don’t go to the mountains because there will be a big storm there. On Sunday the weather will be much better. It will be sunny and warm, about twenty degrees. You will see a lot of people in the parks! Next week it will be cold again, and on Tuesday there will be the first snow. Have a nice weekend!</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio><h2>3. Қай күн?</h2><p>Мәтінді қарап, күнді таңдаңыз.</p><div id="bk0"></div><h2>4. True немесе False?</h2><div id="bk1"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#bk0'),[{"q": "It will be cloudy and cool.", "opts": ["Friday", "Saturday", "Sunday"], "k": 0, "why": "Мәтінде: <i lang=\"en\">On Friday it will be cloudy and cool<\/i>", "pic": "☁️"}, {"q": "It will be very windy.", "opts": ["Friday", "Saturday", "Tuesday"], "k": 1, "why": "Мәтінде: <i lang=\"en\">Saturday will be very windy<\/i>", "pic": "🌬️"}, {"q": "It will be sunny and warm.", "opts": ["Sunday", "Saturday", "Friday"], "k": 0, "why": "Мәтінде: <i lang=\"en\">It will be sunny and warm<\/i>", "pic": "☀️"}, {"q": "There will be snow.", "opts": ["Sunday", "Tuesday", "Friday"], "k": 1, "why": "Мәтінде: <i lang=\"en\">on Tuesday there will be the first snow<\/i>", "pic": "⛄"}]);
+exercise($('#bk1'),[{"q": "It will rain on Friday evening.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">In the evening there will be some rain<\/i>"}, {"q": "It will rain on Saturday.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">it won’t rain<\/i>"}, {"q": "It will be about 20 degrees on Sunday.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">about twenty degrees<\/i>"}, {"q": "Next week it will be hot.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">Next week it will be cold again<\/i>"}]);
+</script></body></html>

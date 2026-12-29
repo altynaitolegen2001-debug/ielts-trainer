@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 34. Bigger, Better, Cheaper. Writing: Two Cities</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: Two Cities</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>I know two cities very well: Astana and Almaty. Almaty is older and bigger than Astana. It is also warmer. The mountains are beautiful, but the traffic is worse. Astana is newer and the streets are wider. Winter in Astana is much colder! For me, Almaty is the best city because my friends live there.</p></div><p><b lang="en">traffic</b>: көлік қозғалысы, кептеліс. <b lang="en">wide, wider</b>: кең, кеңірек.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Екі қаланы, екі телефонды немесе екі досыңызды салыстырып, кемінде алты сөйлем жазыңыз.</p><div class="task" lang="en"><p>I know two …: … and …</p><p>… is bigger / older than …</p><p>… is more … than …</p><p>… is better / worse.</p><p>For me, … is the best because …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">Than</b> бар екі сөйлем бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">More</b> бар сөйлем бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">The best</b> немесе басқа «ең» түрі бар.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>I have two phones: an old one and a new one. My new phone is bigger and faster than my old phone. The camera is much better. It was more expensive, but it is more beautiful. My old phone is smaller and lighter. For me, the new phone is the best because I like taking photos.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Than</b> дұрыс жазылды ма, <b lang="en">more</b> мен <b lang="en">-er</b> бірге тұрған жоқ па, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Қай қала үлкенірек?", "opts": ["Astana", "Almaty"], "k": 1, "why": "Мәтінде: <span lang=\"en\">Almaty is older and bigger<\/span>", "pic": "🏙️"}, {"q": "Astana is ___ than Almaty.", "opts": ["more cold", "coldest", "colder"], "k": 2, "why": "Қысқа сөз: <b lang=\"en\">-er than<\/b>.", "pic": "🥶"}, {"q": "For me, Almaty is ___ city.", "opts": ["the better", "the best", "better"], "k": 1, "why": "Ерекше сөз: <b lang=\"en\">good, better, the best; bad, worse, the worst<\/b>.", "pic": "🥇"}]);
+writing({key:'beginner-34-write',min:6});
+</script></body></html>

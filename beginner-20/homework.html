@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 20. What’s in the Kitchen?. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Дауыстап айтыңыз</h2><p>Дүкенге барар алдында тізім жасаңыз: <span lang="en">We need some … There isn’t any …</span></p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Бірнеше банан бар.<\/span>", "ok": ["There are some bananas"], "why": "Болымды сөйлем: <b lang=\"en\">some<\/b>.", "pic": "🍌"}, {"q": "<span lang=\"kk\">Нан бар ма?<\/span>", "ok": ["Is there any bread"], "why": "Болымсыз сөйлем мен сұрақ: <b lang=\"en\">any<\/b>.", "pic": "🍞"}, {"q": "<span lang=\"kk\">Тұз жоқ.<\/span>", "ok": ["There isn’t any salt", "There is not any salt", "There is no salt", "There’s no salt"], "why": "Болымсыз сөйлем мен сұрақ: <b lang=\"en\">any<\/b>.", "pic": "🧂"}, {"q": "<span lang=\"kk\">Неше қызанақ бар?<\/span>", "ok": ["How many tomatoes are there"], "why": "Саналатын зат: <b lang=\"en\">How many<\/b>.", "pic": "🍅"}]);
+exercise($('#b'),[{"q": "How much eggs are there?", "ok": ["How many eggs are there"], "why": "Саналатын зат: <b lang=\"en\">How many<\/b>."}, {"q": "There aren’t some onions.", "ok": ["There aren’t any onions", "There are not any onions", "There are not any onions"], "why": "Болымсыз сөйлем мен сұрақ: <b lang=\"en\">any<\/b>."}, {"q": "There are some milk.", "ok": ["There is some milk", "There’s some milk"], "why": "Саналмайды: <b lang=\"en\">is<\/b>."}]);
+crossword($('#cw'),[{"w": "potatoes", "y": 3, "x": 5, "dn": true, "p": "🥔", "kk": "картоп"}, {"w": "tomatoes", "y": 7, "x": 1, "dn": false, "p": "🍅", "kk": "қызанақ"}, {"w": "bananas", "y": 1, "x": 8, "dn": true, "p": "🍌", "kk": "банан"}, {"w": "fridge", "y": 9, "x": 0, "dn": false, "p": "❄️", "kk": "тоңазытқыш"}, {"w": "onions", "y": 7, "x": 2, "dn": true, "p": "🧅", "kk": "пияз"}, {"w": "honey", "y": 11, "x": 0, "dn": false, "p": "🍯", "kk": "бал"}, {"w": "spoon", "y": 3, "x": 4, "dn": false, "p": "🥄", "kk": "қасық"}, {"w": "pasta", "y": 5, "x": 2, "dn": false, "p": "🍝", "kk": "макарон"}, {"w": "salt", "y": 10, "x": 5, "dn": false, "p": "🧂", "kk": "тұз"}, {"w": "eggs", "y": 0, "x": 4, "dn": true, "p": "🥚", "kk": "жұмыртқа"}, {"w": "butter", "y": 0, "x": 0, "dn": false, "p": "🧈", "kk": "сары май"}, {"w": "bread", "y": 0, "x": 0, "dn": true, "p": "🍞", "kk": "нан"}]);
+</script></body></html>

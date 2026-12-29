@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 23. My Day. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Сөздерді жазыңыз. Әріп санына қараңыз. Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "breakfast", "y": 0, "x": 7, "dn": true, "p": "🍳", "kk": "таңғы ас"}, {"w": "homework", "y": 4, "x": 0, "dn": false, "p": "📚", "kk": "үй жұмысын жасау"}, {"w": "school", "y": 0, "x": 1, "dn": true, "p": "🏫", "kk": "мектеп"}, {"w": "shower", "y": 0, "x": 3, "dn": true, "p": "🚿", "kk": "душ қабылдау"}, {"w": "relax", "y": 6, "x": 4, "dn": false, "p": "🛋️", "kk": "демалу"}, {"w": "late", "y": 8, "x": 5, "dn": false, "p": "🌙", "kk": "кеш"}, {"w": "work", "y": 1, "x": 5, "dn": false, "p": "💼", "kk": "жұмыс"}, {"w": "home", "y": 3, "x": 5, "dn": true, "p": "🏠", "kk": "үй"}, {"w": "early", "y": 8, "x": 8, "dn": true, "p": "🌅", "kk": "ерте"}, {"w": "lunch", "y": 8, "x": 5, "dn": true, "p": "🥪", "kk": "түскі ас"}, {"w": "dinner", "y": 10, "x": 3, "dn": false, "p": "🍲", "kk": "кешкі ас"}]);
+</script></body></html>

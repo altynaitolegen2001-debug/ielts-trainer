@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 26. My Trip. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Дауыстап айтыңыз</h2><p>Кеше істеген жеті ісіңізді ретімен айтыңыз: <span lang="en">I got up at … I had breakfast …</span></p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Біз пойызбен бардық.<\/span>", "ok": ["We went by train"], "why": "", "pic": "🚆"}, {"q": "<span lang=\"kk\">Мен теңізді көрдім.<\/span>", "ok": ["I saw the sea"], "why": "", "pic": "🌊"}, {"q": "<span lang=\"kk\">Ол (әйел адам) билет сатып алған жоқ.<\/span>", "ok": ["She didn’t buy a ticket", "She did not buy a ticket"], "why": "<b lang=\"en\">Did<\/b> және <b lang=\"en\">didn’t<\/b> сөзінен кейін етістік бастапқы түрінде.", "pic": "🎫"}, {"q": "<span lang=\"kk\">Сен қайда бардың?<\/span>", "ok": ["Where did you go"], "why": "<b lang=\"en\">Did<\/b> және <b lang=\"en\">didn’t<\/b> сөзінен кейін етістік бастапқы түрінде."}]);
+exercise($('#b'),[{"q": "Did you went to the beach?", "ok": ["Did you go to the beach"], "why": "<b lang=\"en\">Did<\/b> және <b lang=\"en\">didn’t<\/b> сөзінен кейін етістік бастапқы түрінде."}, {"q": "He eated fish.", "ok": ["He ate fish"], "why": "<b lang=\"en\">eat, ate<\/b>"}, {"q": "I didn’t was at home.", "ok": ["I wasn’t at home", "I was not at home"], "why": "<b lang=\"en\">Was<\/b> бар жерде <b lang=\"en\">did<\/b> жоқ."}]);
+crossword($('#cw'),[{"w": "passport", "y": 2, "x": 3, "dn": true, "p": "🛂", "kk": "төлқұжат"}, {"w": "suitcase", "y": 9, "x": 0, "dn": false, "p": "🧳", "kk": "чемодан"}, {"w": "bought", "y": 7, "x": 1, "dn": true, "p": "🛍️", "kk": "buy (өткен шақ)"}, {"w": "plane", "y": 6, "x": 3, "dn": false, "p": "✈️", "kk": "ұшақ"}, {"w": "found", "y": 3, "x": 6, "dn": true, "p": "🔎", "kk": "find (өткен шақ)"}, {"w": "slept", "y": 2, "x": 0, "dn": false, "p": "😴", "kk": "sleep (өткен шақ)"}, {"w": "train", "y": 12, "x": 1, "dn": false, "p": "🚆", "kk": "пойыз"}, {"w": "took", "y": 4, "x": 5, "dn": false, "p": "📸", "kk": "take (өткен шақ)"}, {"w": "went", "y": 8, "x": 7, "dn": true, "p": "🚶", "kk": "go (өткен шақ)"}, {"w": "swam", "y": 2, "x": 0, "dn": true, "p": "🏊", "kk": "swim (өткен шақ)"}, {"w": "met", "y": 0, "x": 4, "dn": true, "p": "👫", "kk": "meet (өткен шақ)"}, {"w": "ate", "y": 11, "x": 6, "dn": false, "p": "🍕", "kk": "eat (өткен шақ)"}, {"w": "saw", "y": 8, "x": 5, "dn": true, "p": "👀", "kk": "see (өткен шақ)"}, {"w": "drank", "y": 0, "x": 8, "dn": true, "p": "🥤", "kk": "drink (өткен шақ)"}]);
+</script></body></html>

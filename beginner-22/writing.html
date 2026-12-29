@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 22. What Time Is It?. Writing: An Invitation</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: An Invitation</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi Dana! My birthday is on 15 June. There is a party at my house on Saturday. It’s at six o’clock in the evening. My house is on Green Street, next to the library. There is a lot of food and good music. Are you free? See you on Saturday! Tom</p></div><p><b lang="en">a party</b>: той, кеш. <b lang="en">an invitation</b>: шақыру.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Досыңызды кешке, кинотеатрға немесе кафеге шақырыңыз. Кемінде бес сөйлем жазыңыз: күні, сағаты, орны.</p><div class="task" lang="en"><p>Hi …!</p><p>There is a … on …</p><p>It’s at … o’clock.</p><p>It’s next to / opposite …</p><p>Are you free? See you on …!</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Күні мен сағаты бар.</span></label><label class="o"><input type="checkbox"><span>Орны бар.</span></label><label class="o"><input type="checkbox"><span>Күн мен ай аты бас әріппен жазылған.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi Marat! There is a great concert on Friday. It’s at half past seven in the evening. The concert is in the park on Abay Street. My favourite singer is there! Are you free? Let’s meet at seven o’clock at the bus stop. See you on Friday! Aliya</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Сағат <b lang="en">at</b>, күн <b lang="en">on</b>, ай <b lang="en">in</b> екенін тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "The party is ___ Saturday.", "opts": ["at", "on", "in"], "k": 1, "why": "Күн: <b lang=\"en\">on<\/b>."}, {"q": "What time is the party?", "opts": ["It’s at six o’clock.", "It’s in June.", "It’s on Green Street."], "k": 0, "why": "Сағат: <b lang=\"en\">at<\/b>."}, {"q": "Where is the house?", "opts": ["in the library", "next to the library", "opposite the school"], "k": 1, "why": "Мәтінде: <span lang=\"en\">next to the library<\/span>"}]);
+writing({key:'beginner-22-write',min:5});
+</script></body></html>

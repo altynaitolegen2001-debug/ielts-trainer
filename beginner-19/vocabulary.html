@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 19. My Home. Vocabulary: Rooms and Furniture</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Rooms and Furniture</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul><p>Бөлмелер: <b lang="en">kitchen, living room, bedroom, bathroom</b>. Пәтер: <b lang="en">a flat</b>. Үй: <b lang="en">a house</b>.</p><h2>2. Не естідіңіз?</h2><div id="bk0"></div><h2>3. Бұл не?</h2><div id="bk1"></div><h2>4. Қай бөлме?</h2><p>Сөйлемді оқып, бөлмені таңдаңыз.</p><div id="bk2"></div><h2>5. Тыңдап, жазыңыз</h2><p>Тыңдап, естігеніңізді жазыңыз.</p><div id="bk3"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🍳", "en": "a kitchen", "kk": "ас үй", "a": "w-kitchen.mp3"}, {"p": "🛋️", "en": "a living room", "kk": "қонақ бөлме", "a": "w-living-room.mp3"}, {"p": "🛏️", "en": "a bedroom", "kk": "жатын бөлме", "a": "w-bedroom.mp3"}, {"p": "🛁", "en": "a bathroom", "kk": "жуынатын бөлме", "a": "w-bathroom.mp3"}, {"p": "🌷", "en": "a garden", "kk": "бақ, аула", "a": "w-garden.mp3"}, {"p": "🪑", "en": "a chair", "kk": "орындық", "a": "w-chair.mp3"}, {"p": "🍽️", "en": "a table", "kk": "үстел", "a": "w-table.mp3"}, {"p": "🛌", "en": "a bed", "kk": "төсек", "a": "w-bed.mp3"}, {"p": "📺", "en": "a TV", "kk": "теледидар", "a": "w-tv.mp3"}, {"p": "🚪", "en": "a door", "kk": "есік", "a": "w-door.mp3"}, {"p": "🪟", "en": "a window", "kk": "терезе", "a": "w-window.mp3"}, {"p": "💡", "en": "a lamp", "kk": "шам", "a": "w-lamp.mp3"}]);
+exercise($('#bk0'),[{"q": "", "opts": ["a living room", "a bedroom", "a bathroom"], "k": 1, "why": "Жатын бөлме: <b lang=\"en\">a bedroom<\/b>.", "a": "w-bedroom.mp3"}, {"q": "", "opts": ["a TV", "a chair", "a table"], "k": 1, "why": "Орындық: <b lang=\"en\">a chair<\/b>.", "a": "w-chair.mp3"}, {"q": "", "opts": ["a window", "a door", "a garden"], "k": 0, "why": "Терезе: <b lang=\"en\">a window<\/b>.", "a": "w-window.mp3"}, {"q": "", "opts": ["a bedroom", "a kitchen", "a bathroom"], "k": 2, "why": "Жуынатын бөлме: <b lang=\"en\">a bathroom<\/b>.", "a": "w-bathroom.mp3"}, {"q": "", "opts": ["a lamp", "a door", "a bed"], "k": 0, "why": "Шам: <b lang=\"en\">a lamp<\/b>.", "a": "w-lamp.mp3"}]);
+exercise($('#bk1'),[{"q": "", "opts": ["a bed", "a chair", "a lamp"], "k": 0, "why": "Төсек: <b lang=\"en\">a bed<\/b>.", "pic": "🛌"}, {"q": "", "opts": ["a window", "a garden", "a kitchen"], "k": 1, "why": "Бақ, аула: <b lang=\"en\">a garden<\/b>.", "pic": "🌷"}, {"q": "", "opts": ["a bathroom", "a garden", "a living room"], "k": 2, "why": "Қонақ бөлме: <b lang=\"en\">a living room<\/b>.", "pic": "🛋️"}, {"q": "", "opts": ["a table", "a lamp", "a TV"], "k": 1, "why": "Шам: <b lang=\"en\">a lamp<\/b>.", "pic": "💡"}]);
+exercise($('#bk2'),[{"q": "My mother cooks dinner here.", "opts": ["a kitchen", "a bathroom", "a bedroom"], "k": 0, "why": "Мұнда тамақ пісіреді."}, {"q": "There’s a big sofa and a TV here.", "opts": ["a kitchen", "a garden", "a living room"], "k": 2, "why": "Мұнда диван мен теледидар бар."}, {"q": "My bed is here.", "opts": ["a bathroom", "a kitchen", "a bedroom"], "k": 2, "why": "Мұнда төсек бар."}, {"q": "Flowers and trees are here.", "opts": ["a living room", "a garden", "a bedroom"], "k": 1, "why": "Гүлдер мен ағаштар бақта."}]);
+exercise($('#bk3'),[{"q": "", "ok": ["a table", "table"], "why": "Үстел: <b lang=\"en\">a table<\/b>.", "a": "w-table.mp3"}, {"q": "", "ok": ["a kitchen", "kitchen"], "why": "Ас үй: <b lang=\"en\">a kitchen<\/b>.", "a": "w-kitchen.mp3"}, {"q": "", "ok": ["a door", "door"], "why": "Есік: <b lang=\"en\">a door<\/b>.", "a": "w-door.mp3"}, {"q": "", "ok": ["a window", "window"], "why": "Терезе: <b lang=\"en\">a window<\/b>.", "a": "w-window.mp3"}]);
+</script></body></html>

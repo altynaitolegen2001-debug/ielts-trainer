@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 36. Final Test. Writing: Yesterday, Today, Tomorrow</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: Yesterday, Today, Tomorrow</h1>
+<p>Бұл бөлімге балл қойылмайды. Үлгі мен тексеру тізімі бойынша өзіңізді бағалаңыз.</p><h2>Тапсырма</h2><p>Досыңызға хат жазыңыз, кемінде он сөйлем. Үш бөлім болсын: кеше не істедіңіз, қазір не істеп отырсыз, демалыс күндері не істейсіз.</p><div class="task" lang="en"><p>Hi …! How are you?</p><p>Yesterday I …</p><p>While I was …, …</p><p>Now I’m …ing</p><p>At the weekend I’m going to …</p><p>It’ll be …</p><p>See you soon!</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>Hi Tom! How are you? I’m fine, but I’m a little tired. Yesterday I went to the shops with my sister. We bought a warm jacket for our mother. It was more expensive than my jacket, but it was the best one. While we were waiting for a bus, we saw our teacher. Now I’m sitting in the kitchen and drinking tea. It’s snowing. At the weekend I’m going to visit my grandparents. It’ll be great! What are you going to do? See you soon! Aliya</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Әр бөлімде етістік шағы қалай өзгергенін салыстырыңыз.</p></div><h2>Өзіңізді тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Үш бөлімнің бәрі бар: кеше, қазір, жоспар.</span></label><label class="o"><input type="checkbox"><span>Өткен шақта бұрыс етістіктер дұрыс: <b lang="en">went, saw, bought</b>.</span></label><label class="o"><input type="checkbox"><span>Қазір туралы сөйлемде <b lang="en">am / is / are + -ing</b> бар.</span></label><label class="o"><input type="checkbox"><span>Жоспарда <b lang="en">going to</b> бар.</span></label><label class="o"><input type="checkbox"><span>Кемінде он сөйлем жаздым.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+writing({key:'beginner-36-write',min:10});
+</script></body></html>

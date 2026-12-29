@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 29. What Are You Wearing?. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Сөздерді жазыңыз. Әріп санына қараңыз. Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "trainers", "y": 5, "x": 6, "dn": true, "p": "👟", "kk": "спорт аяқ киімі"}, {"w": "clothes", "y": 10, "x": 1, "dn": false, "p": "👕👖", "kk": "киім"}, {"w": "gloves", "y": 12, "x": 1, "dn": false, "p": "🧤", "kk": "қолғап"}, {"w": "shorts", "y": 6, "x": 3, "dn": false, "p": "🩳", "kk": "шорты"}, {"w": "dress", "y": 3, "x": 3, "dn": true, "p": "👗", "kk": "көйлек"}, {"w": "socks", "y": 2, "x": 8, "dn": true, "p": "🧦", "kk": "шұлық"}, {"w": "scarf", "y": 4, "x": 0, "dn": false, "p": "🧣", "kk": "мойын орағыш"}, {"w": "shirt", "y": 8, "x": 4, "dn": false, "p": "👔", "kk": "жейде"}, {"w": "boots", "y": 2, "x": 4, "dn": false, "p": "👢", "kk": "етік"}, {"w": "jeans", "y": 0, "x": 0, "dn": true, "p": "👖", "kk": "джинсы"}, {"w": "cap", "y": 4, "x": 1, "dn": true, "p": "🧢", "kk": "кепка"}, {"w": "jacket", "y": 0, "x": 0, "dn": false, "p": "🧥", "kk": "күрте"}]);
+</script></body></html>

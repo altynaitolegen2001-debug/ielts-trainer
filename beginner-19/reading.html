@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 19. My Home. Reading: Tom’s Flat</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: Tom’s Flat</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>a flat</b></td><td>пәтер</td></tr><tr><td lang="en"><b>a sofa</b></td><td>диван</td></tr><tr><td lang="en"><b>light</b></td><td>жарық</td></tr><tr><td lang="en"><b>near</b></td><td>жанында</td></tr><tr><td lang="en"><b>always</b></td><td>әрқашан</td></tr></table></div><h2>2. Оқыңыз</h2><p>Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p><div class="essay" lang="en"><p>Hi! I’m Tom and this is my flat in London. It isn’t big, but I love it. There are four rooms: a kitchen, a living room, a bedroom and a bathroom. In the living room there is a green sofa, a TV and plenty of books. In the bedroom there is a bed and a small table. There are two windows, so it’s really light. There isn’t a garden, but there is a nice park near my house. My favourite room is the kitchen because there is always good food there!</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio><h2>3. True немесе False?</h2><p><b lang="en">True</b> дұрыс, <b lang="en">False</b> бұрыс.</p><div id="bk0"></div><h2>4. Сұрақтарға жауап беріңіз</h2><p>Бір немесе екі сөз жазыңыз.</p><div id="bk1"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#bk0'),[{"q": "Tom’s flat is big.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">It isn’t big<\/i>"}, {"q": "There is a TV in the living room.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">a green sofa, a TV<\/i>"}, {"q": "There are three windows in the bedroom.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">There are two windows<\/i>"}, {"q": "There is a park near his house.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">there is a nice park near my house<\/i>"}, {"q": "His favourite room is the bedroom.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">My favourite room is the kitchen<\/i>"}]);
+exercise($('#bk1'),[{"q": "How many rooms are there?", "ok": ["four", "4"], "why": "Мәтінде: <i lang=\"en\">There are four rooms<\/i>"}, {"q": "What colour is the sofa?", "ok": ["green"], "why": "Мәтінде: <i lang=\"en\">a green sofa<\/i>"}, {"q": "Is there a garden? No, there …", "ok": ["isn’t", "is not"], "why": "Мәтінде: <i lang=\"en\">There isn’t a garden<\/i>"}]);
+</script></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 32. Tell Me a Story. Vocabulary: Story Words</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Story Words</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul><p>Бұрыс етістіктер: <b lang="en">run, ran</b> (жүгірді), <b lang="en">fall, fell</b> (құлады), <b lang="en">hear, heard</b> (естіді).</p><h2>2. Не естідіңіз?</h2><div id="bk0"></div><h2>3. Бұл не?</h2><div id="bk1"></div><h2>4. Оқиғада қай сөз?</h2><div id="bk2"></div><h2>5. Өткен шақ</h2><div id="bk3"></div><h2>6. Тыңдап, жазыңыз</h2><p>Тыңдап, естігеніңізді жазыңыз.</p><div id="bk4"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "1️⃣", "en": "first", "kk": "алдымен", "a": "w-first.mp3"}, {"p": "➡️", "en": "then", "kk": "содан кейін", "a": "w-then.mp3"}, {"p": "⏭️", "en": "after that", "kk": "осыдан кейін", "a": "w-after-that.mp3"}, {"p": "⚡", "en": "suddenly", "kk": "кенеттен", "a": "w-suddenly.mp3"}, {"p": "🏁", "en": "finally", "kk": "ақырында", "a": "w-finally.mp3"}, {"p": "🔊", "en": "a noise", "kk": "дыбыс, шу", "a": "w-noise.mp3"}, {"p": "🚪", "en": "open the door", "kk": "есікті ашу", "a": "w-open-the-door.mp3"}, {"p": "🏃", "en": "run away", "kk": "қашып кету", "a": "w-run-away.mp3"}, {"p": "🧗", "en": "fall down", "kk": "құлау", "a": "w-fall-down.mp3"}, {"p": "🔎", "en": "look for", "kk": "іздеу", "a": "w-look-for.mp3"}, {"p": "😨", "en": "scared", "kk": "қорқып кеткен", "a": "w-scared.mp3"}, {"p": "🍀", "en": "lucky", "kk": "жолы болғыш", "a": "w-lucky.mp3"}]);
+exercise($('#bk0'),[{"q": "", "opts": ["suddenly", "first", "finally"], "k": 0, "why": "Кенеттен: <b lang=\"en\">suddenly<\/b>.", "a": "w-suddenly.mp3"}, {"q": "", "opts": ["after that", "suddenly", "then"], "k": 0, "why": "Осыдан кейін: <b lang=\"en\">after that<\/b>.", "a": "w-after-that.mp3"}, {"q": "", "opts": ["first", "finally", "after that"], "k": 1, "why": "Ақырында: <b lang=\"en\">finally<\/b>.", "a": "w-finally.mp3"}, {"q": "", "opts": ["open the door", "fall down", "run away"], "k": 0, "why": "Есікті ашу: <b lang=\"en\">open the door<\/b>.", "a": "w-open-the-door.mp3"}, {"q": "", "opts": ["fall down", "a noise", "look for"], "k": 2, "why": "Іздеу: <b lang=\"en\">look for<\/b>.", "a": "w-look-for.mp3"}]);
+exercise($('#bk1'),[{"q": "", "opts": ["look for", "open the door", "run away"], "k": 2, "why": "Қашып кету: <b lang=\"en\">run away<\/b>.", "pic": "🏃"}, {"q": "", "opts": ["scared", "lucky", "suddenly"], "k": 0, "why": "Қорқып кеткен: <b lang=\"en\">scared<\/b>.", "pic": "😨"}, {"q": "", "opts": ["scared", "finally", "a noise"], "k": 2, "why": "Дыбыс, шу: <b lang=\"en\">a noise<\/b>.", "pic": "🔊"}]);
+exercise($('#bk2'),[{"q": "Оқиғаның басы:", "opts": ["then", "first", "finally"], "k": 1, "why": "", "pic": "1️⃣"}, {"q": "Оқиғаның соңы:", "opts": ["finally", "suddenly", "first"], "k": 0, "why": "", "pic": "🏁"}, {"q": "Күтпеген жерден:", "opts": ["first", "suddenly", "after that"], "k": 1, "why": "", "pic": "⚡"}]);
+exercise($('#bk3'),[{"q": "fall down", "ok": ["fell down"], "why": "<span lang=\"en\">fall, fell<\/span>"}, {"q": "run away", "ok": ["ran away"], "why": "<span lang=\"en\">run, ran<\/span>", "pic": "🏃"}, {"q": "hear a noise", "ok": ["heard a noise"], "why": "<span lang=\"en\">hear, heard<\/span>", "pic": "🔊"}, {"q": "look for a cat", "ok": ["looked for a cat"], "why": "Дұрыс етістік: <b lang=\"en\">-ed<\/b>.", "pic": "🐈"}]);
+exercise($('#bk4'),[{"q": "", "ok": ["suddenly"], "why": "Кенеттен: <b lang=\"en\">suddenly<\/b>.", "a": "w-suddenly.mp3"}, {"q": "", "ok": ["finally"], "why": "Ақырында: <b lang=\"en\">finally<\/b>.", "a": "w-finally.mp3"}, {"q": "", "ok": ["scared"], "why": "Қорқып кеткен: <b lang=\"en\">scared<\/b>.", "a": "w-scared.mp3"}, {"q": "", "ok": ["a noise", "noise"], "why": "Дыбыс, шу: <b lang=\"en\">a noise<\/b>.", "a": "w-noise.mp3"}]);
+</script></body></html>
