@@ -1,7 +1,7 @@
 // Daily Challenges: весь тест на одной странице, ученик никуда не уходит. Listening: плеер YouTube и ответы рядом. Reading: свой текст и вопросы рядом.
 // Тексты и вопросы чужих тестов сюда не копировать. passage = {title, sub, p:[абзацы]} (только свой текст) day = {n, part, title, intro, link|–, blocks:[{h, clip, tip, qs}], review:[clip]}
 // clip = [id видео, начало, конец в секундах]; q = {n, t:'text'|[варианты], a:[принимаемые ответы], show, why, pair, text, ev}
-// full = {id, parts:[[начало, конец] или [[начало, конец],...],...]}: один плеер на весь тест, вопросы свои на странице. Между частями 30 секунд на чтение, лишнее в видео пропускается, после проверки части можно переслушать
+// full = {id, parts:[[начало, конец] или [[начало, конец],...],...]}: один плеер на весь тест, вопросы свои на странице. Между частями full.pause (или 30) секунд на чтение, лишнее в видео пропускается, после проверки части можно переслушать
 // lab = подписи к вариантам в списке; box = рамка со списком (заголовки, слова); sum = предложения с пропусками идут одним текстом; passage.letters = буквы абзацев
 // text = вопрос, {} в нём = место для ответа; ev = точная цитата из passage, подсвечивается после проверки; строка вместо q = подзаголовок в заметках
 import {track} from '../results/track.js?v=3';
@@ -43,7 +43,7 @@ function player(full,onpart,say){
       p.pauseVideo();
       if(again!==null){again=-1;return}
       if(n===last){wait=Date.now()+4000;say('This is the end of the test. Check your spelling, then press “Check my answers”.');return}
-      i=c[n+1].k;next={k:i,until:Date.now()+30000};onpart(i);return}
+      i=c[n+1].k;next={k:i,until:Date.now()+(full.pause||30)*1000};onpart(i);return}
     const k=c.find(x=>t>=x.a-1&&t<x.b)?.k;
     if(again===null&&k!==undefined&&k!==i){i=k;onpart(k)}},300);
   return {again:n=>{again=n;next=null;say('');jump(first(n));p.playVideo()},reset:()=>{again=null;next=null;i=0;say('');p?.seekTo&&(jump(first(0)),p.pauseVideo())}};
@@ -54,7 +54,7 @@ export function start(d){
   $('main').innerHTML=`<p class="soft">Daily Challenge · Day ${d.n} · ${d.part}</p><h1>${d.title}</h1>${d.intro}
 ${d.link?`<p><a class="go" href="${esc(d.link[0])}" target="_blank" rel="noopener">${d.link[1]}</a></p>`:''}
 ${P?`<div class="read"><section class="txt" tabindex="0" aria-label="Reading passage"><h2>${P.title}</h2>${P.sub?`<p class="soft">${P.sub}</p>`:''}<div id="txt">${text()}</div></section>`:''}
-<form novalidate>${d.full?`<div class="pair full"><div class="vw"><iframe id="yt" class="vid" title="${esc(d.title)}" src="https://www.youtube.com/embed/${d.full.id}?start=${clips(d.full)[0].a}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p id="say" role="status" hidden></p><button type="button" class="sm" id="now" hidden>Start now</button><div id="why" hidden><p><b>Listen again</b></p>${d.full.parts.map((_,i)=>`<button type="button" class="alt sm" data-why="${i}">Part ${i+1}</button>`).join(' ')}</div></div><div class="side">`:''}${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?`<div class="pair"><div class="vw">${vid(b.clip,b.h)}</div><div class="side">`:''}${b.tip?`<p>${b.tip}</p>`:''}${b.box?`<div class="bx">${b.box}</div>`:''}
+<form novalidate>${d.full?`<div class="pair full"><div class="vw"><iframe id="yt" class="vid" title="${esc(d.title)}" src="https://www.youtube.com/embed/${d.full.id}?start=${Math.floor(clips(d.full)[0].a)}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p id="say" role="status" hidden></p><button type="button" class="sm" id="now" hidden>Start now</button><div id="why" hidden><p><b>Listen again</b></p>${d.full.parts.map((_,i)=>`<button type="button" class="alt sm" data-why="${i}">Part ${i+1}</button>`).join(' ')}</div></div><div class="side">`:''}${d.blocks.map(b=>`<h2>${b.h}</h2>${b.clip?`<div class="pair"><div class="vw">${vid(b.clip,b.h)}</div><div class="side">`:''}${b.tip?`<p>${b.tip}</p>`:''}${b.box?`<div class="bx">${b.box}</div>`:''}
 <ol class="qs${b.sum?' sum':''}">${b.qs.map(item).join('')}</ol>${b.clip?'</div></div>':''}`).join('')}
 ${d.full?'</div></div>':''}<p id="warn" class="x" role="alert" hidden></p><button type="submit">Check my answers</button> <button type="button" class="alt" id="again" hidden>Try again</button><div id="res" role="status" hidden></div></form>
 ${P?'</div>':''}<div id="rev"></div>${d.credit?`<p class="soft" style="margin-top:28px">${d.credit}</p>`:''}`;
