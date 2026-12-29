@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 3. People. Warm-up: Who Is It?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Warm-up: Who Is It?</h1>
+<p>Үшінші сабаққа қош келдіңіз! Сабақ соңында сіз:</p>
+<ul><li>адамдар мен мамандықтарды ағылшынша атайсыз;</li><li><b lang="en">I, you, he, she, it, we, they</b> есімдіктерін дұрыс қолданасыз;</li><li>суреттегі адам туралы айтасыз: <b lang="en">She’s a doctor.</b></li></ul>
+<h2>1. Есіңізде ме? Көпше түр</h2><p>Бір сөз жазыңыз.</p><div id="a"></div>
+<h2>2. Жылдам жауап</h2><div id="b"></div>
+<h2>3. Ойланып көріңіз</h2>
+<p>Қазақша ер адам туралы да, әйел туралы да, зат туралы да <b>«ол»</b> дейміз. Ағылшынша бұл үш түрлі сөз. Қайсысы екенін бүгін үйренесіз.</p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "one book, two ___", "ok": ["books"], "why": "Көп сөзге <span lang=\"en\">-s<\/span> жалғаймыз: <b lang=\"en\">books<\/b>.", "pic": "📕"}, {"q": "one watch, two ___", "ok": ["watches"], "why": "<span lang=\"en\">-ch<\/span> әріптерінен кейін <span lang=\"en\">-es<\/span> жалғанады: <b lang=\"en\">watches<\/b>.", "pic": "⌚"}, {"q": "one man, two ___", "ok": ["men"], "why": "Ерекше сөз: <span lang=\"en\">man<\/span>, <b lang=\"en\">men<\/b>.", "pic": "👨"}, {"q": "one woman, two ___", "ok": ["women"], "why": "Ерекше сөз: <span lang=\"en\">woman<\/span>, <b lang=\"en\">women<\/b>.", "pic": "👩"}, {"q": "one baby, two ___", "ok": ["babies"], "why": "<span lang=\"en\">y<\/span> түсіп, <span lang=\"en\">-ies<\/span> жалғанады: <b lang=\"en\">babies<\/b>.", "pic": "👶"}]);
+exercise($('#b'),[{"q": "What are these?", "opts": ["It’s a pen.", "They’re pens.", "This is pens."], "k": 1, "why": "<span lang=\"en\">What are these?<\/span> деген сұраққа <b lang=\"en\">They’re …<\/b> деп жауап береміз.", "pic": "🖊️🖊️"}, {"q": "How many apples?", "opts": ["Three.", "Red.", "An apple."], "k": 0, "why": "<b lang=\"en\">How many<\/b> сан туралы сұрайды.", "pic": "🍎🍎🍎"}, {"q": "twelve", "opts": ["2", "20", "12"], "k": 2, "why": "<b lang=\"en\">Twelve<\/b>: 12. <span lang=\"en\">Twenty<\/span>: 20."}]);
+</script></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 3. People. Reading: My Friends</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: My Friends</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>my friend</b></td><td>менің досым</td></tr><tr><td lang="en"><b>a cat</b></td><td>мысық</td></tr><tr><td lang="en"><b>Look at …</b></td><td>… қараңыз</td></tr><tr><td lang="en"><b>good friends</b></td><td>жақсы достар</td></tr></table></div>
+<h2>2. Оқыңыз</h2><p>Дана достарының суретін көрсетіп тұр. Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p>
+<div class="essay" lang="en"><p>Hi! I’m Dana. I’m a student. This is my friend Tom. He’s a cook. And this is Anna. She’s a doctor. These are my friends Marat and Madina. They’re teachers. Look at the cat! It’s big and grey. We’re good friends!</p></div>
+<audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio>
+<h2>3. <span lang="en">True</span> немесе <span lang="en">False</span>?</h2><p><b lang="en">True</b> дұрыс, <b lang="en">False</b> бұрыс.</p><div id="a"></div>
+<h2>4. Бұл кім немесе не?</h2><p>Мәтіннен сөйлемді тауып, есімдік кімді немесе нені білдіретінін таңдаңыз.</p><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Dana is a teacher.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">I’m a student.<\/i>"}, {"q": "Tom is a cook.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">He’s a cook.<\/i>"}, {"q": "Anna is a singer.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">She’s a doctor.<\/i>"}, {"q": "Marat and Madina are teachers.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">They’re teachers.<\/i>"}, {"q": "The cat is small.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">It’s big and grey.<\/i>"}]);
+exercise($('#b'),[{"q": "<b>He<\/b>’s a cook.", "opts": ["Tom", "Marat", "Dana"], "k": 0, "why": "Алдыңғы сөйлемге қараңыз: <i lang=\"en\">This is my friend Tom.<\/i>"}, {"q": "<b>She<\/b>’s a doctor.", "opts": ["Dana", "Anna", "Madina"], "k": 1, "why": "Алдыңғы сөйлемге қараңыз: <i lang=\"en\">And this is Anna.<\/i>"}, {"q": "<b>They<\/b>’re teachers.", "opts": ["Tom and Anna", "Marat and Madina", "Dana and Tom"], "k": 1, "why": "Алдыңғы сөйлемге қараңыз: <i lang=\"en\">These are my friends Marat and Madina.<\/i>"}, {"q": "<b>It<\/b>’s big and grey.", "opts": ["the friend", "the cat", "the bag"], "k": 1, "why": "Алдыңғы сөйлемге қараңыз: <i lang=\"en\">Look at the cat!<\/i>"}]);
+</script></body></html>

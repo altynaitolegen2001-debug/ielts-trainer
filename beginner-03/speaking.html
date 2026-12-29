@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 3. People. Speaking: Who’s This?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Speaking: Who’s This?</h1>
+<h2>1. Керек сөйлемдер</h2><div class="wrap"><table><tr><td lang="en"><b>Who’s this?</b></td><td>Бұл кім?</td></tr><tr><td lang="en"><b>Who are they?</b></td><td>Олар кім?</td></tr><tr><td lang="en"><b>This is my friend Dana.</b></td><td>Бұл менің досым Дана.</td></tr><tr><td lang="en"><b>Is she a doctor?</b></td><td>Ол дәрігер ме?</td></tr><tr><td lang="en"><b>And you?</b></td><td>Ал сіз ше?</td></tr></table></div>
+<h2>2. Тыңдап, қайталаңыз</h2><p>Марат Аннаның суреттерін көріп отыр. Зат туралы <b lang="en">What’s this?</b>, адам туралы <b lang="en">Who’s this?</b> деп сұраймыз.</p>
+<audio controls preload="none" src="whos-this.mp3" aria-label="Who’s this? әңгімесі"></audio><div class="dlg" lang="en"><p><b>Marat:</b> Who’s this?</p><p><b>Anna:</b> This is my friend Dana.</p><p><b>Marat:</b> Is she a doctor?</p><p><b>Anna:</b> No. She’s a student.</p><p><b>Marat:</b> And who are they?</p><p><b>Anna:</b> They’re Tom and Sam. They’re cooks.</p><p><b>Marat:</b> And you?</p><p><b>Anna:</b> I’m a teacher.</p></div>
+<h2>3. Суреттегі адам туралы айтыңыз</h2><p>Суретке қарап, толық сөйлем айтыңыз. Содан кейін суретті басып, өзіңізді тексеріңіз. Дауысыңыз жазылмайды.</p><ul id="c"></ul>
+<h2>4. Не дейсіз?</h2><div id="a"></div>
+<h2>5. Жұппен немесе жалғыз</h2>
+<ul><li><b>Екеу болсаңыз:</b> телефоныңыздағы суреттерді көрсетіп, кезекпен сұраңыз: <span lang="en">Who’s this?</span></li>
+<li><b>Жалғыз болсаңыз:</b> бес танысыңыз туралы бір-бір сөйлемнен айтыңыз: <span lang="en">This is Asel. She’s a teacher.</span></li></ul>
+<div class="task" lang="en"><p>Who’s this? This is my friend …</p><p>He’s a … / She’s a …</p><p>Who are they? They’re …</p><p>And you? I’m a …</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "👨‍✈️", "en": "He’s a pilot.", "kk": "Ол ұшқыш.", "a": "w-he-pilot.mp3"}, {"p": "👩‍🍳", "en": "She’s a cook.", "kk": "Ол аспаз.", "a": "w-she-cook.mp3"}, {"p": "👩‍🎨", "en": "She’s an artist.", "kk": "Ол суретші.", "a": "w-she-artist.mp3"}, {"p": "👨‍🌾", "en": "He’s a farmer.", "kk": "Ол фермер.", "a": "w-he-farmer.mp3"}, {"p": "<span style=\"font-size:40px;line-height:1.3;display:inline-block\">👨‍⚕️👩‍⚕️<\/span>", "en": "They’re doctors.", "kk": "Олар дәрігерлер.", "a": "w-they-doctors.mp3"}, {"p": "👩‍🎓", "en": "She’s a student.", "kk": "Ол студент.", "a": "w-she-student.mp3"}, {"p": "👨‍🎤", "en": "He’s a singer.", "kk": "Ол әнші.", "a": "w-he-singer.mp3"}, {"p": "<span style=\"font-size:40px;line-height:1.3;display:inline-block\">👩‍🏫👨‍🏫<\/span>", "en": "They’re teachers.", "kk": "Олар мұғалімдер.", "a": "w-they-teachers.mp3"}],true);
+exercise($('#a'),[{"q": "Who’s this?", "opts": ["It’s a bag.", "This is my friend Tom.", "They’re pens."], "k": 1, "why": "<b lang=\"en\">Who<\/b> адам туралы сұрайды.", "pic": "👨"}, {"q": "___ this? It’s a watch.", "opts": ["Who’s", "What’s"], "k": 1, "why": "Сағат зат, сондықтан <b lang=\"en\">What’s<\/b>.", "pic": "⌚"}, {"q": "Who are they?", "opts": ["They’re Tom and Anna.", "He’s Tom.", "She’s Anna."], "k": 0, "why": "Бірнеше адам немесе зат: <b lang=\"en\">they<\/b>.", "pic": "👨👩"}, {"q": "Is he a teacher?", "opts": ["No. She’s a cook.", "No. He’s a cook.", "No. It’s a cook."], "k": 1, "why": "Ер адам немесе ұл бала: <b lang=\"en\">he<\/b>.", "pic": "👨‍🍳"}]);
+</script></body></html>

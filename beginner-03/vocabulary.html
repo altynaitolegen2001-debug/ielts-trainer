@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 3. People. Vocabulary: People and Jobs</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: People and Jobs</h1>
+<h2>1. Тыңдап, қайталаңыз: адамдар</h2><p>Суретті басыңыз. Әр сөзді екі рет естисіз.</p><ul id="c"></ul>
+<h2>2. Тыңдап, қайталаңыз: мамандықтар</h2><ul id="j"></ul>
+<h2>3. Қай сөзді естідіңіз?</h2><div id="a"></div>
+<h2>4. Суретте кім?</h2><div id="d"></div>
+<h2>5. Кім не істейді?</h2><p>Жұмыс орнына қарап, мамандықты таңдаңыз.</p><div id="m"></div>
+<h2>6. Тыңдап, жазыңыз</h2><p>Естіген сөзді артиклімен бірге жазыңыз, мысалы: <b lang="en">a boy</b>.</p><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "👨", "en": "a man", "kk": "ер адам", "a": "w-man.mp3"}, {"p": "👩", "en": "a woman", "kk": "әйел", "a": "w-woman.mp3"}, {"p": "👦", "en": "a boy", "kk": "ұл бала", "a": "w-boy.mp3"}, {"p": "👧", "en": "a girl", "kk": "қыз бала", "a": "w-girl.mp3"}, {"p": "👶", "en": "a baby", "kk": "сәби", "a": "w-baby.mp3"}, {"p": "👭", "en": "a friend", "kk": "дос", "a": "w-friend.mp3"}]);
+cards($('#j'),[{"p": "👩‍🏫", "en": "a teacher", "kk": "мұғалім", "a": "w-teacher.mp3"}, {"p": "👨‍⚕️", "en": "a doctor", "kk": "дәрігер", "a": "w-doctor.mp3"}, {"p": "👨‍🎓", "en": "a student", "kk": "студент, оқушы", "a": "w-student.mp3"}, {"p": "👩‍🍳", "en": "a cook", "kk": "аспаз", "a": "w-cook.mp3"}, {"p": "👨‍🌾", "en": "a farmer", "kk": "фермер", "a": "w-farmer.mp3"}, {"p": "👨‍✈️", "en": "a pilot", "kk": "ұшқыш", "a": "w-pilot.mp3"}, {"p": "👩‍🎤", "en": "a singer", "kk": "әнші", "a": "w-singer.mp3"}, {"p": "👩‍🎨", "en": "an artist", "kk": "суретші", "a": "w-artist.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["a baby", "a boy", "a girl"], "k": 1, "why": "Ұл бала: <b lang=\"en\">a boy<\/b>.", "a": "w-boy.mp3"}, {"q": "", "opts": ["a woman", "a man", "a friend"], "k": 0, "why": "Әйел: <b lang=\"en\">a woman<\/b>.", "a": "w-woman.mp3"}, {"q": "", "opts": ["a student", "a cook", "a singer"], "k": 2, "why": "Әнші: <b lang=\"en\">a singer<\/b>.", "a": "w-singer.mp3"}, {"q": "", "opts": ["a teacher", "a farmer", "a doctor"], "k": 1, "why": "Фермер: <b lang=\"en\">a farmer<\/b>.", "a": "w-farmer.mp3"}, {"q": "", "opts": ["a pilot", "an artist", "a student"], "k": 0, "why": "Ұшқыш: <b lang=\"en\">a pilot<\/b>.", "a": "w-pilot.mp3"}]);
+exercise($('#d'),[{"q": "", "opts": ["a teacher", "a doctor", "a farmer"], "k": 0, "why": "Мұғалім: <b lang=\"en\">a teacher<\/b>.", "pic": "👩‍🏫"}, {"q": "", "opts": ["a boy", "a baby", "a girl"], "k": 2, "why": "Қыз бала: <b lang=\"en\">a girl<\/b>.", "pic": "👧"}, {"q": "", "opts": ["a pilot", "a cook", "a singer"], "k": 1, "why": "Аспаз: <b lang=\"en\">a cook<\/b>.", "pic": "👩‍🍳"}, {"q": "", "opts": ["a student", "a farmer", "a doctor"], "k": 2, "why": "Дәрігер: <b lang=\"en\">a doctor<\/b>.", "pic": "👨‍⚕️"}, {"q": "", "opts": ["an artist", "a teacher", "a singer"], "k": 0, "why": "Суретші: <b lang=\"en\">an artist<\/b>.", "pic": "👩‍🎨"}]);
+exercise($('#m'),[{"q": "", "opts": ["a cook", "a pilot", "an artist"], "k": 1, "why": "Ұшқыш: <b lang=\"en\">a pilot<\/b>.", "pic": "✈️"}, {"q": "", "opts": ["a doctor", "a farmer", "a singer"], "k": 0, "why": "Аурухана, дәрігер: <b lang=\"en\">a doctor<\/b>.", "pic": "🏥"}, {"q": "", "opts": ["a pilot", "a cook", "a teacher"], "k": 2, "why": "Мектеп, мұғалім: <b lang=\"en\">a teacher<\/b>.", "pic": "🏫"}, {"q": "", "opts": ["a doctor", "a singer", "a farmer"], "k": 1, "why": "Микрофон, әнші: <b lang=\"en\">a singer<\/b>.", "pic": "🎤"}]);
+exercise($('#b'),[{"q": "", "ok": ["a girl"], "why": "Қыз бала.", "pic": "👧", "a": "w-girl.mp3"}, {"q": "", "ok": ["a teacher"], "why": "Мұғалім.", "pic": "👩‍🏫", "a": "w-teacher.mp3"}, {"q": "", "ok": ["a student"], "why": "Студент, оқушы.", "pic": "👨‍🎓", "a": "w-student.mp3"}, {"q": "", "ok": ["a friend"], "why": "Дос.", "pic": "👭", "a": "w-friend.mp3"}, {"q": "", "ok": ["an artist"], "why": "Суретші.", "pic": "👩‍🎨", "a": "w-artist.mp3"}]);
+</script></body></html>
