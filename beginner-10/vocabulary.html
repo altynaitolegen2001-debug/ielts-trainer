@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 10. Can I Come In?. Vocabulary: In Class and at Work</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: In Class and at Work</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul>
+<p>Қарама-қарсы сөздер: <b lang="en">open, close</b> (ашу, жабу), <b lang="en">sit down, stand up</b> (отыру, тұру), <b lang="en">turn on, turn off</b> (қосу, өшіру).</p>
+<h2>2. Не естідіңіз?</h2><div id="a"></div><h2>3. Не істеу керек?</h2><p>Жағдайды оқып, сәйкес сөзді таңдаңыз.</p><div id="d"></div>
+<h2>4. Қарама-қарсысын жазыңыз</h2><div id="m"></div><h2>5. Тыңдап, жазыңыз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🚪", "en": "open the door", "kk": "есікті ашу", "a": "w-open-the-door.mp3"}, {"p": "🪟", "en": "close the window", "kk": "терезені жабу", "a": "w-close-the-window.mp3"}, {"p": "🪑", "en": "sit down", "kk": "отыру", "a": "w-sit-down.mp3"}, {"p": "🧍", "en": "stand up", "kk": "тұру", "a": "w-stand-up.mp3"}, {"p": "👂", "en": "listen", "kk": "тыңдау", "a": "w-listen.mp3"}, {"p": "📖", "en": "read", "kk": "оқу", "a": "w-read.mp3"}, {"p": "✍️", "en": "write", "kk": "жазу", "a": "w-write.mp3"}, {"p": "🔁", "en": "repeat", "kk": "қайталау", "a": "w-repeat.mp3"}, {"p": "🤝", "en": "help", "kk": "көмектесу", "a": "w-help.mp3"}, {"p": "⏳", "en": "wait", "kk": "күту", "a": "w-wait.mp3"}, {"p": "📵", "en": "turn off your phone", "kk": "телефонды өшіру", "a": "w-turn-off-your-phone.mp3"}, {"p": "➡️", "en": "come in", "kk": "кіру", "a": "w-come-in.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["write", "read", "wait"], "k": 2, "why": "Күту: <b lang=\"en\">wait<\/b>.", "a": "w-wait.mp3"}, {"q": "", "opts": ["sit down", "stand up", "come in"], "k": 0, "why": "Отыру: <b lang=\"en\">sit down<\/b>.", "a": "w-sit-down.mp3"}, {"q": "", "opts": ["wait", "read", "write"], "k": 2, "why": "Жазу: <b lang=\"en\">write<\/b>.", "a": "w-write.mp3"}, {"q": "", "opts": ["repeat", "help", "listen"], "k": 2, "why": "Тыңдау: <b lang=\"en\">listen<\/b>.", "a": "w-listen.mp3"}, {"q": "", "opts": ["open the door", "close the window", "turn off your phone"], "k": 1, "why": "Терезені жабу: <b lang=\"en\">close the window<\/b>.", "a": "w-close-the-window.mp3"}]);
+exercise($('#d'),[{"q": "Бөлме суық, жел соғып тұр.", "opts": ["sit down", "open the door", "close the window"], "k": 2, "why": "Терезені жабу: <b lang=\"en\">close the window<\/b>."}, {"q": "Киноға кірдіңіз, фильм басталды.", "opts": ["turn off your phone", "stand up", "repeat"], "k": 0, "why": "Телефонды өшіру: <b lang=\"en\">turn off your phone<\/b>."}, {"q": "Досыңыз ауыр қорап көтеріп келеді.", "opts": ["listen", "read", "help"], "k": 2, "why": "Көмектесу: <b lang=\"en\">help<\/b>."}, {"q": "Мұғалімнің сөзін естімей қалдыңыз. Мұғалім не істесін?", "opts": ["write", "repeat", "wait"], "k": 1, "why": "Қайталау: <b lang=\"en\">repeat<\/b>."}, {"q": "Досыңыз есіктің алдында тұр. Ол не істесін?", "opts": ["come in", "read", "sit down"], "k": 0, "why": "Кіру: <b lang=\"en\">come in<\/b>."}]);
+exercise($('#m'),[{"q": "open, …", "ok": ["close"], "why": "<span lang=\"en\">open<\/span>, <b lang=\"en\">close<\/b>."}, {"q": "sit down, …", "ok": ["stand up"], "why": "<span lang=\"en\">sit down<\/span>, <b lang=\"en\">stand up<\/b>."}, {"q": "turn off, …", "ok": ["turn on"], "why": "<span lang=\"en\">turn off<\/span>, <b lang=\"en\">turn on<\/b>."}]);
+exercise($('#b'),[{"q": "", "ok": ["read"], "why": "Оқу: <b lang=\"en\">read<\/b>.", "a": "w-read.mp3"}, {"q": "", "ok": ["help"], "why": "Көмектесу: <b lang=\"en\">help<\/b>.", "a": "w-help.mp3"}, {"q": "", "ok": ["listen"], "why": "Тыңдау: <b lang=\"en\">listen<\/b>.", "a": "w-listen.mp3"}, {"q": "", "ok": ["open the door"], "why": "Есікті ашу: <b lang=\"en\">open the door<\/b>.", "a": "w-open-the-door.mp3"}]);
+</script></body></html>

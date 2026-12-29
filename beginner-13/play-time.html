@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 13. Do You Like Pizza?. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Тамақ пен хобби атауларын жазыңыз. Әріп санына қараңыз. Суретті бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "swimming", "y": 4, "x": 4, "dn": true, "p": "🏊", "kk": "жүзу (спорт)"}, {"w": "chicken", "y": 6, "x": 2, "dn": false, "p": "🍗", "kk": "тауық еті"}, {"w": "cheese", "y": 4, "x": 0, "dn": false, "p": "🧀", "kk": "ірімшік"}, {"w": "tennis", "y": 10, "x": 2, "dn": false, "p": "🎾", "kk": "теннис"}, {"w": "salad", "y": 10, "x": 7, "dn": true, "p": "🥗", "kk": "салат"}, {"w": "pizza", "y": 13, "x": 3, "dn": false, "p": "🍕", "kk": "пицца"}, {"w": "films", "y": 8, "x": 1, "dn": false, "p": "🎬", "kk": "фильмдер"}, {"w": "music", "y": 0, "x": 0, "dn": true, "p": "🎵", "kk": "музыка"}, {"w": "meat", "y": 0, "x": 0, "dn": false, "p": "🥩", "kk": "ет"}, {"w": "soup", "y": 2, "x": 0, "dn": false, "p": "🍲", "kk": "сорпа, көже"}, {"w": "rice", "y": 1, "x": 5, "dn": true, "p": "🍚", "kk": "күріш"}, {"w": "fruit", "y": 1, "x": 4, "dn": false, "p": "🍎", "kk": "жеміс"}, {"w": "fish", "y": 0, "x": 7, "dn": true, "p": "🐟", "kk": "балық"}]);
+</script></body></html>

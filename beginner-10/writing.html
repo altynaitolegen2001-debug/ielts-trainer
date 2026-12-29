@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 10. Can I Come In?. Writing: A Message to a Friend</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: A Message to a Friend</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi, Sam! Can you help me today? I’m at work and my parents are at home. Can you open the door and give them my key? The key is in your bag. Please don’t call me, but you can write a message. Thank you! Dana</p></div><p><b lang="en">give</b>: беру. <b lang="en">call</b>: қоңырау шалу. <b lang="en">a message</b>: хабарлама. <b lang="en">them</b>: оларға.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Досыңызға көмек сұрап хабарлама жазыңыз. Екі өтініш және бір «істеме» деген сөйлем болсын. Кемінде бес сөйлем жазыңыз.</p><div class="task" lang="en"><p>Hi, … ! Can you help me, please?</p><p>I’m at … and I can’t …</p><p>Can you … ? / Please …</p><p>Don’t …, please. Thank you!</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Сұрақтарда сұрақ белгісі бар.</span></label><label class="o"><input type="checkbox"><span><span lang="en">Please</span> немесе <span lang="en">Thank you</span> бар.</span></label><label class="o"><input type="checkbox"><span><span lang="en">Don’t</span> сөзінен кейін етістік жалғаусыз.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi, Aidana! Can you help me, please? I’m at home and I’m very tired. Can you write an email to our teacher? And can you read my homework? Don’t call Tom, please. Thank you! Marat</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Өтініштеріңіз <b lang="en">Can you …?</b> деп басталды ма, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Dana Сэмнен не сұрайды?", "opts": ["Can I help you?", "Can you help me today?", "Can you call me?"], "k": 1, "why": "Өтініш (сіз істейсіз): <b lang=\"en\">Can you …?<\/b>"}, {"q": "Dana-ға қоңырау шалуға бола ма?", "opts": ["Yes, call me.", "Yes, you can call me.", "No. Please don’t call me."], "k": 2, "why": "«Істеме» деу үшін басына <b lang=\"en\">Don’t<\/b> қосамыз: <b lang=\"en\">Don’t wait.<\/b>"}, {"q": "Can you ___ the door?", "opts": ["to open", "open", "opens"], "k": 1, "why": "<b lang=\"en\">Can you<\/b> сөзінен кейін етістік жалғаусыз.", "pic": "🚪"}]);
+writing({key:'beginner-10-write',min:5});
+</script></body></html>

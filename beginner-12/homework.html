@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 12. My Family Essay. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>2. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Эссені оқып беріңіз</h2><p>Writing бөлімінде жазған эссеңізді отбасыңызға немесе досыңызға дауыстап оқып беріңіз. Содан кейін мәтінге қарамай айтып көріңіз.</p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#b'),[{"q": "I have small family.", "ok": ["I have a small family", "I’ve got a small family"], "why": "<b lang=\"en\">A big family<\/b>: сын есім тұрса да, жекеше зат есімге <b lang=\"en\">a<\/b> керек."}, {"q": "My father like chess.", "ok": ["My father likes chess"], "why": "<b lang=\"en\">He, she<\/b> және бір адам болса, етістікке <b lang=\"en\">-s<\/b> қосылады: <span lang=\"en\">He likes tea.<\/span>"}, {"q": "This is my mother. His name is Aigul.", "ok": ["This is my mother. Her name is Aigul", "Her name is Aigul"], "why": "Әйел адам: <b lang=\"en\">her<\/b>."}, {"q": "We goes to the park.", "ok": ["We go to the park"], "why": "<b lang=\"en\">I, you, we, they<\/b> сөздерімен етістік өзгермейді: <span lang=\"en\">We cook together.<\/span>"}]);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Біз бірге шай ішеміз.<\/span>", "ok": ["We drink tea together"], "why": "<b lang=\"en\">I, you, we, they<\/b> сөздерімен етістік өзгермейді: <span lang=\"en\">We cook together.<\/span>", "pic": "🫖"}, {"q": "<span lang=\"kk\">Менің анам музыканы ұнатады.<\/span>", "ok": ["My mother likes music", "My mum likes music"], "why": "<b lang=\"en\">He, she<\/b> және бір адам болса, етістікке <b lang=\"en\">-s<\/b> қосылады: <span lang=\"en\">He likes tea.<\/span>", "pic": "🎵"}, {"q": "<span lang=\"kk\">Менің отбасым үлкен.<\/span>", "ok": ["My family is big", "I have a big family", "I’ve got a big family", "My family’s big"], "why": "<b lang=\"en\">A big family<\/b>: сын есім тұрса да, жекеше зат есімге <b lang=\"en\">a<\/b> керек.", "pic": "👨‍👩‍👧‍👦"}]);
+crossword($('#cw'),[{"w": "together", "y": 2, "x": 7, "dn": true, "p": "", "kk": "бірге"}, {"w": "shopping", "y": 4, "x": 0, "dn": false, "p": "🛒", "kk": "дүкен аралау (go …)"}, {"w": "birthday", "y": 3, "x": 5, "dn": true, "p": "🎂", "kk": "туған күн"}, {"w": "family", "y": 10, "x": 0, "dn": false, "p": "👨‍👩‍👧‍👦", "kk": "отбасы"}, {"w": "dinner", "y": 9, "x": 3, "dn": true, "p": "🍲", "kk": "кешкі ас"}, {"w": "films", "y": 10, "x": 0, "dn": true, "p": "📺", "kk": "фильмдер"}, {"w": "house", "y": 4, "x": 1, "dn": true, "p": "🏠", "kk": "үй"}, {"w": "games", "y": 0, "x": 0, "dn": true, "p": "🎲", "kk": "ойындар"}, {"w": "park", "y": 4, "x": 3, "dn": true, "p": "🌳", "kk": "саябақ"}, {"w": "tea", "y": 8, "x": 0, "dn": false, "p": "🫖", "kk": "шай"}, {"w": "travel", "y": 14, "x": 2, "dn": false, "p": "✈️", "kk": "саяхаттау"}]);
+</script></body></html>

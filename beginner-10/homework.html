@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 10. Can I Come In?. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Дауыстап айтыңыз</h2><p>Келесі сабаққа дейін күн сайын екі өтінішті ағылшынша айтып көріңіз: <span lang="en">Can you close the door, please?</span></p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Сіз маған көмектесе аласыз ба?<\/span>", "ok": ["Can you help me", "Can you help me, please"], "why": "Өтініш (сіз істейсіз): <b lang=\"en\">Can you …?<\/b>", "pic": "🤝"}, {"q": "<span lang=\"kk\">Осында отыруға бола ма?<\/span>", "ok": ["Can I sit here", "Can I sit down here", "Can I sit here, please"], "why": "Рұқсат сұрау (мен істеймін): <b lang=\"en\">Can I …?<\/b>", "pic": "🪑"}, {"q": "<span lang=\"kk\">Телефонды өшірмеңіз.<\/span>", "ok": ["Don’t turn off the phone", "Don’t turn off your phone", "Do not turn off the phone", "Do not turn off your phone", "Don’t turn the phone off", "Don’t turn your phone off"], "why": "«Істеме» деу үшін басына <b lang=\"en\">Don’t<\/b> қосамыз: <b lang=\"en\">Don’t wait.<\/b>", "pic": "📱"}, {"q": "<span lang=\"kk\">Ол жүзе ала ма? (Том)<\/span>", "ok": ["Can he swim", "Can Tom swim"], "why": "Сұрақта <b lang=\"en\">can<\/b> бірінші тұрады: <span lang=\"en\">Can he swim?<\/span>", "pic": "🏊"}]);
+exercise($('#b'),[{"q": "You can swim?", "ok": ["Can you swim"], "why": "Сұрақта <b lang=\"en\">can<\/b> бірінші тұрады: <span lang=\"en\">Can he swim?<\/span>"}, {"q": "Can you to repeat, please?", "ok": ["Can you repeat, please", "Can you repeat please"], "why": "<b lang=\"en\">Can<\/b> сөзінен кейін <span lang=\"en\">to<\/span> жоқ."}, {"q": "Not close the door.", "ok": ["Don’t close the door", "Do not close the door"], "why": "«Істеме» деу үшін басына <b lang=\"en\">Don’t<\/b> қосамыз: <b lang=\"en\">Don’t wait.<\/b>"}, {"q": "Can he plays chess?", "ok": ["Can he play chess"], "why": "Сұрақта <b lang=\"en\">can<\/b> бірінші тұрады: <span lang=\"en\">Can he swim?<\/span>"}]);
+crossword($('#cw'),[{"w": "listen", "y": 4, "x": 3, "dn": true, "p": "👂", "kk": "тыңдау"}, {"w": "repeat", "y": 8, "x": 2, "dn": false, "p": "🔁", "kk": "қайталау"}, {"w": "please", "y": 5, "x": 6, "dn": true, "p": "🙏", "kk": "өтінемін"}, {"w": "close", "y": 6, "x": 0, "dn": false, "p": "", "kk": "жабу"}, {"w": "read", "y": 10, "x": 5, "dn": false, "p": "📖", "kk": "оқу"}, {"w": "open", "y": 5, "x": 5, "dn": false, "p": "🚪", "kk": "ашу"}, {"w": "help", "y": 4, "x": 1, "dn": false, "p": "🤝", "kk": "көмектесу"}, {"w": "stand", "y": 2, "x": 8, "dn": true, "p": "🧍", "kk": "тұру (… up)"}, {"w": "write", "y": 0, "x": 2, "dn": true, "p": "✍️", "kk": "жазу"}, {"w": "wait", "y": 3, "x": 5, "dn": false, "p": "⏳", "kk": "күту"}, {"w": "sit", "y": 2, "x": 1, "dn": false, "p": "🪑", "kk": "отыру (… down)"}]);
+</script></body></html>

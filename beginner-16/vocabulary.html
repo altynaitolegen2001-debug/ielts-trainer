@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 16. I Love This Song. Vocabulary: Films and Music</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Films and Music</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul><p><b lang="en">An actor</b> ер адамға да, әйел адамға да айтылады. Пікір айту үшін: <b lang="en">great, funny, sad, interesting, exciting, boring</b>.</p>
+<h2>2. Не естідіңіз?</h2><div id="a"></div><h2>3. Бұл не немесе кім?</h2><div id="d"></div><h2>4. Анықтамасын оқыңыз</h2><div id="m"></div><h2>5. Тыңдап, жазыңыз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🎬", "en": "a film", "kk": "фильм", "a": "w-film.mp3"}, {"p": "🎶", "en": "a song", "kk": "ән", "a": "w-song.mp3"}, {"p": "👩‍🎤", "en": "a singer", "kk": "әнші", "a": "w-singer.mp3"}, {"p": "🎭", "en": "an actor", "kk": "актёр", "a": "w-actor.mp3"}, {"p": "🎸", "en": "a band", "kk": "музыкалық топ", "a": "w-band.mp3"}, {"p": "🐭", "en": "a cartoon", "kk": "мультфильм", "a": "w-cartoon.mp3"}, {"p": "😂", "en": "a comedy", "kk": "комедия", "a": "w-comedy.mp3"}, {"p": "🏟️", "en": "a concert", "kk": "концерт", "a": "w-concert.mp3"}, {"p": "🎟️", "en": "a ticket", "kk": "билет", "a": "w-ticket.mp3"}, {"p": "🍿", "en": "a cinema", "kk": "кинотеатр", "a": "w-cinema.mp3"}, {"p": "⭐", "en": "a star", "kk": "жұлдыз", "a": "w-star.mp3"}, {"p": "📖", "en": "a story", "kk": "оқиға, хикая", "a": "w-story.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["a star", "a singer", "a song"], "k": 2, "why": "Ән: <b lang=\"en\">a song<\/b>.", "a": "w-song.mp3"}, {"q": "", "opts": ["a cartoon", "a concert", "a comedy"], "k": 2, "why": "Комедия: <b lang=\"en\">a comedy<\/b>.", "a": "w-comedy.mp3"}, {"q": "", "opts": ["a cinema", "an actor", "a ticket"], "k": 2, "why": "Билет: <b lang=\"en\">a ticket<\/b>.", "a": "w-ticket.mp3"}, {"q": "", "opts": ["a comedy", "a star", "a story"], "k": 2, "why": "Оқиға, хикая: <b lang=\"en\">a story<\/b>.", "a": "w-story.mp3"}, {"q": "", "opts": ["a film", "a band", "a song"], "k": 1, "why": "Музыкалық топ: <b lang=\"en\">a band<\/b>.", "a": "w-band.mp3"}]);
+exercise($('#d'),[{"q": "", "opts": ["a singer", "an actor", "a song"], "k": 0, "why": "Әнші: <b lang=\"en\">a singer<\/b>.", "pic": "👩‍🎤"}, {"q": "", "opts": ["a star", "a ticket", "a story"], "k": 1, "why": "Билет: <b lang=\"en\">a ticket<\/b>.", "pic": "🎟️"}, {"q": "", "opts": ["a concert", "a cartoon", "a cinema"], "k": 0, "why": "Концерт: <b lang=\"en\">a concert<\/b>.", "pic": "🏟️"}, {"q": "", "opts": ["a band", "a song", "a film"], "k": 2, "why": "Фильм: <b lang=\"en\">a film<\/b>.", "pic": "🎬"}]);
+exercise($('#m'),[{"q": "This person can sing very well.", "opts": ["a singer", "an actor", "a ticket"], "k": 0, "why": "Әнші: <b lang=\"en\">a singer<\/b>."}, {"q": "It’s a very funny film.", "opts": ["a comedy", "a story", "a concert"], "k": 0, "why": "Комедия: <b lang=\"en\">a comedy<\/b>."}, {"q": "You can watch films here.", "opts": ["a star", "a cinema", "a band"], "k": 1, "why": "Кинотеатр: <b lang=\"en\">a cinema<\/b>."}, {"q": "Children like it. For example, Shrek.", "opts": ["a ticket", "a cartoon", "an actor"], "k": 1, "why": "Мультфильм: <b lang=\"en\">a cartoon<\/b>."}]);
+exercise($('#b'),[{"q": "", "ok": ["a film", "film"], "why": "Фильм: <b lang=\"en\">a film<\/b>.", "a": "w-film.mp3"}, {"q": "", "ok": ["a singer", "singer"], "why": "Әнші: <b lang=\"en\">a singer<\/b>.", "a": "w-singer.mp3"}, {"q": "", "ok": ["a star", "star"], "why": "Жұлдыз: <b lang=\"en\">a star<\/b>.", "a": "w-star.mp3"}, {"q": "", "ok": ["a concert", "concert"], "why": "Концерт: <b lang=\"en\">a concert<\/b>.", "a": "w-concert.mp3"}]);
+</script></body></html>

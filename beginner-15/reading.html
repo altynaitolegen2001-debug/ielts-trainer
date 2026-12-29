@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 15. Better Answers. Reading: Two Answers</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: Two Answers</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>an answer</b></td><td>жауап</td></tr><tr><td lang="en"><b>a question</b></td><td>сұрақ</td></tr><tr><td lang="en"><b>says</b></td><td>айтады</td></tr><tr><td lang="en"><b>a song</b></td><td>ән</td></tr></table></div>
+<h2>2. Оқыңыз</h2><p>Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p><div class="essay" lang="en"><p>Our teacher has got one question: Do you like music? Arman’s answer is short. He says: Yes, I do. Aliya’s answer is long. She says: Yes, I do! I’m crazy about music. I like plenty of songs, for instance, Kazakh songs and English songs. However, my favourite music is Italian because it’s really beautiful. I can sing, but I can’t play the guitar. The teacher is happy. Great answer, Aliya!</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio>
+<h2>3. <span lang="en">True</span> немесе <span lang="en">False</span>?</h2><p><b lang="en">True</b> дұрыс, <b lang="en">False</b> бұрыс.</p><div id="a"></div><h2>4. Синонимін мәтіннен табыңыз</h2><p>Бір немесе екі сөз жазыңыз.</p><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Arman’s answer is long.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">Arman’s answer is short.<\/i>"}, {"q": "Aliya likes music.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">I’m crazy about music.<\/i>"}, {"q": "Her favourite music is English.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">my favourite music is Italian<\/i>"}, {"q": "Aliya can sing.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">I can sing, but I can’t play the guitar.<\/i>"}, {"q": "The teacher likes Aliya’s answer.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">Great answer, Aliya!<\/i>"}]);
+exercise($('#b'),[{"q": "for example", "ok": ["for instance"], "why": "Мағынасы жақын: <span lang=\"en\">for example<\/span>, <b lang=\"en\">for instance<\/b>."}, {"q": "a lot of", "ok": ["plenty of"], "why": "Мағынасы жақын: <span lang=\"en\">a lot of<\/span>, <b lang=\"en\">plenty of<\/b>."}, {"q": "very", "ok": ["really"], "why": "Мағынасы жақын: <span lang=\"en\">very<\/span>, <b lang=\"en\">really<\/b>."}, {"q": "but", "ok": ["however"], "why": "Мағынасы жақын: <span lang=\"en\">but<\/span>, <b lang=\"en\">however<\/b>."}]);
+</script></body></html>

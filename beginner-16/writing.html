@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 16. I Love This Song. Writing: My Favourite Film or Singer</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: My Favourite Film or Singer</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>My favourite film is Shrek. It’s a cartoon, but adults like it, too. I think it’s a great film because the story is really funny. Shrek is big and green. He’s angry, but he’s very kind. I love him! His best friend is Donkey. I like them because they’re good friends.</p></div><p><b lang="en">adults</b>: ересектер. <b lang="en">too</b>: да, де.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Сүйікті фильміңіз, әніңіз немесе әншіңіз туралы кемінде бес сөйлем жазыңыз.</p><div class="task" lang="en"><p>My favourite … is …</p><p>It’s a … / He’s a … / She’s a …</p><p>I think … because …</p><p>I like him / her / it / them because …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><span lang="en">I think</span> бар.</span></label><label class="o"><input type="checkbox"><span><span lang="en">Because</span> сөзінен кейін толық сөйлем бар.</span></label><label class="o"><input type="checkbox"><span>Кемінде бір рет <span lang="en">him, her, it</span> немесе <span lang="en">them</span> бар.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>My favourite singer is my sister! Her name is Alua. She can sing and play the guitar. I think she’s great because her songs are really beautiful. I love her. Come to our house and listen to her!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Етістіктен кейін <b lang="en">him, her, it, them</b> тұр ма, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Неге бұл фильм ұнайды?", "opts": ["Because Shrek is green.", "Because the story is really funny.", "Because it’s short."], "k": 1, "why": "Мәтінде: <i lang=\"en\">because the story is really funny<\/i>", "pic": "🎬"}, {"q": "I love ___ ! (Shrek)", "opts": ["his", "he", "him"], "k": 2, "why": "Етістіктен кейін <b lang=\"en\">me, you, him, her, it, us, them<\/b> тұрады, алдында <span lang=\"en\">I, you, he, she, it, we, they<\/span>."}, {"q": "I like ___ because they’re good friends.", "opts": ["them", "they", "their"], "k": 0, "why": "Етістіктен кейін <b lang=\"en\">me, you, him, her, it, us, them<\/b> тұрады, алдында <span lang=\"en\">I, you, he, she, it, we, they<\/span>."}]);
+writing({key:'beginner-16-write',min:5});
+</script></body></html>

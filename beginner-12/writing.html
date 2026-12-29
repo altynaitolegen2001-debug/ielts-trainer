@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 12. My Family Essay. Writing: My Family</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: My Family</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>My name is Marat. I’m 18 and I’m from Shymkent. I’m a student. I have a big family: my father, my mother, my grandmother, my two sisters and me. This is my father. His name is Murat. He’s 45 and he’s a doctor. He’s serious, but he’s very kind. This is my mother. Her name is Madina. She’s a nurse and she likes ice cream. We cook dinner and watch films together. I love my family because they’re kind and funny.</p></div><p>Мәтіндегі бес бөлікті табыңыз: I, my family, my father, my mother, together, the end.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Отбасыңыз туралы 8–10 сөйлем жазыңыз. Жоспар бойынша жүріңіз: өзіңіз, отбасыңыз, екі адам, бірге не істейсіздер, неге жақсы көресіз. Қаласаңыз, есімдерді ойдан қойыңыз.</p><div class="task" lang="en"><p>My name is … I’m … and I’m from …</p><p>I have a … family: my …, my … and me.</p><p>This is my … His / Her name is … He’s / She’s … and he / she likes …</p><p>We … together.</p><p>I love my family because …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><span lang="en">I have a big / small family</span>: <span lang="en">a</span> бар.</span></label><label class="o"><input type="checkbox"><span>Ер адам: <span lang="en">his</span>, әйел адам: <span lang="en">her</span>.</span></label><label class="o"><input type="checkbox"><span><span lang="en">He / she likes</span>: соңында <span lang="en">-s</span> бар.</span></label><label class="o"><input type="checkbox"><span><span lang="en">And, but, because</span> сөздерінің кемінде екеуі бар.</span></label><label class="o"><input type="checkbox"><span>Аттар мен қалалар бас әріптен басталады.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>My name is Aliya. I’m 20 and I’m from Almaty. I’m a teacher. I have a small family: my mother, my brother and me. This is my mother. Her name is Saule. She’s an engineer. She’s hardworking and she likes music. This is my brother. His name is Arman. He’s clever, but he’s lazy! We go shopping and drink tea together. I love my family because they’re kind and funny.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Соңғы сөйлемде <b lang="en">because</b> бар ма, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Marat эссені неден бастайды?", "opts": ["Бірге не істейтінінен", "Әкесінен", "Өзінен: аты, жасы, қаласы"], "k": 2, "why": "Бірінші бөлік: I."}, {"q": "He’s serious, ___ he’s very kind.", "opts": ["but", "and", "because"], "k": 0, "why": "Екі қарсы ой."}, {"q": "Соңғы сөйлемде не бар?", "opts": ["Мекенжай", "Сұрақ", "Себеп: because …"], "k": 2, "why": "<b lang=\"en\">I love my family because …<\/b>"}]);
+writing({key:'beginner-12-write',min:8});
+</script></body></html>

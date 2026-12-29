@@ -30,7 +30,7 @@ export function exercise(el,data){
   const check=()=>{let ok=0;const log=[];
     $$('.qs>li',el).forEach((li,i)=>{const d=data[i],v=d.opts?$('input:checked',li)?.value:$('input',li).value.trim();
       const none=v==null||v==='',good=!none&&(d.opts?+v===d.k:d.ok.some(o=>norm(o)===norm(v)));ok+=good;
-      log.push({q:[d.pic,plain(d.q)||(d.a?'🔊 '+d.a.replace(/^[wlj]-|\.mp3$/g,''):'')].filter(Boolean).join(' '),a:none?'':d.opts?plain(d.opts[v]):v,k:d.opts?plain(d.opts[d.k]):d.show||d.ok[0],ok:!!good});
+      log.push({q:[d.pic,plain(d.q)||(d.a?'🔊 '+d.a.replace(/^.*\/|\.mp3$/g,'').replace(/^[wlj]-/,''):'')].filter(Boolean).join(' '),a:none?'':d.opts?plain(d.opts[v]):v,k:d.opts?plain(d.opts[d.k]):d.show||d.ok[0],ok:!!good});
       const f=$('.fb',li);f.innerHTML=(good?'<b class="y">✓ Дұрыс</b>':`<b class="x">${none?'Жауап жоқ.':'✗ Қате.'}</b> Дұрыс жауабы: <b lang="en">${d.opts?d.opts[d.k]:d.show||d.ok[0]}</b>`)+(d.why?`<p>${d.why}</p>`:'');f.hidden=false;
       $$('input',li).forEach(x=>x.disabled=true)});
     $('.sc',el).textContent=`Нәтиже: ${ok} / ${data.length}`;$('[data-check]',el).hidden=true;$('[data-again]',el).hidden=false;

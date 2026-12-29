@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 16. I Love This Song. Listening: A Film for Us</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Listening: A Film for Us</h1>
+<p>Том мен Анна кино туралы сөйлесіп отыр.</p><h2>1. Тыңдамас бұрын</h2><div class="wrap"><table><tr><td lang="en"><b>a new cartoon</b></td><td>жаңа мультфильм</td></tr><tr><td lang="en"><b>comedies</b></td><td>комедиялар</td></tr><tr><td lang="en"><b>Look!</b></td><td>Қарашы!</td></tr></table></div><h2>2. Кімге не ұнайды?</h2><p>Алдымен сұрақтарды оқыңыз. Содан кейін екі рет тыңдаңыз.</p><audio controls preload="none" src="listening.mp3" aria-label="Әңгіме"></audio><div id="a"></div><h2>3. Тағы бір рет тыңдап, жазыңыз</h2><div id="b"></div><details><summary>Әңгіменің мәтінін ашу</summary><div class="dlg" lang="en" style="margin-top:12px"><p><b>Anna:</b> Tom, have you got a favourite film?</p><p><b>Tom:</b> Yes, I have. It’s a comedy. I love it!</p><p><b>Anna:</b> Why do you like it?</p><p><b>Tom:</b> Because the story is really funny and the actors are great.</p><p><b>Anna:</b> I don’t like comedies. I think they’re boring.</p><p><b>Tom:</b> What films do you like?</p><p><b>Anna:</b> I’m crazy about cartoons! I can watch them with my sister.</p><p><b>Tom:</b> Look, I’ve got three tickets for a new cartoon.</p><p><b>Anna:</b> Great! How much is a ticket?</p><p><b>Tom:</b> It’s five pounds.</p></div></details>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Tom’s favourite film is a …", "opts": ["concert", "comedy", "cartoon"], "k": 1, "why": "Әңгімеде: <i lang=\"en\">It’s a comedy. I love it!<\/i>", "pic": "🎬"}, {"q": "Why does he like it?", "opts": ["Because the story is funny.", "Because it’s short.", "Because it’s old."], "k": 0, "why": "Әңгімеде: <i lang=\"en\">Because the story is really funny and the actors are great.<\/i>"}, {"q": "Anna thinks comedies are …", "opts": ["sad", "great", "boring"], "k": 2, "why": "Әңгімеде: <i lang=\"en\">I don’t like comedies. I think they’re boring.<\/i>", "pic": "🥱"}, {"q": "Anna can watch cartoons with her …", "opts": ["sister", "brother", "mother"], "k": 0, "why": "Әңгімеде: <i lang=\"en\">I can watch them with my sister.<\/i>"}]);
+exercise($('#b'),[{"q": "Tom has got ___ tickets.", "ok": ["three", "3"], "why": "Әңгімеде: <i lang=\"en\">I’ve got three tickets for a new cartoon.<\/i>", "pic": "🎟️"}, {"q": "A ticket is £… ", "ok": ["5", "£5", "five", "5.00"], "why": "Әңгімеде: <i lang=\"en\">It’s five pounds.<\/i>", "pic": "💷"}, {"q": "I’m crazy ___ cartoons.", "ok": ["about"], "why": "Әңгімеде: <i lang=\"en\">I’m crazy about cartoons!<\/i>", "pic": "🐭"}]);
+</script></body></html>

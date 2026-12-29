@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 9. I Can Do It. Vocabulary: Actions</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Actions</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul><p>Аспаптың алдында <b lang="en">the</b> бар: <span lang="en">play the guitar</span>. Ойынның алдында жоқ: <span lang="en">play football</span>.</p>
+<h2>2. Не естідіңіз?</h2><div id="a"></div><h2>3. Суретте не істейді?</h2><div id="d"></div>
+<h2>4. Сөз тіркесін аяқтаңыз</h2><div id="m"></div><h2>5. Тыңдап, жазыңыз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🏊", "en": "swim", "kk": "жүзу", "a": "w-swim.mp3"}, {"p": "🏃", "en": "run", "kk": "жүгіру", "a": "w-run.mp3"}, {"p": "💃", "en": "dance", "kk": "билеу", "a": "w-dance.mp3"}, {"p": "🎤", "en": "sing", "kk": "ән айту", "a": "w-sing.mp3"}, {"p": "🍳", "en": "cook", "kk": "тамақ пісіру", "a": "w-cook.mp3"}, {"p": "🎨", "en": "draw", "kk": "сурет салу", "a": "w-draw.mp3"}, {"p": "🚗", "en": "drive", "kk": "көлік жүргізу", "a": "w-drive.mp3"}, {"p": "🚴", "en": "ride a bike", "kk": "велосипед тебу", "a": "w-ride-a-bike.mp3"}, {"p": "⚽", "en": "play football", "kk": "футбол ойнау", "a": "w-play-football.mp3"}, {"p": "♟️", "en": "play chess", "kk": "шахмат ойнау", "a": "w-play-chess.mp3"}, {"p": "🎸", "en": "play the guitar", "kk": "гитара тарту", "a": "w-play-the-guitar.mp3"}, {"p": "🗣️", "en": "speak English", "kk": "ағылшынша сөйлеу", "a": "w-speak-english.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["run", "drive", "draw"], "k": 0, "why": "Жүгіру: <b lang=\"en\">run<\/b>.", "a": "w-run.mp3"}, {"q": "", "opts": ["sing", "dance", "swim"], "k": 0, "why": "Ән айту: <b lang=\"en\">sing<\/b>.", "a": "w-sing.mp3"}, {"q": "", "opts": ["draw", "run", "drive"], "k": 0, "why": "Сурет салу: <b lang=\"en\">draw<\/b>.", "a": "w-draw.mp3"}, {"q": "", "opts": ["play football", "play chess", "play the guitar"], "k": 1, "why": "Шахмат ойнау: <b lang=\"en\">play chess<\/b>.", "a": "w-play-chess.mp3"}, {"q": "", "opts": ["swim", "speak English", "cook"], "k": 2, "why": "Тамақ пісіру: <b lang=\"en\">cook<\/b>.", "a": "w-cook.mp3"}]);
+exercise($('#d'),[{"q": "", "opts": ["swim", "sing", "run"], "k": 0, "why": "Жүзу: <b lang=\"en\">swim<\/b>.", "pic": "🏊"}, {"q": "", "opts": ["dance", "drive", "ride a bike"], "k": 2, "why": "Велосипед тебу: <b lang=\"en\">ride a bike<\/b>.", "pic": "🚴"}, {"q": "", "opts": ["play chess", "sing", "play the guitar"], "k": 2, "why": "Гитара тарту: <b lang=\"en\">play the guitar<\/b>.", "pic": "🎸"}, {"q": "", "opts": ["cook", "speak English", "draw"], "k": 0, "why": "Тамақ пісіру: <b lang=\"en\">cook<\/b>.", "pic": "🍳"}, {"q": "", "opts": ["draw", "ride a bike", "drive"], "k": 2, "why": "Көлік жүргізу: <b lang=\"en\">drive<\/b>.", "pic": "🚗"}]);
+exercise($('#m'),[{"q": "___ a bike", "opts": ["play", "ride", "drive"], "k": 1, "why": "Велосипедпен: <b lang=\"en\">ride a bike<\/b>."}, {"q": "___ a car", "opts": ["drive", "ride", "run"], "k": 0, "why": "Көлікпен: <b lang=\"en\">drive a car<\/b>."}, {"q": "play ___", "opts": ["the football", "a football", "football"], "k": 2, "why": "Аспаптың алдында <b lang=\"en\">the<\/b> бар: <span lang=\"en\">play the guitar<\/span>. Ойынның алдында жоқ: <span lang=\"en\">play football<\/span>."}, {"q": "play ___", "opts": ["the guitar", "guitar", "a guitar"], "k": 0, "why": "Аспаптың алдында <b lang=\"en\">the<\/b> бар: <span lang=\"en\">play the guitar<\/span>. Ойынның алдында жоқ: <span lang=\"en\">play football<\/span>."}, {"q": "___ Kazakh", "opts": ["speak", "sing", "say"], "k": 0, "why": "Тілде сөйлеу: <b lang=\"en\">speak<\/b>."}]);
+exercise($('#b'),[{"q": "", "ok": ["dance"], "why": "Билеу: <b lang=\"en\">dance<\/b>.", "a": "w-dance.mp3"}, {"q": "", "ok": ["swim"], "why": "Жүзу: <b lang=\"en\">swim<\/b>.", "a": "w-swim.mp3"}, {"q": "", "ok": ["drive"], "why": "Көлік жүргізу: <b lang=\"en\">drive<\/b>.", "a": "w-drive.mp3"}, {"q": "", "ok": ["play football"], "why": "Футбол ойнау: <b lang=\"en\">play football<\/b>.", "a": "w-play-football.mp3"}]);
+</script></body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 17. Review: This Is Me. Writing: This Is Me</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: This Is Me</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>This is me! My name is Marco. I’m 22 years old and I’m from Italy. I’m a student. I’ve got a small family. My sister Sofia is clever and hardworking. I’ve got short curly hair and green eyes. I’m friendly, but I’m a little lazy. I can cook and play the guitar, but I can’t dance. I’m crazy about music because it’s really beautiful.</p></div><p>Мәтіннің жоспары: атым, жасым, қайдан; отбасым; түрім мен мінезім; қолымнан не келеді; не ұнайды және неге.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Өзіңіз туралы кемінде сегіз сөйлем жазыңыз. Бұл сіздің шағын жобаңыз: дайын мәтінді қағазға көшіріп, фото немесе сурет қосып, тобыңызға көрсетіңіз.</p><div class="task" lang="en"><p>My name is … I’m … years old and I’m from …</p><p>I’ve got a … family.</p><p>I’ve got … hair and … eyes. I’m …, but …</p><p>I can …, but I can’t …</p><p>I like … because …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Жоспардағы бес бөлімнің бәрі бар.</span></label><label class="o"><input type="checkbox"><span><span lang="en">And, but, because</span> сөздерінің үшеуі де бар.</span></label><label class="o"><input type="checkbox"><span>Елдің, қаланың және адамның аты бас әріппен жазылған.</span></label><label class="o"><input type="checkbox"><span>Әр сөйлемнің соңында нүкте бар.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>My name is Alua. I’m 19 years old and I’m from Taraz. I’m a student. I’ve got a big family: my parents, three sisters and a brother. I love them. I’ve got long black hair and brown eyes. I’m quiet, but I’m really funny with my friends. I can draw very well, but I can’t swim. I like plenty of things, for instance, books and cartoons. My favourite food is fish because it’s useful.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Үлгіде барлық бес бөлім бар, ретін салыстырыңыз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "I’m friendly, ___ I’m a little lazy.", "opts": ["for", "but", "because"], "k": 1, "why": "Қайталау: 11-сабақ."}, {"q": "My sister is clever. I like ___ .", "opts": ["her", "she", "his"], "k": 0, "why": "Қайталау: 16-сабақ."}, {"q": "I ___ short curly hair.", "opts": ["’m got", "’s got", "’ve got"], "k": 2, "why": "Қайталау: 8-сабақ."}]);
+writing({key:'beginner-17-write',min:8});
+</script></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 9. I Can Do It. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Жазыңыз: <span lang="en">I Can Do It</span></h2><p>Өзіңіз және жақындарыңыз туралы кемінде бес сөйлем жазыңыз.</p><div class="task" lang="en"><p>I can … I can’t …</p><p>My mother can … very well.</p><p>My friend can …, but he / she can’t …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>I can play chess and I can swim. I can’t sing. My father can drive and he can cook very well. My sister can draw, but she can’t ride a bike. My cat can run!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Can</b> сөзінен кейін етістік жалғаусыз тұр ма, соны тексеріңіз.</p></div><h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p><div><label class="o"><input type="checkbox"><span>12 іс-әрекетті айта аламын.</span></label><label class="o"><input type="checkbox"><span>Не істей алатынымды айта аламын.</span></label><label class="o"><input type="checkbox"><span>Не істей алмайтынымды айта аламын.</span></label><label class="o"><input type="checkbox"><span><span lang="en">Can</span> мен <span lang="en">can’t</span> сөздерін естігенде ажырата аламын.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Мен би билей аламын.<\/span>", "ok": ["I can dance"], "why": "<b lang=\"en\">Can<\/b> барлық адаммен бірдей: <span lang=\"en\">I can, he can, they can<\/span>.", "pic": "💃"}, {"q": "<span lang=\"kk\">Ол көлік жүргізе алмайды. (Анна)<\/span>", "ok": ["She can’t drive", "She cannot drive", "She can’t drive a car", "Anna can’t drive", "Anna cannot drive", "She can not drive"], "why": "Болымсыз түр: <b lang=\"en\">can’t<\/b> немесе <b lang=\"en\">cannot<\/b>.", "pic": "🚗"}, {"q": "<span lang=\"kk\">Олар гитара тарта алады.<\/span>", "ok": ["They can play the guitar"], "why": "Аспаптың алдында <b lang=\"en\">the<\/b> бар: <span lang=\"en\">play the guitar<\/span>. Ойынның алдында жоқ: <span lang=\"en\">play football<\/span>.", "pic": "🎸"}, {"q": "<span lang=\"kk\">Менің әкем тамақты өте жақсы пісіре алады.<\/span>", "ok": ["My father can cook very well", "My dad can cook very well"], "why": "<b lang=\"en\">Can<\/b> сөзінен кейін етістік <span lang=\"en\">to<\/span> және <span lang=\"en\">-s<\/span> жалғауынсыз тұрады: <b lang=\"en\">He can swim.<\/b>", "pic": "🍳"}]);
+exercise($('#b'),[{"q": "He can swims.", "ok": ["He can swim"], "why": "<b lang=\"en\">Can<\/b> сөзінен кейін етістік <span lang=\"en\">to<\/span> және <span lang=\"en\">-s<\/span> жалғауынсыз тұрады: <b lang=\"en\">He can swim.<\/b>"}, {"q": "I can to play chess.", "ok": ["I can play chess"], "why": "<b lang=\"en\">Can<\/b> сөзінен кейін етістік <span lang=\"en\">to<\/span> және <span lang=\"en\">-s<\/span> жалғауынсыз тұрады: <b lang=\"en\">He can swim.<\/b>"}, {"q": "She don’t can cook.", "ok": ["She can’t cook", "She cannot cook", "She can not cook"], "why": "Болымсыз түр: <b lang=\"en\">can’t<\/b> немесе <b lang=\"en\">cannot<\/b>."}, {"q": "Tom can play guitar.", "ok": ["Tom can play the guitar"], "why": "Аспаптың алдында <b lang=\"en\">the<\/b> бар: <span lang=\"en\">play the guitar<\/span>. Ойынның алдында жоқ: <span lang=\"en\">play football<\/span>."}]);
+writing({key:'beginner-09-write',min:5});
+</script></body></html>

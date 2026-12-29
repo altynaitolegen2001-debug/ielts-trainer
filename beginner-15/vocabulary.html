@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 15. Better Answers. Vocabulary: Two Words, One Meaning</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Two Words, One Meaning</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Синоним дегеніміз мәні жақын сөздер. Әр жұпты екі рет естисіз.</p><ul id="c"></ul>
+<p>Қарама-қарсы жұптар: <b lang="en">interesting, boring</b>; <b lang="en">easy, difficult</b>; <b lang="en">good, bad</b>; <b lang="en">big, small</b>.</p>
+<h2>2. Не естідіңіз?</h2><div id="a"></div><h2>3. Синонимін табыңыз</h2><div id="d"></div><h2>4. Қарама-қарсысын жазыңыз</h2><div id="m"></div><h2>5. Тыңдап, жазыңыз</h2><p>Бір сөз естисіз.</p><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "👍", "en": "good, great", "kk": "жақсы, керемет", "a": "w-good-great.mp3"}, {"p": "🏞️", "en": "beautiful, pretty", "kk": "әдемі, сүйкімді", "a": "w-beautiful-pretty.mp3"}, {"p": "😊", "en": "happy, glad", "kk": "қуанышты, риза", "a": "w-happy-glad.mp3"}, {"p": "🐘", "en": "big, large", "kk": "үлкен", "a": "w-big-large.mp3"}, {"p": "🐜", "en": "small, little", "kk": "кішкентай", "a": "w-small-little.mp3"}, {"p": "🤓", "en": "clever, smart", "kk": "ақылды", "a": "w-clever-smart.mp3"}, {"p": "👎", "en": "bad, terrible", "kk": "жаман, өте нашар", "a": "w-bad-terrible.mp3"}, {"p": "🤩", "en": "interesting, exciting", "kk": "қызықты, елең еткізетін", "a": "w-interesting-exciting.mp3"}, {"p": "🥱", "en": "boring", "kk": "іш пыстыратын", "a": "w-boring.mp3"}, {"p": "✅", "en": "easy", "kk": "оңай", "a": "w-easy.mp3"}, {"p": "🧩", "en": "difficult", "kk": "қиын", "a": "w-difficult.mp3"}, {"p": "🛠️", "en": "useful", "kk": "пайдалы", "a": "w-useful.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["big, large", "happy, glad", "good, great"], "k": 1, "why": "Қуанышты, риза: <b lang=\"en\">happy, glad<\/b>.", "a": "w-happy-glad.mp3"}, {"q": "", "opts": ["beautiful, pretty", "interesting, exciting", "bad, terrible"], "k": 2, "why": "Жаман, өте нашар: <b lang=\"en\">bad, terrible<\/b>.", "a": "w-bad-terrible.mp3"}, {"q": "", "opts": ["small, little", "clever, smart", "big, large"], "k": 0, "why": "Кішкентай: <b lang=\"en\">small, little<\/b>.", "a": "w-small-little.mp3"}, {"q": "", "opts": ["useful", "easy", "boring"], "k": 1, "why": "Оңай: <b lang=\"en\">easy<\/b>.", "a": "w-easy.mp3"}]);
+exercise($('#d'),[{"q": "happy", "opts": ["sad", "glad", "angry"], "k": 1, "why": "Мағынасы жақын: <span lang=\"en\">happy<\/span>, <b lang=\"en\">glad<\/b>.", "pic": "😊"}, {"q": "large", "opts": ["big", "long", "small"], "k": 0, "why": "Мағынасы жақын: <span lang=\"en\">large<\/span>, <b lang=\"en\">big<\/b>.", "pic": "🐘"}, {"q": "great", "opts": ["very good", "very small", "very bad"], "k": 0, "why": "Мағынасы жақын: <span lang=\"en\">great<\/span>, <b lang=\"en\">very good<\/b>.", "pic": "👍"}, {"q": "pretty", "opts": ["terrible", "boring", "beautiful"], "k": 2, "why": "Мағынасы жақын: <span lang=\"en\">pretty<\/span>, <b lang=\"en\">beautiful<\/b>.", "pic": "🌹"}, {"q": "exciting", "opts": ["very interesting", "very quiet", "very easy"], "k": 0, "why": "Мағынасы жақын: <span lang=\"en\">exciting<\/span>, <b lang=\"en\">very interesting<\/b>.", "pic": "🤩"}]);
+exercise($('#m'),[{"q": "easy, …", "ok": ["difficult"], "why": "<span lang=\"en\">easy<\/span>, <b lang=\"en\">difficult<\/b>."}, {"q": "interesting, …", "ok": ["boring"], "why": "<span lang=\"en\">interesting<\/span>, <b lang=\"en\">boring<\/b>."}, {"q": "large, …", "ok": ["small", "little"], "why": "<span lang=\"en\">large<\/span>, <b lang=\"en\">small<\/b>."}]);
+exercise($('#b'),[{"q": "", "ok": ["boring"], "why": "Іш пыстыратын: <b lang=\"en\">boring<\/b>.", "a": "w-boring.mp3"}, {"q": "", "ok": ["useful"], "why": "Пайдалы: <b lang=\"en\">useful<\/b>.", "a": "w-useful.mp3"}, {"q": "", "ok": ["easy"], "why": "Оңай: <b lang=\"en\">easy<\/b>.", "a": "w-easy.mp3"}, {"q": "", "ok": ["difficult"], "why": "Қиын: <b lang=\"en\">difficult<\/b>.", "a": "w-difficult.mp3"}]);
+</script></body></html>

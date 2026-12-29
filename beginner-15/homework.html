@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 15. Better Answers. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Сөйлемді жақсартыңыз</h2><p>Қою сөздің орнына синонимін қойып, сөйлемді толық жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Жазыңыз: <span lang="en">My Full Answer</span></h2><p><span lang="en">What do you like in your free time?</span> деген сұраққа кемінде бес сөйлеммен жауап беріңіз.</p><div class="task" lang="en"><p>In my free time I like …</p><p>I’m crazy about …</p><p>For instance, …</p><p>However, my favourite … is … because …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>In my free time I like plenty of things. For instance, I like films and books. I’m crazy about cartoons because they’re really funny. However, my favourite hobby is swimming. It’s really useful!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Синонимдердің кемінде үшеуі бар ма, соны тексеріңіз.</p></div><h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p><div><label class="o"><input type="checkbox"><span>Синонимдерді қолдана аламын.</span></label><label class="o"><input type="checkbox"><span>Сұраққа толық жауап бере аламын.</span></label><label class="o"><input type="checkbox"><span><span lang="en">Very</span> мен <span lang="en">really</span> сөздерін дұрыс қоя аламын.</span></label><label class="o"><input type="checkbox"><span>Пікірімді мысал мен себеппен айта аламын.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "It’s <b>very<\/b> useful.", "ok": ["It’s really useful", "It is really useful"], "why": "<b lang=\"en\">Very, really<\/b> сын есімнің алдында тұрады: <span lang=\"en\">really useful<\/span>."}, {"q": "I like <b>a lot of<\/b> songs.", "ok": ["I like plenty of songs"], "why": "<b lang=\"en\">plenty of<\/b>: <span lang=\"en\">a<\/span> жоқ."}, {"q": "I’m <b>happy<\/b> because you’re here.", "ok": ["I’m glad because you’re here", "I am glad because you are here", "I’m glad because you are here"], "why": "Мағынасы жақын: <span lang=\"en\">happy<\/span>, <b lang=\"en\">glad<\/b>."}, {"q": "They’ve got a <b>big<\/b> house.", "ok": ["They’ve got a large house", "They have got a large house"], "why": "Мағынасы жақын: <span lang=\"en\">big<\/span>, <b lang=\"en\">large<\/b>."}]);
+exercise($('#b'),[{"q": "I like a plenty of films.", "ok": ["I like plenty of films"], "why": "<b lang=\"en\">plenty of<\/b>: <span lang=\"en\">a<\/span> жоқ."}, {"q": "I crazy about music.", "ok": ["I’m crazy about music", "I am crazy about music"], "why": "<b lang=\"en\">I’m<\/b> керек."}, {"q": "It’s useful really.", "ok": ["It’s really useful", "It is really useful"], "why": "<b lang=\"en\">Very, really<\/b> сын есімнің алдында тұрады: <span lang=\"en\">really useful<\/span>."}]);
+writing({key:'beginner-15-write',min:5});
+</script></body></html>

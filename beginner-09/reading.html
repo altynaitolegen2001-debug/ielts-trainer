@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 9. I Can Do It. Reading: What Can My Friends Do?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: What Can My Friends Do?</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>a language</b></td><td>тіл</td></tr><tr><td lang="en"><b>very well</b></td><td>өте жақсы</td></tr><tr><td lang="en"><b>but</b></td><td>бірақ</td></tr><tr><td lang="en"><b>What can you do?</b></td><td>Сіз не істей аласыз?</td></tr></table></div>
+<h2>2. Оқыңыз</h2><p>Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p><div class="essay" lang="en"><p>Hi! I’m Tom and these are my friends. Dana can speak three languages: Kazakh, Russian and English. She can’t drive, but she can ride a bike. Ken is a cook and he can cook very well. He can’t swim. Marco can play the guitar and Sofia can sing. I can play football, but I can’t dance. My little dog can dance! What can you do?</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio>
+<h2>3. <span lang="en">True</span> немесе <span lang="en">False</span>?</h2><p><b lang="en">True</b> дұрыс, <b lang="en">False</b> бұрыс.</p><div id="a"></div><h2>4. Кім не істей алады?</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Dana can speak English.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">Kazakh, Russian and English<\/i>"}, {"q": "Dana can drive.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">She can’t drive, but she can ride a bike.<\/i>"}, {"q": "Ken can’t cook.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">he can cook very well<\/i>"}, {"q": "Ken can’t swim.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">He can’t swim.<\/i>"}, {"q": "Tom can play football.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">I can play football, but I can’t dance.<\/i>"}]);
+exercise($('#b'),[{"q": "Who can play the guitar?", "opts": ["Sofia", "Marco", "Tom"], "k": 1, "why": "Мәтінде: <i lang=\"en\">Marco can play the guitar<\/i>", "pic": "🎸"}, {"q": "Who can sing?", "opts": ["Ken", "Dana", "Sofia"], "k": 2, "why": "Мәтінде: <i lang=\"en\">Sofia can sing<\/i>", "pic": "🎤"}, {"q": "Who can dance?", "opts": ["the dog", "Ken", "Tom"], "k": 0, "why": "Мәтінде: <i lang=\"en\">My little dog can dance!<\/i>", "pic": "💃"}, {"q": "Dana can speak ___ languages.", "ok": ["three", "3"], "why": "Мәтінде: <i lang=\"en\">Dana can speak three languages<\/i>"}]);
+</script></body></html>

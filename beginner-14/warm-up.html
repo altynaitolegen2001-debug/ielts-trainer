@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 14. At the Café. Warm-up: Do You Like It</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Warm-up: Do You Like It</h1>
+<p>14-сабаққа қош келдіңіз! Сабақ соңында сіз:</p><ul><li>кафеде тапсырыс бересіз;</li><li>бағасын сұрап, түсінесіз;</li><li><b lang="en">I’d like</b> мен <b lang="en">I like</b> айырмасын білесіз.</li></ul><h2>1. Есіңізде ме? Ұнату</h2><div id="a"></div><h2>2. Тамақ</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "___ you like fish?", "opts": ["Are", "Can", "Do"], "k": 2, "why": "<b lang=\"en\">Do you like …?<\/b>", "pic": "🐟"}, {"q": "What is your favourite food?", "opts": ["Yes, I do.", "It’s pizza.", "I’m hungry."], "k": 1, "why": "Сүйікті тамақ туралы сұрақ.", "pic": "🍕"}, {"q": "I like meat. (ұнатпаймын)", "ok": ["I don’t like meat", "I do not like meat"], "why": "<b lang=\"en\">I don’t like<\/b>."}]);
+exercise($('#b'),[{"q": "Күріш", "ok": ["rice"], "why": "Күріш: <b lang=\"en\">rice<\/b>.", "pic": "🍚"}, {"q": "Ірімшік", "ok": ["cheese"], "why": "Ірімшік: <b lang=\"en\">cheese<\/b>.", "pic": "🧀"}, {"q": "I’m very hungry. ___ I have a pizza, please?", "opts": ["Do", "Can", "Am"], "k": 1, "why": "Сыпайы сұрау: <b lang=\"en\">Can I have …, please?<\/b>"}]);
+</script></body></html>

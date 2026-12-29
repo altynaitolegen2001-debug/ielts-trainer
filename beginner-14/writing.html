@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 14. At the Café. Writing: My Favourite Café</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Writing: My Favourite Café</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>My favourite café is Green Cup. It’s small, but it’s very nice. I like the coffee and the cakes. A coffee is £3 and a cake is £4. My friend likes the sandwiches. I like this café because the people are friendly.</p></div><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Сүйікті кафеңіз туралы кемінде бес сөйлем жазыңыз. Кафені ойдан құрастыруға болады.</p><div class="task" lang="en"><p>My favourite café is …</p><p>It’s …, but …</p><p>I like the … and the …</p><p>A … is … (бағасы)</p><p>I like this café because …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><span lang="en">A coffee is …</span>: бағасы бар.</span></label><label class="o"><input type="checkbox"><span><span lang="en">But</span> немесе <span lang="en">because</span> бар.</span></label><label class="o"><input type="checkbox"><span>Кафе аты бас әріптен басталады.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>My favourite café is Aroma. It’s in Almaty. It’s big and quiet. I like the tea and the salads. A salad is two thousand tenge. I like this café because the food is very good.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Себебін жаздыңыз ба, соны тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Is the café big?", "opts": ["No, it isn’t.", "Yes, it is.", "No, it doesn’t."], "k": 0, "why": "Мәтінде: <i lang=\"en\">It’s small<\/i>"}, {"q": "How much is a coffee?", "opts": ["£3", "£4", "£7"], "k": 0, "why": "Мәтінде: <i lang=\"en\">A coffee is £3<\/i>", "pic": "☕"}, {"q": "Why is it her favourite café?", "opts": ["Because the tea is good.", "Because it’s big.", "Because the people are friendly."], "k": 2, "why": "Мәтінде: <i lang=\"en\">because the people are friendly<\/i>"}]);
+writing({key:'beginner-14-write',min:5});
+</script></body></html>

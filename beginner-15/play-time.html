@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 15. Better Answers. Play Time: Synonym Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Synonym Crossword</h1>
+<p>Синонимдер мен жаңа сын есімдерді жазыңыз. Әріп санына қараңыз. Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "difficult", "y": 0, "x": 1, "dn": true, "p": "🧩", "kk": "қиын"}, {"w": "terrible", "y": 8, "x": 1, "dn": false, "p": "👎", "kk": "өте нашар (синоним: very bad)"}, {"w": "little", "y": 4, "x": 0, "dn": false, "p": "🐜", "kk": "кішкентай (синоним: small)"}, {"w": "useful", "y": 6, "x": 1, "dn": false, "p": "🛠️", "kk": "пайдалы"}, {"w": "pretty", "y": 6, "x": 8, "dn": true, "p": "🌹", "kk": "сүйкімді (синоним: beautiful)"}, {"w": "really", "y": 8, "x": 3, "dn": true, "p": "", "kk": "шынымен (синоним: very)"}, {"w": "boring", "y": 8, "x": 6, "dn": true, "p": "🥱", "kk": "іш пыстыратын"}, {"w": "large", "y": 0, "x": 5, "dn": true, "p": "🐘", "kk": "үлкен (синоним: big)"}, {"w": "smart", "y": 1, "x": 3, "dn": false, "p": "🤓", "kk": "ақылды (синоним: clever)"}, {"w": "great", "y": 10, "x": 0, "dn": false, "p": "👍", "kk": "өте жақсы (синоним: very good)"}, {"w": "easy", "y": 13, "x": 0, "dn": false, "p": "✅", "kk": "оңай"}, {"w": "glad", "y": 3, "x": 5, "dn": false, "p": "😊", "kk": "риза (синоним: happy)"}]);
+</script></body></html>

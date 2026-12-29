@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 11. Kind and Funny. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Мінезді білдіретін сөздерді жазыңыз. Әріп санына қараңыз. Суретті бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "friendly", "y": 2, "x": 2, "dn": true, "p": "👋", "kk": "ашық, достық пейілді"}, {"w": "serious", "y": 3, "x": 0, "dn": false, "p": "😐", "kk": "салмақты"}, {"w": "strong", "y": 0, "x": 4, "dn": true, "p": "💪", "kk": "күшті"}, {"w": "clever", "y": 8, "x": 1, "dn": false, "p": "🤓", "kk": "ақылды"}, {"w": "brave", "y": 7, "x": 6, "dn": true, "p": "🦸", "kk": "батыл"}, {"w": "quiet", "y": 11, "x": 3, "dn": false, "p": "🤫", "kk": "тыныш, үндемейтін"}, {"w": "funny", "y": 10, "x": 4, "dn": true, "p": "😂", "kk": "күлкілі, көңілді"}, {"w": "lazy", "y": 14, "x": 1, "dn": false, "p": "🛋️", "kk": "жалқау"}, {"w": "kind", "y": 6, "x": 0, "dn": false, "p": "🤗", "kk": "мейірімді"}, {"w": "shy", "y": 0, "x": 4, "dn": false, "p": "😳", "kk": "ұялшақ"}, {"w": "polite", "y": 12, "x": 1, "dn": true, "p": "🙏", "kk": "сыпайы, әдепті"}]);
+</script></body></html>

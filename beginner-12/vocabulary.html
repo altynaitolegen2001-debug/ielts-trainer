@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 12. My Family Essay. Vocabulary: Together</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Together</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul><p><b lang="en">Together</b>: бірге. Сөйлемнің соңында тұрады: <span lang="en">We cook dinner together.</span></p>
+<h2>2. Не естідіңіз?</h2><div id="a"></div><h2>3. Олар бірге не істейді?</h2><div id="d"></div><h2>4. Сөз тіркесін аяқтаңыз</h2><div id="m"></div><h2>5. Тыңдап, жазыңыз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🍲", "en": "cook dinner", "kk": "кешкі ас пісіру", "a": "w-cook-dinner.mp3"}, {"p": "🫖", "en": "drink tea", "kk": "шай ішу", "a": "w-drink-tea.mp3"}, {"p": "📺", "en": "watch films", "kk": "фильм көру", "a": "w-watch-films.mp3"}, {"p": "🎲", "en": "play games", "kk": "ойын ойнау", "a": "w-play-games.mp3"}, {"p": "🌳", "en": "go to the park", "kk": "саябаққа бару", "a": "w-go-to-the-park.mp3"}, {"p": "🛒", "en": "go shopping", "kk": "дүкен аралау", "a": "w-go-shopping.mp3"}, {"p": "👵", "en": "visit our grandparents", "kk": "ата-әжеге бару", "a": "w-visit-our-grandparents.mp3"}, {"p": "🧹", "en": "clean the house", "kk": "үй жинау", "a": "w-clean-the-house.mp3"}, {"p": "✈️", "en": "travel", "kk": "саяхаттау", "a": "w-travel.mp3"}, {"p": "🎂", "en": "celebrate birthdays", "kk": "туған күн тойлау", "a": "w-celebrate-birthdays.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["drink tea", "watch films", "play games"], "k": 1, "why": "Фильм көру: <b lang=\"en\">watch films<\/b>.", "a": "w-watch-films.mp3"}, {"q": "", "opts": ["cook dinner", "go to the park", "clean the house"], "k": 2, "why": "Үй жинау: <b lang=\"en\">clean the house<\/b>.", "a": "w-clean-the-house.mp3"}, {"q": "", "opts": ["go to the park", "travel", "go shopping"], "k": 2, "why": "Дүкен аралау: <b lang=\"en\">go shopping<\/b>.", "a": "w-go-shopping.mp3"}, {"q": "", "opts": ["play games", "watch films", "celebrate birthdays"], "k": 0, "why": "Ойын ойнау: <b lang=\"en\">play games<\/b>.", "a": "w-play-games.mp3"}]);
+exercise($('#d'),[{"q": "", "opts": ["They clean the house.", "They travel.", "They drink tea."], "k": 2, "why": "Шай ішу: <b lang=\"en\">drink tea<\/b>.", "pic": "🫖"}, {"q": "", "opts": ["They celebrate birthdays.", "They go shopping.", "They cook dinner."], "k": 0, "why": "Туған күн тойлау: <b lang=\"en\">celebrate birthdays<\/b>.", "pic": "🎂"}, {"q": "", "opts": ["They play games.", "They watch films.", "They travel."], "k": 2, "why": "Саяхаттау: <b lang=\"en\">travel<\/b>.", "pic": "✈️"}, {"q": "", "opts": ["They clean the house.", "They drink tea.", "They go to the park."], "k": 2, "why": "Саябаққа бару: <b lang=\"en\">go to the park<\/b>.", "pic": "🌳"}]);
+exercise($('#m'),[{"q": "___ dinner", "opts": ["watch", "cook", "go"], "k": 1, "why": "<b lang=\"en\">cook dinner<\/b>"}, {"q": "___ films", "opts": ["clean", "watch", "look"], "k": 1, "why": "Фильм көру: <b lang=\"en\">watch films<\/b>."}, {"q": "go ___", "opts": ["the shopping", "shopping", "to shopping"], "k": 1, "why": "<b lang=\"en\">go shopping<\/b>: <span lang=\"en\">to<\/span> жоқ."}, {"q": "go ___ the park", "opts": ["at", "to", "in"], "k": 1, "why": "<b lang=\"en\">go to the park<\/b>: орынға бару."}]);
+exercise($('#b'),[{"q": "", "ok": ["cook dinner"], "why": "Кешкі ас пісіру: <b lang=\"en\">cook dinner<\/b>.", "a": "w-cook-dinner.mp3"}, {"q": "", "ok": ["drink tea"], "why": "Шай ішу: <b lang=\"en\">drink tea<\/b>.", "a": "w-drink-tea.mp3"}, {"q": "", "ok": ["play games"], "why": "Ойын ойнау: <b lang=\"en\">play games<\/b>.", "a": "w-play-games.mp3"}]);
+</script></body></html>

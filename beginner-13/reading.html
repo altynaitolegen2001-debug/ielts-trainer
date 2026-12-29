@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 13. Do You Like Pizza?. Reading: My Favourite Things</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: My Favourite Things</h1>
+<h2>1. Жаңа сөздер</h2><div class="wrap"><table><tr><td lang="en"><b>a lot of food</b></td><td>көп тамақ</td></tr><tr><td lang="en"><b>for example</b></td><td>мысалы</td></tr><tr><td lang="en"><b>in my free time</b></td><td>бос уақытымда</td></tr><tr><td lang="en"><b>interesting</b></td><td>қызықты</td></tr></table></div>
+<h2>2. Оқыңыз</h2><p>Алдымен өзіңіз оқыңыз, содан кейін тыңдап, бірге оқыңыз.</p><div class="essay" lang="en"><p>Hello! I’m Sofia and I’m from Italy. I like a lot of food. For example, I like fish, cheese and salad. But my favourite food is pizza because my grandmother can cook it very well! I don’t like meat. In my free time I like swimming and music. My favourite sport is tennis. Marco is my brother. He likes films, but I don’t like films. I like books because they’re interesting. Do you like books?</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio>
+<h2>3. <span lang="en">True</span> немесе <span lang="en">False</span>?</h2><p><b lang="en">True</b> дұрыс, <b lang="en">False</b> бұрыс.</p><div id="a"></div><h2>4. Сұрақтарға жауап беріңіз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Sofia likes cheese.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">I like fish, cheese and salad.<\/i>"}, {"q": "Sofia likes meat.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">I don’t like meat.<\/i>"}, {"q": "Her favourite sport is swimming.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">My favourite sport is tennis.<\/i>"}, {"q": "Marco likes films.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">He likes films, but I don’t like films.<\/i>"}, {"q": "Sofia likes books.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">I like books because they’re interesting.<\/i>"}]);
+exercise($('#b'),[{"q": "What is her favourite food?", "ok": ["pizza", "Her favourite food is pizza", "It’s pizza"], "why": "Мәтінде: <i lang=\"en\">my favourite food is pizza<\/i>", "pic": "🍕"}, {"q": "Why?", "opts": ["Because Marco likes it.", "Because her grandmother can cook it very well.", "Because it’s cheap."], "k": 1, "why": "Мәтінде: <i lang=\"en\">because my grandmother can cook it very well<\/i>"}, {"q": "Why does she like books?", "opts": ["Because they’re big.", "Because they’re interesting.", "Because she’s from Italy."], "k": 1, "why": "Мәтінде: <i lang=\"en\">because they’re interesting<\/i>", "pic": "📚"}]);
+</script></body></html>

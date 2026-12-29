@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 13. Do You Like Pizza?. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Жазыңыз: <span lang="en">My Favourite Things</span></h2><p>Сүйікті тамағыңыз бен спортыңыз туралы кемінде бес сөйлем жазыңыз.</p><div class="task" lang="en"><p>I like a lot of … For example, …</p><p>But my favourite … is … because …</p><p>I don’t like …</p><p>In my free time I like …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h3>Үлгі</h3><div class="essay" lang="en"><p>I like a lot of food. For example, I like rice, meat and soup. But my favourite food is chicken because it’s very good. I don’t like fish. In my free time I like running and music. My favourite sport is football.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Мысал (<b lang="en">for example</b>) және себеп (<b lang="en">because</b>) бар ма, соны тексеріңіз.</p></div><h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p><div><label class="o"><input type="checkbox"><span>16 тамақ пен хобби атауын айта аламын.</span></label><label class="o"><input type="checkbox"><span><span lang="en">Do you like …?</span> деп сұрап, жауап бере аламын.</span></label><label class="o"><input type="checkbox"><span>Не ұнамайтынын айта аламын.</span></label><label class="o"><input type="checkbox"><span>Сүйікті нәрсемді себебімен айта аламын.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Сен музыканы ұнатасың ба?<\/span>", "ok": ["Do you like music"], "why": "Сұрақ <b lang=\"en\">Do<\/b> сөзінен басталады: <span lang=\"en\">Do you like fish?<\/span>", "pic": "🎵"}, {"q": "<span lang=\"kk\">Мен етті ұнатпаймын.<\/span>", "ok": ["I don’t like meat", "I do not like meat"], "why": "Болымсыз түр: <b lang=\"en\">I don’t like …<\/b>", "pic": "🥩"}, {"q": "<span lang=\"kk\">Менің сүйікті тамағым күріш.<\/span>", "ok": ["My favourite food is rice", "My favorite food is rice", "Rice is my favourite food", "Rice is my favorite food"], "why": "<b lang=\"en\">What is your favourite …?<\/b>: Сүйікті … қандай?", "pic": "🍚"}, {"q": "<span lang=\"kk\">Мен теннисті ұнатамын, өйткені ол пайдалы.<\/span>", "ok": ["I like tennis because it’s useful", "I like tennis because it is useful", "I like tennis, because it’s useful"], "why": "<b lang=\"en\">Because<\/b> + толық сөйлем.", "pic": "🎾"}]);
+exercise($('#b'),[{"q": "Are you like fish?", "ok": ["Do you like fish"], "why": "Сұрақ <b lang=\"en\">Do<\/b> сөзінен басталады: <span lang=\"en\">Do you like fish?<\/span>"}, {"q": "I not like cheese.", "ok": ["I don’t like cheese", "I do not like cheese"], "why": "Болымсыз түр: <b lang=\"en\">I don’t like …<\/b>"}, {"q": "What your favourite film?", "ok": ["What is your favourite film", "What’s your favourite film", "What is your favorite film", "What’s your favorite film"], "why": "<b lang=\"en\">What is your favourite …?<\/b>: Сүйікті … қандай?"}, {"q": "I like orange and banana.", "ok": ["I like oranges and bananas"], "why": "Санауға болатын затты жалпы айтсақ, көпше түр: <b lang=\"en\">I like apples.<\/b> Санауға келмейтіні жекеше: <b lang=\"en\">I like rice.<\/b>"}]);
+writing({key:'beginner-13-write',min:5});
+</script></body></html>

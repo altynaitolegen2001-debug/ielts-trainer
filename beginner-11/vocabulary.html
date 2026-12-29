@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 11. Kind and Funny. Vocabulary: Personality</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Vocabulary: Personality</h1>
+<h2>1. Тыңдап, қайталаңыз</h2><p>Әр сөзді екі рет естисіз.</p><ul id="c"></ul>
+<p><b lang="en">Clever</b> және <b lang="en">smart</b> (6-сабақ) мағынасы бірдей. Мінезді <b lang="en">is, are</b> арқылы айтамыз: <span lang="en">She’s kind.</span> Күшейту үшін <b lang="en">very</b> қосыңыз: <span lang="en">He’s very funny.</span></p>
+<h2>2. Не естідіңіз?</h2><div id="a"></div><h2>3. Ол қандай адам?</h2><p>Сөйлемді оқып, мінезін табыңыз.</p><div id="d"></div>
+<h2>4. Мағынасына қарап жазыңыз</h2><div id="m"></div><h2>5. Тыңдап, жазыңыз</h2><div id="b"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+cards($('#c'),[{"p": "🤗", "en": "kind", "kk": "мейірімді", "a": "w-kind.mp3"}, {"p": "😂", "en": "funny", "kk": "күлкілі, көңілді", "a": "w-funny.mp3"}, {"p": "👋", "en": "friendly", "kk": "ашық, достық пейілді", "a": "w-friendly.mp3"}, {"p": "🤓", "en": "clever", "kk": "ақылды", "a": "w-clever.mp3"}, {"p": "🤫", "en": "quiet", "kk": "тыныш, үндемейтін", "a": "w-quiet.mp3"}, {"p": "👷", "en": "hardworking", "kk": "еңбекқор", "a": "w-hardworking.mp3"}, {"p": "🛋️", "en": "lazy", "kk": "жалқау", "a": "w-lazy.mp3"}, {"p": "😳", "en": "shy", "kk": "ұялшақ", "a": "w-shy.mp3"}, {"p": "🦸", "en": "brave", "kk": "батыл", "a": "w-brave.mp3"}, {"p": "😐", "en": "serious", "kk": "салмақты", "a": "w-serious.mp3"}, {"p": "💪", "en": "strong", "kk": "күшті", "a": "w-strong.mp3"}, {"p": "🙏", "en": "polite", "kk": "сыпайы, әдепті", "a": "w-polite.mp3"}]);
+exercise($('#a'),[{"q": "", "opts": ["strong", "quiet", "kind"], "k": 2, "why": "Мейірімді: <b lang=\"en\">kind<\/b>.", "a": "w-kind.mp3"}, {"q": "", "opts": ["lazy", "shy", "polite"], "k": 1, "why": "Ұялшақ: <b lang=\"en\">shy<\/b>.", "a": "w-shy.mp3"}, {"q": "", "opts": ["funny", "serious", "brave"], "k": 2, "why": "Батыл: <b lang=\"en\">brave<\/b>.", "a": "w-brave.mp3"}, {"q": "", "opts": ["hardworking", "funny", "friendly"], "k": 2, "why": "Ашық, достық пейілді: <b lang=\"en\">friendly<\/b>.", "a": "w-friendly.mp3"}, {"q": "", "opts": ["clever", "kind", "quiet"], "k": 2, "why": "Тыныш, үндемейтін: <b lang=\"en\">quiet<\/b>.", "a": "w-quiet.mp3"}]);
+exercise($('#d'),[{"q": "Anna can help all her friends. She’s …", "opts": ["lazy", "shy", "kind"], "k": 2, "why": "Мейірімді: <b lang=\"en\">kind<\/b>."}, {"q": "Tom is on the sofa and he can’t work today. He’s …", "opts": ["hardworking", "brave", "lazy"], "k": 2, "why": "Жалқау: <b lang=\"en\">lazy<\/b>."}, {"q": "Sofia has got a lot of friends. She’s …", "opts": ["serious", "friendly", "shy"], "k": 1, "why": "Ашық, достық пейілді: <b lang=\"en\">friendly<\/b>."}, {"q": "“Please”, “Thank you”, “Of course”: my sister is very …", "opts": ["lazy", "polite", "strong"], "k": 1, "why": "Сыпайы, әдепті: <b lang=\"en\">polite<\/b>."}, {"q": "Sam can open this heavy door. He’s …", "opts": ["strong", "quiet", "funny"], "k": 0, "why": "Күшті: <b lang=\"en\">strong<\/b>."}]);
+exercise($('#m'),[{"q": "<span lang=\"kk\">еңбекқор<\/span>", "ok": ["hardworking"], "why": "Еңбекқор: <b lang=\"en\">hardworking<\/b>.", "pic": "👷"}, {"q": "<span lang=\"kk\">батыл<\/span>", "ok": ["brave"], "why": "Батыл: <b lang=\"en\">brave<\/b>.", "pic": "🦸"}, {"q": "<span lang=\"kk\">күлкілі, көңілді<\/span>", "ok": ["funny"], "why": "Күлкілі, көңілді: <b lang=\"en\">funny<\/b>.", "pic": "😂"}]);
+exercise($('#b'),[{"q": "", "ok": ["strong"], "why": "Күшті: <b lang=\"en\">strong<\/b>.", "a": "w-strong.mp3"}, {"q": "", "ok": ["lazy"], "why": "Жалқау: <b lang=\"en\">lazy<\/b>.", "a": "w-lazy.mp3"}, {"q": "", "ok": ["clever"], "why": "Ақылды: <b lang=\"en\">clever<\/b>.", "a": "w-clever.mp3"}, {"q": "", "ok": ["polite"], "why": "Сыпайы, әдепті: <b lang=\"en\">polite<\/b>.", "a": "w-polite.mp3"}]);
+</script></body></html>

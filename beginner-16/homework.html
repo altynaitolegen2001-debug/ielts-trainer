@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 16. I Love This Song. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Дауыстап айтыңыз</h2><p>Бүгін бір ән тыңдап, ол туралы үш сөйлем айтыңыз: <span lang="en">I like this song because … The singer is … I like her voice.</span> (voice: дауыс)</p>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Мен оны жақсы көремін. (әнші әйел)<\/span>", "ok": ["I love her", "I like her"], "why": "Етістіктен кейін <b lang=\"en\">me, you, him, her, it, us, them<\/b> тұрады, алдында <span lang=\"en\">I, you, he, she, it, we, they<\/span>.", "pic": "👩‍🎤"}, {"q": "<span lang=\"kk\">Бізбен бірге жүр!<\/span>", "ok": ["Come with us"], "why": "Етістіктен кейін <b lang=\"en\">me, you, him, her, it, us, them<\/b> тұрады, алдында <span lang=\"en\">I, you, he, she, it, we, they<\/span>.", "pic": "👫"}, {"q": "<span lang=\"kk\">Менің ойымша, бұл керемет фильм.<\/span>", "ok": ["I think it’s a great film", "I think it is a great film", "I think this is a great film"], "why": "<b lang=\"en\">I think<\/b> + толық сөйлем.", "pic": "🎬"}, {"q": "<span lang=\"kk\">Олар маған ұнайды, өйткені көңілді.<\/span>", "ok": ["I like them because they’re funny", "I like them because they are funny"], "why": "Себеп: <b lang=\"en\">because<\/b> + толық сөйлем."}]);
+exercise($('#b'),[{"q": "I like he.", "ok": ["I like him"], "why": "Етістіктен кейін <b lang=\"en\">me, you, him, her, it, us, them<\/b> тұрады, алдында <span lang=\"en\">I, you, he, she, it, we, they<\/span>."}, {"q": "Can you help I?", "ok": ["Can you help me"], "why": "Етістіктен кейін <b lang=\"en\">me, you, him, her, it, us, them<\/b> тұрады, алдында <span lang=\"en\">I, you, he, she, it, we, they<\/span>."}, {"q": "I like him films.", "ok": ["I like his films"], "why": "Кімнің? <b lang=\"en\">his<\/b>."}, {"q": "They is my favourite band.", "ok": ["They are my favourite band", "They’re my favourite band"], "why": "<b lang=\"en\">They are<\/b>."}]);
+crossword($('#cw'),[{"w": "concert", "y": 1, "x": 2, "dn": true, "p": "🏟️", "kk": "концерт"}, {"w": "cartoon", "y": 1, "x": 2, "dn": false, "p": "🐭", "kk": "мультфильм"}, {"w": "comedy", "y": 0, "x": 7, "dn": true, "p": "😂", "kk": "комедия"}, {"w": "singer", "y": 3, "x": 0, "dn": false, "p": "👩‍🎤", "kk": "әнші"}, {"w": "ticket", "y": 7, "x": 2, "dn": false, "p": "🎟️", "kk": "билет"}, {"w": "cinema", "y": 7, "x": 4, "dn": true, "p": "🍿", "kk": "кинотеатр"}, {"w": "story", "y": 0, "x": 5, "dn": true, "p": "📖", "kk": "оқиға, хикая"}, {"w": "actor", "y": 12, "x": 4, "dn": false, "p": "🎭", "kk": "актёр"}, {"w": "band", "y": 9, "x": 2, "dn": false, "p": "🎸", "kk": "музыкалық топ"}, {"w": "song", "y": 3, "x": 0, "dn": true, "p": "🎶", "kk": "ән"}, {"w": "film", "y": 11, "x": 1, "dn": false, "p": "🎬", "kk": "фильм"}, {"w": "star", "y": 9, "x": 8, "dn": true, "p": "⭐", "kk": "жұлдыз"}]);
+</script></body></html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 17. Review: This Is Me. Reading: This Is Dana</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css">
+</head><body><main>
+<h1 lang="en">Reading: This Is Dana</h1>
+<h2>1. Оқыңыз</h2><p>Бұл мәтінде 1-15-сабақтардың бәрі бар. <span lang="en">say</span>: айтады; <span lang="en">a little</span>: аздап.</p><div class="essay" lang="en"><p>Hi! My name is Dana. I’m 20 years old and I’m from Astana. I’m a student. I’ve got a big family: a mother, a father, two brothers and a little sister. Her name is Mira. She’s 5 years old and she’s really funny. I’ve got long dark hair and brown eyes. My friends say I’m kind, but I’m a little shy. I can speak Kazakh, Russian and English. I can’t drive, but I can ride a bike. In my free time I like plenty of things, for instance, books and films. My favourite food is soup because my mother can cook it very well. This is me!</p></div><audio controls preload="none" src="reading.mp3" aria-label="Мәтіннің дыбысы"></audio><h2>2. Дұрыс жауапты таңдаңыз</h2><div id="a"></div><h2>3. <span lang="en">True</span> немесе <span lang="en">False</span>?</h2><div id="b"></div><h2>4. Бұл сөйлем қай сұраққа жауап?</h2><div id="d"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword} from '../beginner/app.js';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "How old is Dana?", "opts": ["20", "5", "15"], "k": 0, "why": "Мәтінде: <i lang=\"en\">I’m 20 years old<\/i>"}, {"q": "How many brothers has she got?", "opts": ["three", "two", "one"], "k": 1, "why": "Мәтінде: <i lang=\"en\">two brothers<\/i>"}, {"q": "What is her hair like?", "opts": ["long and fair", "long and dark", "short and fair"], "k": 1, "why": "Мәтінде: <i lang=\"en\">long dark hair<\/i>"}, {"q": "What is she like?", "opts": ["lazy and funny", "kind and a little shy", "serious and brave"], "k": 1, "why": "Мәтінде: <i lang=\"en\">I’m kind, but I’m a little shy<\/i>"}]);
+exercise($('#b'),[{"q": "Dana is from Almaty.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">I’m from Astana.<\/i>"}, {"q": "Mira is Dana’s sister.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">a little sister. Her name is Mira.<\/i>"}, {"q": "Dana can drive.", "opts": ["True", "False"], "k": 1, "why": "Мәтінде: <i lang=\"en\">I can’t drive<\/i>"}, {"q": "Dana likes books.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">books and films<\/i>"}, {"q": "Dana’s mother can cook soup well.", "opts": ["True", "False"], "k": 0, "why": "Мәтінде: <i lang=\"en\">my mother can cook it very well<\/i>"}]);
+exercise($('#d'),[{"q": "I’m from Astana.", "opts": ["Where are you from?", "How are you?", "Who are you?"], "k": 0, "why": "Сұрақ пен жауапты салыстырыңыз."}, {"q": "I’m a student.", "opts": ["What’s your job?", "How old are you?", "What’s your name?"], "k": 0, "why": "Сұрақ пен жауапты салыстырыңыз."}, {"q": "Yes, I have. Two brothers.", "opts": ["Can your brothers swim?", "Have you got any brothers?", "Do you like your brothers?"], "k": 1, "why": "Сұрақ пен жауапты салыстырыңыз."}, {"q": "Because my mother can cook it very well.", "opts": ["Why do you like soup?", "What’s soup?", "How much is the soup?"], "k": 0, "why": "Сұрақ пен жауапты салыстырыңыз."}]);
+</script></body></html>
