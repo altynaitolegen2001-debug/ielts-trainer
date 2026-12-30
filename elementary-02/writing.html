@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 2. Stay Healthy. Writing: A Message to a Friend</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: A Message to a Friend</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi Tom! You asked about my healthy habits. I do exercise three times a week, and I walk to work every day. For breakfast I have an egg and an apple. I don’t eat fast food, but I love desserts! What do you do to stay healthy? Dana</p></div><p><b lang="en">You asked about …</b>: сен … туралы сұрадың. <b lang="en">three times a week</b>: аптасына үш рет.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Досыңызға денсаулығыңыз туралы 25–35 сөзден тұратын хабарлама жазыңыз. Кемінде бес сөйлем болсын, соңында оған сұрақ қойыңыз.</p><div class="task" lang="en"><p>Hi …!</p><p>I do … every day / … times a week.</p><p>For breakfast I have a / an …</p><p>I eat a lot of …, but I don’t …</p><p>What do you do to stay healthy?</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Хабарламада 25 сөзден көп.</span></label><label class="o"><input type="checkbox"><span><b lang="en">And</b> немесе <b lang="en">but</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">A, an, the</b> дұрыс тұр.</span></label><label class="o"><input type="checkbox"><span>Соңында сұрақ бар.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi Anna! I walk in the park every evening, and I sleep eight hours a night. For lunch I have fish and vegetables. I eat a lot of fruit, but I don’t take vitamins. What do you do to stay healthy? Tom</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Артикльдер мен көпше түрлерді тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Хат қалай басталады?", "opts": ["Hi Tom!", "Dana", "What do you do?"], "k": 0, "why": "", "pic": "✉️"}, {"q": "Дана аптасына неше рет жаттығу жасайды?", "opts": ["every day", "twice", "three times"], "k": 2, "why": "Мәтінде: <span lang=\"en\">three times a week<\/span>", "pic": "🏃"}, {"q": "Екі қарама-қарсы ойды қай сөз байланыстырады?", "opts": ["for", "and", "but"], "k": 2, "why": "Мәтінде: <span lang=\"en\">I don’t eat fast food, but I love desserts!<\/span>"}]);
+writing({key:'elementary-02-write',min:5});
+</script></body></html>

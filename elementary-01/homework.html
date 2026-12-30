@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 1. Healthy Food. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Әріптерді ретке келтіріңіз</h2><p>Дене мүшесін жазыңыз.</p><div id="u"></div><h2>4. Сөйлемді аяқтаңыз</h2><div id="v"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Менің ағам инженер.<\/span>", "ok": ["My brother is an engineer"], "why": "Мамандық алдында <b lang=\"en\">a / an<\/b>.", "pic": "👷"}, {"q": "<span lang=\"kk\">Мен көкөністі жақсы көремін.<\/span>", "ok": ["I like vegetables", "I love vegetables"], "why": "Жалпы айтқанда артикль қойылмайды.", "pic": "🥦"}, {"q": "<span lang=\"kk\">Таңғы асқа мен жұмыртқа жеймін.<\/span>", "ok": ["For breakfast I have an egg", "I have an egg for breakfast", "I eat an egg for breakfast", "For breakfast I eat an egg"], "why": "<b lang=\"en\">For breakfast<\/b> артикльсіз, <b lang=\"en\">an egg<\/b> артикльмен.", "pic": "🥚"}, {"q": "<span lang=\"kk\">Есікті жабыңызшы.<\/span>", "ok": ["Close the door please", "Please close the door", "Close the door"], "why": "Қайсысы екені белгілі: <b lang=\"en\">the<\/b>.", "pic": "🚪"}]);
+exercise($('#b'),[{"q": "I saw a cat and a dog. A cat was black.", "ok": ["I saw a cat and a dog. The cat was black"], "why": "Қайсысы екені белгілі: <b lang=\"en\">the<\/b>.", "pic": "🐈‍⬛"}, {"q": "He eats a orange every day.", "ok": ["He eats an orange every day"], "why": "Дауысты <b lang=\"en\">дыбыс<\/b> алдында <b lang=\"en\">an<\/b>.", "pic": "🍊"}, {"q": "We have the dinner at seven.", "ok": ["We have dinner at seven"], "why": "<b lang=\"en\">Dinner<\/b> алдында артикль жоқ.", "pic": "🍽️"}, {"q": "My sister is teacher.", "ok": ["My sister is a teacher"], "why": "Мамандық алдында <b lang=\"en\">a / an<\/b>.", "pic": "👩‍🏫"}]);
+exercise($('#u'),[{"q": "m, r, a", "ok": ["arm"], "why": ""}, {"q": "t, o, f, o", "ok": ["foot"], "why": ""}, {"q": "c, k, a, b", "ok": ["back"], "why": ""}, {"q": "u, m, t, o, h", "ok": ["mouth"], "why": ""}, {"q": "g, r, e, i, f, n", "ok": ["finger"], "why": ""}, {"q": "h, a, t, t, o, r", "ok": ["throat"], "why": ""}]);
+exercise($('#v'),[{"q": "There are five fingers on my ___ .", "ok": ["hand"], "why": "", "pic": "✋"}, {"q": "I can smell with my ___ .", "ok": ["nose"], "why": "", "pic": "👃"}, {"q": "I can hear with my ___ .", "ok": ["ears"], "why": "Екеу, сондықтан <b lang=\"en\">ears<\/b>.", "pic": "👂"}, {"q": "Fast food is tasty, but it is ___ . (пайдалы емес)", "ok": ["unhealthy", "not healthy"], "why": "", "pic": "🍟"}, {"q": "I don’t like fast food. I ___ to cook at home. (артық көру)", "ok": ["prefer"], "why": "", "pic": "🏠"}]);
+</script></body></html>

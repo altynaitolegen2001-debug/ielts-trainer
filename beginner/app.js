@@ -12,7 +12,7 @@ function send(el,score,max,answers){
   const lesson=(document.title.match(/^(Lesson \d+\. .+)\. .+$/)||[])[1]||document.title;
   let n=el.id&&$(`.sent[data-for="${el.id}"]`);
   if(!n){n=document.createElement('p');n.className='sent soft';n.dataset.for=el.id;n.setAttribute('role','status');(el.matches('textarea')?$('#done').parentNode:$('.row',el)).after(n)}
-  track({course:'Beginner',lesson,part,ex:h?h.textContent.trim():part,score,max,total:totals.reduce((a,b)=>a+b,0),answers},n);
+  track({course:$('meta[name=course]')?.content||'Beginner',lesson,part,ex:h?h.textContent.trim():part,score,max,total:totals.reduce((a,b)=>a+b,0),answers},n);
 }
 let uid=0;
 // item: {q, pic, a (mp3), opts, k (номер верного)} или {q, pic, a, ok:[…], show}; why: объяснение
@@ -80,4 +80,24 @@ export function crossword(el,words){
   $('[data-show]',el).onclick=()=>{tally();peek=true;wipe();all.forEach(i=>i.value=cells[i.dataset.k]);say('')};
   $('[data-again]',el).onclick=()=>{peek=false;wipe();all.forEach(i=>i.value='');say('')};
   mark(cur);
+}
+
+// Поиск слов: grid = строки букв, words = [{w, y, x, dn (вниз), p, kk}]. Ученик нажимает первую и последнюю букву слова
+export function wordsearch(el,grid,words){
+  const W=grid[0].length;totals.push(words.length);let from=null,over=false,found=new Set();
+  const path=d=>[...d.w].map((_,i)=>`${d.y+(d.dn?i:0)}-${d.x+(d.dn?0:i)}`);
+  el.innerHTML=`<div class="ws" style="--w:${W}" lang="en">${grid.map((r,y)=>[...r].map((c,x)=>`<button type="button" data-k="${y}-${x}" aria-label="${c}, ${y+1}-жол, ${x+1}-баған">${c}</button>`).join('')).join('')}</div>
+    <p class="sc" role="status"></p><ul class="wl">${words.map((d,i)=>`<li data-i="${i}">${d.p?`<span class="pic" aria-hidden="true">${d.p}</span> `:''}${d.kk} <b lang="en"></b></li>`).join('')}</ul>
+    <div class="row"><button type="button" data-check>Аяқтау</button><button type="button" class="alt" data-again>Қайтадан</button></div>`;
+  const b=k=>$(`[data-k="${k}"]`,el),li=d=>$(`[data-i="${words.indexOf(d)}"]`,el),say=t=>$('.sc',el).textContent=t;
+  const count=()=>say(`Табылған сөздер: ${found.size} / ${words.length}`);
+  const open=(d,c)=>{path(d).forEach(k=>b(k).classList.add(c));$('b',li(d)).textContent=d.w;li(d).classList.add(c)};
+  const done=()=>{over=true;$('[data-check]',el).hidden=true;send(el,found.size,words.length,words.map(d=>({q:`${d.p||''} ${d.kk}`.trim(),a:found.has(d)?d.w:'',k:d.w,ok:found.has(d)})))};
+  $$('.ws button',el).forEach(t=>t.onclick=()=>{if(over)return;const k=t.dataset.k;
+    if(!from){from=k;t.classList.add('on');return}
+    b(from).classList.remove('on');const d=words.find(d=>{const p=path(d);return p[0]===from&&p.at(-1)===k||p[0]===k&&p.at(-1)===from});from=null;
+    if(d&&!found.has(d)){found.add(d);open(d,'hit');count();if(found.size===words.length){done();say(`Керемет! Барлық ${words.length} сөз табылды.`)}}});
+  $('[data-check]',el).onclick=()=>{if(from){b(from).classList.remove('on');from=null}done();words.forEach(d=>found.has(d)||open(d,'miss'));say(`Табылған сөздер: ${found.size} / ${words.length}. Қалғандары қызыл түспен көрсетілді.`)};
+  $('[data-again]',el).onclick=()=>{over=false;if(from)b(from).classList.remove('on');from=null;found=new Set();$$('.hit,.miss',el).forEach(x=>x.classList.remove('hit','miss'));$$('.wl b',el).forEach(x=>x.textContent='');$('[data-check]',el).hidden=false;count()};
+  count();
 }
