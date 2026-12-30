@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 34. Ten Years from Now. Writing: A Letter to My Future Self</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: A Letter to My Future Self</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Dear Future Me,
+I’m writing this letter on a cold December evening. Ten years ago I was a shy student, and I couldn’t speak English at all. Since then I’ve learned a lot. I’ve been studying for two years, and I’ve made friends from three countries.
+Right now I’m working in a small office, but I’m going to change my job next year. By then I’ll have finished my course.
+Ten years from now, you’ll be living in a warm city, and you’ll be teaching children. Have you achieved all your goals? If you haven’t, don’t give up! I believe in you.
+Yours, Me</p></div><p><b lang="en">shy</b>: ұялшақ. <b lang="en">Since then</b>: содан бері. <b lang="en">By then</b>: сол кезге дейін.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Он жылдан кейінгі өзіңізге хат жазыңыз. 75–90 сөз. Өткен, қазір және болашақ болсын.</p><div class="task" lang="en"><p>Dear Future Me,</p><p>Ten years ago I …</p><p>Since then I’ve …</p><p>Right now I’m …ing</p><p>By … I’ll have …</p><p>Ten years from now, you’ll be …ing</p><p>If …, don’t give up!</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Өткен шақ бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">I’ve …</b> немесе <b lang="en">I’ve been …ing</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">I’ll be …ing</b> немесе <b lang="en">I’ll have …</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">If</b> бар сөйлем бар.</span></label><label class="o"><input type="checkbox"><span>75 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Dear Future Me, Today I’m twenty-four, and I’m sitting in my kitchen with a cup of tea. Five years ago I moved to this city. I didn’t know anybody, and I was nervous. Since then I’ve found a good job and a best friend. I’ve been learning English for a year, and this month I’ve been preparing for my final test. By the end of the year I’ll have read ten English books. Ten years from now, you’ll be travelling around the world, and you’ll be speaking English easily. If it’s difficult sometimes, don’t give up! Yours, Aliya</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Әр абзацта қай шақ тұрғанын салыстырыңыз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Ол қанша уақыттан бері оқып жүр?", "opts": ["for two years", "since December", "for ten years"], "k": 0, "why": "Мәтінде: <span lang=\"en\">I’ve been studying for two years<\/span>", "pic": "📚"}, {"q": "Келесі жылы не істемекші?", "opts": ["start a course", "move to a cold city", "change jobs"], "k": 2, "why": "Мәтінде: <span lang=\"en\">I’m going to change my job next year<\/span>", "pic": "💼"}, {"q": "Хатта қай уақыттар бар?", "opts": ["only past", "past, present and future", "only future"], "k": 1, "why": ""}]);
+writing({key:'elementary-34-write',min:8});
+</script></body></html>

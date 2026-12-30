@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 12. I’ve Just Seen It. Writing: A Film Review</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: A Film Review</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>I’ve just seen a film called The Long Road. It’s a comedy about two brothers and an old car. They drive from London to Rome, and a lot of things go wrong! The actors are brilliant, and the music is great too. It’s a bit long, but it’s never boring. In my opinion, it’s a perfect film for a family evening. Have you seen it yet?</p></div><p><b lang="en">called …</b>: … деп аталатын. <b lang="en">go wrong</b>: дұрыс болмау. <b lang="en">perfect</b>: тамаша.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Жақында көрген фильм немесе сериал туралы пікір жазыңыз. 45–55 сөз.</p><div class="task" lang="en"><p>I’ve just seen … / I’ve seen a film called …</p><p>It’s a … about …</p><p>The actors are …</p><p>It’s a bit …, but …</p><p>In my opinion, …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">I’ve just seen</b> немесе <b lang="en">I’ve seen</b> бар.</span></label><label class="o"><input type="checkbox"><span>Фильм не туралы екені жазылған.</span></label><label class="o"><input type="checkbox"><span>Пікір бар: <b lang="en">In my opinion</b> немесе <b lang="en">I think</b>.</span></label><label class="o"><input type="checkbox"><span>45 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>I’ve just seen a film called Blue Star. It’s science fiction, and it’s about a girl on Mars. She is the first child there, and she has never seen a tree. The story is sad, but it’s very beautiful. The young actor is amazing. It’s a bit scary at the end. In my opinion, it’s one of the best films this year. You should see it!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Фильмнің түрін, мазмұнын және пікіріңізді тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Фильмнің түрі қандай?", "opts": ["science fiction", "a comedy", "a horror film"], "k": 1, "why": "Мәтінде: <span lang=\"en\">It’s a comedy<\/span>", "pic": "😂"}, {"q": "Автордың пікірі қай сөзден басталады?", "opts": ["They drive", "Have you seen", "In my opinion"], "k": 2, "why": ""}, {"q": "Не ұнамаған?", "opts": ["The music is bad.", "It’s a bit long.", "It’s boring."], "k": 1, "why": "Мәтінде: <span lang=\"en\">It’s a bit long<\/span>"}]);
+writing({key:'elementary-12-write',min:6});
+</script></body></html>

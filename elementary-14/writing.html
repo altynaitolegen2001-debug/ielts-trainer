@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 14. Tell the Story. Writing: A Short Story</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: A Short Story</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>One evening I was walking home from work. It was dark, and it was raining. Suddenly, I heard a noise behind me. I was scared, so I started to run. The noise was coming closer! When I stopped, I saw a small dog. It had lost its owner. I took it home and gave it some food. The next day I found its owner. Luckily, he lived on my street. Now we are good friends.</p></div><p><b lang="en">behind me</b>: артымнан. <b lang="en">closer</b>: жақынырақ. <b lang="en">the next day</b>: келесі күні.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Суреттерге қарап, 50–60 сөзден тұратын оқиға жазыңыз: 🌅 бір күні таңертең, 🏖️ жағажайда, 🍾 құмдағы бөтелке, 📜 ішіндегі хат, ✈️ ақырында.</p><div class="task" lang="en"><p>One morning I was … on the beach.</p><p>Suddenly, I saw …</p><p>I opened it because …</p><p>Somebody had written …</p><p>Finally, …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">One morning</b> немесе <b lang="en">one day</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Suddenly</b> және <b lang="en">finally</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Because</b> немесе <b lang="en">so</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Had</b> + V3 бір рет бар.</span></label><label class="o"><input type="checkbox"><span>50 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>One morning I was walking on the beach. The sun was shining. Suddenly, I saw a bottle in the sand. I opened it because there was a letter inside. A girl from Japan had written it ten years before! I was very surprised. I wrote her an email, and she answered the same day. Last month I finally flew to Japan and met her. Luckily, she speaks English!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Байланыстырушы сөздер мен шақтарды тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Оқиға қалай басталады?", "opts": ["The next day …", "One evening …", "Finally, …"], "k": 1, "why": "", "pic": "🌙"}, {"q": "Фон қай шақта?", "opts": ["was walking, was raining", "walked, rained", "had walked"], "k": 0, "why": "Фон: <b lang=\"en\">Past Continuous<\/b>.", "pic": "🌧️"}, {"q": "Неге ит жалғыз еді?", "opts": ["It was raining.", "It had lost its owner.", "It was hungry."], "k": 1, "why": "Мәтінде: <span lang=\"en\">It had lost its owner.<\/span>", "pic": "🐕"}]);
+writing({key:'elementary-14-write',min:7});
+</script></body></html>

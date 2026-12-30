@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 32. I’ve Been Waiting. Writing: My Hobby</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: My Hobby</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>My hobby is running. I’ve been running for three years. I started when I was at university, because I wasn’t feeling very healthy. Now I go running four times a week, usually early in the morning. I’ve been training with a coach since May, and I’ve become much faster. This month I’ve been preparing for my first big race. It’ll be ten kilometres! I’ve made a lot of new friends in our running club. If you want to try it, start slowly and buy good trainers.</p></div><p><b lang="en">prepare for</b>: дайындалу. <b lang="en">a race</b>: жарыс. <b lang="en">I’ve become</b>: мен … болдым.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Хоббиіңіз немесе спортыңыз туралы жазыңыз. 65–75 сөз.</p><div class="task" lang="en"><p>My hobby is …</p><p>I’ve been …ing for / since …</p><p>I started when …</p><p>I … twice a week.</p><p>I’ve made / won / learned …</p><p>If you want to try it, …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">I’ve been …ing</b> кемінде екі рет бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">For</b> және <b lang="en">since</b> бар.</span></label><label class="o"><input type="checkbox"><span>Қалай бастағаным өткен шақта жазылған.</span></label><label class="o"><input type="checkbox"><span>Кеңес бар: <b lang="en">If you want …</b></span></label><label class="o"><input type="checkbox"><span>65 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>My hobby is playing the guitar. I’ve been playing for two years. I started when my uncle gave me his old guitar for my birthday. I practise every evening for half an hour. My neighbour has been teaching me since last summer. He’s very patient, and he plays beautifully. I’ve already learned ten songs, and this month I’ve been learning a difficult one. My friends say that I’ve got much better. If you want to try it, find a good teacher and don’t stop after the first week!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">For</b> мен <b lang="en">since</b> дұрыс па, тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Ол қанша уақыттан бері жүгіріп жүр?", "opts": ["for four years", "for three years", "since May"], "k": 1, "why": "Мәтінде: <span lang=\"en\">I’ve been running for three years<\/span>", "pic": "🏃"}, {"q": "Мамырдан бері кіммен жаттығады?", "opts": ["with his sister", "alone", "with a coach"], "k": 2, "why": "Мәтінде: <span lang=\"en\">training with a coach since May<\/span>", "pic": "🧑‍🏫"}, {"q": "Мәтінде қандай кеңес бар?", "opts": ["start slowly", "run every day", "run ten kilometres"], "k": 0, "why": "Мәтінде: <span lang=\"en\">start slowly and buy good trainers<\/span>", "pic": "👟"}]);
+writing({key:'elementary-32-write',min:7});
+</script></body></html>

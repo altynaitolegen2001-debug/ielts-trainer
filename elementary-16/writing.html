@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 16. By Friday. Writing: My Plan for the Week</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: My Plan for the Week</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>This is a busy week! I have a lot of things on my to-do list. By Monday evening I’ll have written the report. On Tuesday I’m going to clean the flat, so by Wednesday it will be ready for our guests. By Thursday I’ll have paid all the bills. I won’t have finished my English project by Friday, because it’s very long. But this time on Sunday, I’ll be sleeping!</p></div><p><b lang="en">a lot of things</b>: көп іс. <b lang="en">guests</b>: қонақтар.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Осы аптадағы немесе осы айдағы жоспарыңызды жазыңыз. 50–60 сөз.</p><div class="task" lang="en"><p>This is a busy week!</p><p>By Monday evening I’ll have …</p><p>By … I’ll have …</p><p>I won’t have … by …</p><p>This time on Sunday, I’ll be …ing</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">Will have</b> + V3 кемінде екі рет бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">By</b> + уақыт бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Will be</b> + <b lang="en">-ing</b> бір рет бар.</span></label><label class="o"><input type="checkbox"><span>50 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>This is a busy month for me. I’m taking an online course, and I have a lot of homework. By Friday I’ll have done three tests. By the end of next week I’ll have written a long report about my city. My brother is going to help me. I won’t have learned all the new words by then, but I’ll have learned most of them. This time next month, I’ll be travelling in Turkey!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">By</b> мен V3 түрлерін тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Не жұмаға дейін бітпейді?", "opts": ["the English project", "the bills", "the report"], "k": 0, "why": "Мәтінде: <span lang=\"en\">I won’t have finished my English project by Friday<\/span>", "pic": "📚"}, {"q": "Жексенбіде ол не істеп жатады?", "opts": ["cleaning", "working", "sleeping"], "k": 2, "why": "Мәтінде: <span lang=\"en\">this time on Sunday, I’ll be sleeping<\/span>", "pic": "😴"}, {"q": "«Бейсенбіге дейін» қалай?", "opts": ["by Thursday", "at Thursday", "in Thursday"], "k": 0, "why": "<b lang=\"en\">By<\/b> + уақыт: сол уақытқа дейін дайын болады."}]);
+writing({key:'elementary-16-write',min:6});
+</script></body></html>

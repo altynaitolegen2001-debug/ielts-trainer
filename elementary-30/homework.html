@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 30. It Was Built in 1997. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Бұл сарай 1890 жылы салынған.<\/span>", "ok": ["This palace was built in 1890"], "why": "Өткен шақ пассиві: <b lang=\"en\">was / were<\/b> + V3.", "pic": "🏰"}, {"q": "<span lang=\"kk\">Менің велосипедімді ұрлап кетті. (пассив)<\/span>", "ok": ["My bike was stolen", "My bicycle was stolen"], "why": "Өткен шақ пассиві: <b lang=\"en\">was / were<\/b> + V3.", "pic": "🚲"}, {"q": "<span lang=\"kk\">Бұл суретті кім салған? (Who … by?)<\/span>", "ok": ["Who was this picture painted by"], "why": "<b lang=\"en\">By<\/b>: кім істеді.", "pic": "🖼️"}, {"q": "<span lang=\"kk\">Көпір қашан салынған?<\/span>", "ok": ["When was the bridge built"], "why": "Өткен шақ пассиві: <b lang=\"en\">was / were<\/b> + V3.", "pic": "🌉"}]);
+exercise($('#b'),[{"q": "This house was build in 1950.", "ok": ["This house was built in 1950"], "why": "V3: <b lang=\"en\">built<\/b>.", "pic": "🏠"}, {"q": "The windows was broken.", "ok": ["The windows were broken"], "why": "Көпше: <b lang=\"en\">were<\/b>.", "pic": "🪟"}, {"q": "The picture was painted from Anna.", "ok": ["The picture was painted by Anna"], "why": "<b lang=\"en\">By<\/b>: кім істеді.", "pic": "🎨"}, {"q": "I am born in 2003.", "ok": ["I was born in 2003"], "why": "Өткен шақ пассиві: <b lang=\"en\">was / were<\/b> + V3.", "pic": "👶"}]);
+crossword($('#cw'),[{"w": "discover", "y": 5, "x": 6, "dn": true, "p": "🔭", "kk": "ашу (жаңалық)"}, {"w": "monument", "y": 11, "x": 1, "dn": false, "p": "🗿", "kk": "ескерткіш"}, {"w": "tourist", "y": 7, "x": 1, "dn": false, "p": "🧳", "kk": "турист"}, {"w": "century", "y": 3, "x": 3, "dn": true, "p": "📜", "kk": "ғасыр"}, {"w": "destroy", "y": 8, "x": 8, "dn": true, "p": "🔥", "kk": "қирату"}, {"w": "invent", "y": 4, "x": 0, "dn": false, "p": "💡", "kk": "ойлап табу"}, {"w": "guide", "y": 10, "x": 4, "dn": true, "p": "🎤", "kk": "гид"}, {"w": "paint", "y": 0, "x": 5, "dn": true, "p": "🖌️", "kk": "сурет салу; бояу"}, {"w": "tower", "y": 14, "x": 1, "dn": false, "p": "🗼", "kk": "мұнара"}, {"w": "build", "y": 2, "x": 0, "dn": true, "p": "🏗️", "kk": "салу"}, {"w": "palace", "y": 1, "x": 2, "dn": false, "p": "🏰", "kk": "сарай"}]);exercise($('#u'),[{"q": "He shows tourists the city. He’s a …", "ok": ["guide"], "why": "", "pic": "🎤"}, {"q": "Kings live in a …", "ok": ["palace"], "why": "<span lang=\"en\">King<\/span>: патша.", "pic": "👑"}, {"q": "Marie Curie … radium. (ашты)", "ok": ["discovered"], "why": "<b lang=\"en\">Invent<\/b>: жоқ нәрсені жасау. <b lang=\"en\">Discover<\/b>: бар нәрсені табу.", "pic": "🔬"}, {"q": "The storm … many houses. (қиратты)", "ok": ["destroyed"], "why": "", "pic": "🌪️"}]);
+</script></body></html>

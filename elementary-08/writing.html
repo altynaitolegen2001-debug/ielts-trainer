@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 8. A Bad Journey. Writing: My Worst Journey</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: My Worst Journey</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Last summer I had a very bad journey. I was flying to Turkey with my sister. While we were waiting at the airport, we fell asleep. When I woke up, our plane was taking off! We were very worried because we didn’t have much money. But a kind woman helped us. She found two cheap tickets for the next plane. We arrived ten hours late, but we were happy and safe.</p></div><p><b lang="en">fall asleep, fell asleep</b>: ұйықтап кету. <b lang="en">wake up, woke up</b>: ояну. <b lang="en">much money</b>: көп ақша.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Өзіңіздің немесе ойдан шығарған қиын сапар туралы жазыңыз. 40–50 сөз, кемінде алты сөйлем.</p><div class="task" lang="en"><p>Last year / Last summer …</p><p>I was …ing when …</p><p>While we were …ing, …</p><p>I was worried because …</p><p>In the end, …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">Was / were</b> + <b lang="en">-ing</b> кемінде екі рет бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">When</b> немесе <b lang="en">while</b> бар.</span></label><label class="o"><input type="checkbox"><span>Оқиғаның соңы жазылған.</span></label><label class="o"><input type="checkbox"><span>40 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Last winter I had a bad journey. I was going to my grandmother’s village by car. While my father was driving, it started to snow. Then we had a flat tyre. We were waiting for help when a farmer stopped his car. He helped us and gave us hot tea. We arrived at midnight, but we were safe.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Was / were -ing</b> пен V2 түрлерін тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Ұшақ ұшып бара жатқанда, олар не істеді?", "opts": ["bought tickets", "woke up", "had dinner"], "k": 1, "why": "Мәтінде: <span lang=\"en\">When I woke up, our plane was taking off!<\/span>", "pic": "🛫"}, {"q": "«Күтіп отырғанда» ағылшынша қалай?", "opts": ["We waiting", "While we were waiting", "When we waited"], "k": 1, "why": "Созылған іс: <b lang=\"en\">was / were<\/b> + <b lang=\"en\">-ing<\/b>."}, {"q": "Оқиға қалай аяқталды?", "opts": ["They lost their luggage.", "They were happy and safe.", "They went home."], "k": 1, "why": "Мәтінде: <span lang=\"en\">we were happy and safe<\/span>"}]);
+writing({key:'elementary-08-write',min:6});
+</script></body></html>

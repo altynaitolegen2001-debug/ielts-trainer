@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 21. If It’s Sunny. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Жаңбыр жауса, біз үйде қаламыз.<\/span>", "ok": ["If it rains, we will stay at home", "If it rains, we’ll stay at home", "We will stay at home if it rains", "We’ll stay at home if it rains", "If it rains, we will stay home", "If it rains, we’ll stay home", "We will stay home if it rains", "We’ll stay home if it rains"], "why": "<b lang=\"en\">If<\/b> бөлігінде <b lang=\"en\">will<\/b> қолданылмайды.", "pic": "🌧️"}, {"q": "<span lang=\"kk\">Уақытым болса, саған қоңырау шаламын.<\/span>", "ok": ["If I have time, I will call you", "If I have time, I’ll call you", "I will call you if I have time", "I’ll call you if I have time", "If I have time, I will phone you", "If I have time, I’ll phone you", "I will phone you if I have time", "I’ll phone you if I have time"], "why": "<b lang=\"en\">If<\/b> + қарапайым осы шақ, екінші бөлікте <b lang=\"en\">will<\/b>.", "pic": "📞"}, {"q": "<span lang=\"kk\">Мұзды қыздырсаң, ол суға айналады. (heat, turn into)<\/span>", "ok": ["If you heat ice, it turns into water", "Ice turns into water if you heat it"], "why": "Әрқашан болатын нәрсе: екі бөлікте де қарапайым осы шақ.", "pic": "🧊"}, {"q": "<span lang=\"kk\">Су үнемдеуіміз керек. (should)<\/span>", "ok": ["We should save water"], "why": "", "pic": "💧"}]);
+exercise($('#b'),[{"q": "If I will see him, I’ll tell him.", "ok": ["If I see him, I’ll tell him", "If I see him, I will tell him"], "why": "<b lang=\"en\">If<\/b> бөлігінде <b lang=\"en\">will<\/b> қолданылмайды."}, {"q": "If you don’t eat breakfast, you will hungry.", "ok": ["If you don’t eat breakfast, you will be hungry", "If you do not eat breakfast, you will be hungry", "If you do not eat breakfast, you’ll be hungry", "If you don’t eat breakfast, you’ll be hungry"], "why": "<b lang=\"en\">Will<\/b> + <b lang=\"en\">be<\/b> + сын есім.", "pic": "🍳"}, {"q": "If she have time, she’ll help us.", "ok": ["If she has time, she’ll help us", "If she has time, she will help us"], "why": "<b lang=\"en\">She<\/b> + <b lang=\"en\">has<\/b>."}, {"q": "I won’t go if it will be cold.", "ok": ["I won’t go if it is cold", "I will not go if it is cold", "I will not go if it’s cold", "I won’t go if it’s cold", "I’ll not go if it is cold", "I’ll not go if it’s cold"], "why": "<b lang=\"en\">If<\/b> бөлігінде <b lang=\"en\">will<\/b> қолданылмайды.", "pic": "🥶"}]);
+exercise($('#u'),[{"q": "Don’t throw paper away. … it!", "ok": ["Recycle"], "why": "<span lang=\"en\">Throw away<\/span>: лақтырып тастау.", "pic": "♻️"}, {"q": "There’s a lot of … in the park. Let’s clean it.", "ok": ["rubbish"], "why": "", "pic": "🗑️"}, {"q": "Let’s … a tree in the garden.", "ok": ["plant"], "why": "", "pic": "🌳"}, {"q": "Bears are … animals.", "ok": ["wild"], "why": "", "pic": "🐻"}]);
+</script></body></html>

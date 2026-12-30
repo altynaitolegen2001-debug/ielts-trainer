@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 26. A Job Interview. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Мен осы компанияда жұмыс істегім келеді. (I’d like)<\/span>", "ok": ["I would like to work for this company", "I’d like to work for this company", "I would like to work in this company", "I’d like to work in this company", "I would like to work at this company", "I’d like to work at this company"], "why": "<b lang=\"en\">Would like to<\/b> + бастапқы түр: сыпайы тілек.", "pic": "🏢"}, {"q": "<span lang=\"kk\">Бұрын қайда жұмыс істедіңіз?<\/span>", "ok": ["Where did you work before"], "why": "Сұрақ: (сұрау сөзі) + көмекші етістік + ие + етістік."}, {"q": "<span lang=\"kk\">Мықты жақтарыңыз қандай?<\/span>", "ok": ["What are your strengths"], "why": "", "pic": "🎯"}, {"q": "<span lang=\"kk\">Командада жұмыс істеп көрдіңіз бе? (ever)<\/span>", "ok": ["Have you ever worked in a team"], "why": "Қайталау: 11-сабақ.", "pic": "👥"}]);
+exercise($('#b'),[{"q": "I’d like work part-time.", "ok": ["I’d like to work part-time", "I would like to work part-time"], "why": "<b lang=\"en\">Would like to<\/b> + бастапқы түр: сыпайы тілек.", "pic": "🕧"}, {"q": "When you can start?", "ok": ["When can you start"], "why": "Сұрақ: (сұрау сөзі) + көмекші етістік + ие + етістік.", "pic": "📅"}, {"q": "Who did call you?", "ok": ["Who called you"], "why": "<b lang=\"en\">Who<\/b> өзі ие.", "pic": "📞"}, {"q": "I have a lot of experiences in shops.", "ok": ["I have a lot of experience in shops"], "why": "<b lang=\"en\">Experience<\/b> саналмайды.", "pic": "🗂️"}]);
+crossword($('#cw'),[{"w": "experience", "y": 4, "x": 8, "dn": true, "p": "🗂️", "kk": "тәжірибе"}, {"w": "candidate", "y": 7, "x": 0, "dn": false, "p": "🙋", "kk": "үміткер"}, {"w": "interview", "y": 7, "x": 4, "dn": true, "p": "👔", "kk": "сұхбат"}, {"w": "weakness", "y": 5, "x": 6, "dn": true, "p": "🩹", "kk": "әлсіз жақ"}, {"w": "strength", "y": 3, "x": 2, "dn": true, "p": "🎯", "kk": "мықты жақ"}, {"w": "company", "y": 7, "x": 0, "dn": true, "p": "🏢", "kk": "компания"}, {"w": "offer", "y": 14, "x": 1, "dn": false, "p": "✉️", "kk": "ұсыныс"}, {"w": "skill", "y": 3, "x": 2, "dn": false, "p": "🧠", "kk": "дағды"}, {"w": "hire", "y": 5, "x": 0, "dn": false, "p": "🤝", "kk": "жұмысқа алу"}, {"w": "apply", "y": 0, "x": 5, "dn": true, "p": "✍️", "kk": "өтініш беру"}]);exercise($('#u'),[{"q": "I want to work only in the mornings, so I need a … job.", "ok": ["part-time", "part time"], "why": "", "pic": "🕧"}, {"q": "Good luck at your job … tomorrow!", "ok": ["interview"], "why": "", "pic": "👔"}, {"q": "I’ve got three years of …", "ok": ["experience"], "why": "", "pic": "🗂️"}, {"q": "Have you applied … this job?", "ok": ["for"], "why": "", "pic": "✍️"}]);
+</script></body></html>

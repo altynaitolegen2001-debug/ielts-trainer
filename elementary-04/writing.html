@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 4. Turn Left. Writing: How to Get to My House</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: How to Get to My House</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi Marco! Here is the way to my house. Go out of the underground station and turn left. Go along Green Street and go past the library. At the traffic lights turn right. My block of flats is on the corner, opposite the park. There is a lift, and I’m on the sixth floor. See you on Saturday! Tom</p></div><p><b lang="en">Here is the way to …</b>: … дейінгі жол мынадай. <b lang="en">See you on Saturday!</b>: Сенбіде кездескенше!</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Досыңызға станциядан немесе аялдамадан үйіңізге дейінгі жолды жазыңыз. 35–45 сөз, кемінде алты сөйлем.</p><div class="task" lang="en"><p>Hi …! Here is the way to my house.</p><p>Go out of … and turn …</p><p>Go along … / Go past …</p><p>My house is next to / opposite …</p><p>See you on …!</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">Turn left</b> немесе <b lang="en">turn right</b> бар.</span></label><label class="o"><input type="checkbox"><span>Кемінде екі қозғалыс сөзі бар: <b lang="en">along, past, across</b>.</span></label><label class="o"><input type="checkbox"><span>Үйдің қай жерде тұрғаны жазылған.</span></label><label class="o"><input type="checkbox"><span>35 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi Dana! Here is the way to my house. Go out of the bus station and turn right. Go across the bridge and go straight on. Go past the school. My house is on the left, next to a small pharmacy. There isn’t a lift, but I’m on the first floor. See you on Sunday! Anna</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Бағыт сөздерін тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Том үйін қай жерде дейді?", "opts": ["next to the station", "opposite the park", "behind the library"], "k": 1, "why": "Мәтінде: <span lang=\"en\">on the corner, opposite the park<\/span>"}, {"q": "Жолды түсіндіргенде етістік қалай тұрады?", "opts": ["Going, turning", "You go to", "Go, turn, take"], "k": 2, "why": "Бұйрық райда етістік бірінші тұрады."}, {"q": "Марко лифтпен көтеріле ала ма?", "opts": ["Yes, he can.", "No, he can’t."], "k": 0, "why": "Мәтінде: <span lang=\"en\">There is a lift<\/span>", "pic": "🛗"}]);
+writing({key:'elementary-04-write',min:6});
+</script></body></html>

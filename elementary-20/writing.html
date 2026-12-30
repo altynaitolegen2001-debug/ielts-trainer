@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 20. Rules. Writing: Rules in My Home</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: Rules in My Home</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>There are five people in my home, so we have some rules. Everyone has to clean their room on Saturday. We must wash our hands before dinner, and we mustn’t use our phones at the table. After ten o’clock we have to be quiet, because my little sister sleeps. We don’t have to cook every day: my father cooks at the weekend. In my opinion, the best rule is about phones, because we can talk to each other.</p></div><p><b lang="en">everyone has to</b>: <b lang="en">everyone</b> сөзінен кейін <b lang="en">has</b>. <b lang="en">each other</b>: бір-бірімізбен.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Үйіңіздің, жұмысыңыздың немесе мектебіңіздің ережелері туралы жазыңыз. 50–60 сөз.</p><div class="task" lang="en"><p>There are some rules in my …</p><p>We have to …</p><p>We mustn’t … because …</p><p>We don’t have to …</p><p>In my opinion, the best rule is …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">Have to</b> немесе <b lang="en">must</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Mustn’t</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Don’t have to</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Because</b> сөзімен себебін айттым.</span></label><label class="o"><input type="checkbox"><span>50 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>I work in a big hotel, and we have a lot of rules. We have to wear a uniform, and we must be on time. We mustn’t use our phones at work, and we have to be quiet at night, because our guests are sleeping. But we don’t have to bring food: lunch is free for us! We may leave early on Fridays. In my opinion, the best rule is about the uniform, because it looks nice.</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Mustn’t</b> мен <b lang="en">don’t have to</b> мағынасын тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Үстел басында не болмайды?", "opts": ["use phones", "eat", "talk"], "k": 0, "why": "Мәтінде: <span lang=\"en\">we mustn’t use our phones at the table<\/span>", "pic": "📱"}, {"q": "Күн сайын не істеу қажет емес?", "opts": ["wash hands", "cook", "be quiet"], "k": 1, "why": "Мәтінде: <span lang=\"en\">We don’t have to cook every day<\/span>", "pic": "🍳"}, {"q": "«Everyone» сөзінен кейін қайсысы?", "opts": ["must to", "have to", "has to"], "k": 2, "why": ""}]);
+writing({key:'elementary-20-write',min:6});
+</script></body></html>

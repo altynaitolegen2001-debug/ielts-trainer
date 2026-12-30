@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 15. This Time Next Year. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Ертең осы уақытта мен ұшып бара жатамын.<\/span>", "ok": ["This time tomorrow I will be flying", "This time tomorrow I’ll be flying", "I will be flying this time tomorrow", "I’ll be flying this time tomorrow"], "why": "<b lang=\"en\">Will be<\/b> + <b lang=\"en\">-ing<\/b> барлық тұлғаға бірдей.", "pic": "✈️"}, {"q": "<span lang=\"kk\">Ол сағат сегізде жұмыс істеп жатады. (she)<\/span>", "ok": ["She will be working at eight", "She’ll be working at eight", "At eight she will be working", "At eight she’ll be working", "She will be working at eight o’clock", "She’ll be working at eight o’clock"], "why": "<b lang=\"en\">Will be<\/b> + <b lang=\"en\">-ing<\/b> барлық тұлғаға бірдей."}, {"q": "<span lang=\"kk\">Сіз сағат онда ұйықтап жатасыз ба?<\/span>", "ok": ["Will you be sleeping at ten", "Will you be sleeping at ten o’clock"], "why": "<b lang=\"en\">Will be<\/b> + <b lang=\"en\">-ing<\/b> барлық тұлғаға бірдей.", "pic": "😴"}, {"q": "<span lang=\"kk\">Менің мақсатым: бизнес бастау. (is to)<\/span>", "ok": ["My goal is to start a business"], "why": "", "pic": "🎯"}]);
+exercise($('#b'),[{"q": "This time next week we will relaxing.", "ok": ["This time next week we will be relaxing", "This time next week we’ll be relaxing"], "why": "<b lang=\"en\">Will be<\/b> + <b lang=\"en\">-ing<\/b> барлық тұлғаға бірдей.", "pic": "🏖️"}, {"q": "He will be study at home.", "ok": ["He will be studying at home", "He’ll be studying at home"], "why": "<b lang=\"en\">Will be<\/b> + <b lang=\"en\">-ing<\/b> барлық тұлғаға бірдей.", "pic": "📖"}, {"q": "I will not working on Sunday.", "ok": ["I will not be working on Sunday", "I won’t be working on Sunday", "I’ll not be working on Sunday"], "why": "Болымсыз түрі: <b lang=\"en\">won’t be<\/b> + <b lang=\"en\">-ing<\/b>."}, {"q": "What you will be doing at five?", "ok": ["What will you be doing at five"], "why": "Сұрақта <b lang=\"en\">will<\/b> + <b lang=\"en\">you<\/b>."}]);
+exercise($('#u'),[{"q": "He works a lot because he wants to ___ more money.", "ok": ["earn"], "why": "", "pic": "💵"}, {"q": "I’m taking an English ___ online.", "ok": ["course"], "why": "", "pic": "📚"}, {"q": "She works from ___ two days a week.", "ok": ["home"], "why": "", "pic": "🏠"}, {"q": "That’s a great ___ ! Let’s do it.", "ok": ["idea"], "why": "", "pic": "💡"}]);
+</script></body></html>

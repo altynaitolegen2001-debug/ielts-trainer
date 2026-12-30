@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 10. Holiday Plans. Writing: An Email to a Friend</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: An Email to a Friend</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi Kate! How are you? Guess what! We’re going to visit your city in May. We’re going to fly on the tenth and stay for a week. I’m coming to see the museums, and Marco is coming to eat fish and chips! We’re not going to rent a car because it’s expensive. Are you going to be at home? It might rain, so we’ll bring umbrellas. See you soon! Sofia</p></div><p><b lang="en">Guess what!</b>: Тап, қандай жаңалық бар! <b lang="en">rent a car</b>: көлік жалға алу. <b lang="en">See you soon!</b>: Жақында кездескенше!</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Досыңызға келесі сапарыңыз туралы хат жазыңыз: қайда, қашан, не үшін, қайда тұрасыз. 45–55 сөз.</p><div class="task" lang="en"><p>Hi …! How are you?</p><p>I’m going to … in …</p><p>I’m going there to …</p><p>We’re going to stay …</p><p>It might …, so …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">Going to</b> кемінде үш рет бар.</span></label><label class="o"><input type="checkbox"><span>Мақсат <b lang="en">to</b> + етістікпен айтылған.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Might</b> немесе <b lang="en">will</b> бар.</span></label><label class="o"><input type="checkbox"><span>45 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi Tom! How are you? I’m going to visit Astana in July. I’m going there to see my cousin and to take photos of the new buildings. I’m going to go by train because it’s cheap. I’m not going to stay in a hotel. My cousin has a big flat! We might go to the lake on Sunday. Are you going to be free? See you soon! Dana</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Going to</b> және <b lang="en">to</b> + етістікті тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Sofia не үшін барады?", "opts": ["to see the museums", "to rent a car", "for work"], "k": 0, "why": "Мәтінде: <span lang=\"en\">I’m coming to see the museums<\/span>", "pic": "🏛️"}, {"q": "Қай сөйлемде сенімді емес?", "opts": ["We’re going to fly on the tenth.", "It might rain.", "We’re not going to rent a car."], "k": 1, "why": "Сенімді емес: <b lang=\"en\">might<\/b>.", "pic": "☔"}, {"q": "Соңында не жазылған?", "opts": ["Guess what!", "How are you?", "See you soon!"], "k": 2, "why": ""}]);
+writing({key:'elementary-10-write',min:7});
+</script></body></html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 23. Which Is Better?. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Менің телефоным сенікінен жылдамырақ.<\/span>", "ok": ["My phone is faster than yours"], "why": "Қысқа сын есім: <b lang=\"en\">-er than<\/b>.", "pic": "📱"}, {"q": "<span lang=\"kk\">Бұл күртеше анадан қымбатырақ.<\/span>", "ok": ["This jacket is more expensive than that one", "This jacket is more expensive than that"], "why": "Ұзын сын есім: <b lang=\"en\">more … than<\/b>.", "pic": "🧥"}, {"q": "<span lang=\"kk\">Ол анасындай ұзын бойлы емес. (she)<\/span>", "ok": ["She is not as tall as her mother", "She isn’t as tall as her mother", "She’s not as tall as her mother"], "why": "<b lang=\"en\">As<\/b> + сын есім (өзгермейді) + <b lang=\"en\">as<\/b>.", "pic": "📏"}, {"q": "<span lang=\"kk\">Бүгін ауа райы кешегіден жақсырақ.<\/span>", "ok": ["The weather is better today than yesterday", "The weather today is better than yesterday", "Today the weather is better than yesterday", "The weather is better than yesterday today"], "why": "Ерекше түр: <b lang=\"en\">good, better<\/b>; <b lang=\"en\">bad, worse<\/b>; <b lang=\"en\">far, further<\/b>.", "pic": "☀️"}]);
+exercise($('#b'),[{"q": "Trainers are comfortabler than boots.", "ok": ["Trainers are more comfortable than boots"], "why": "Ұзын сын есім: <b lang=\"en\">more … than<\/b>.", "pic": "👟"}, {"q": "My brother is taller then me.", "ok": ["My brother is taller than me"], "why": "<b lang=\"en\">Than<\/b>, <b lang=\"en\">then<\/b> емес."}, {"q": "This film is badder than that one.", "ok": ["This film is worse than that one"], "why": "Ерекше түр: <b lang=\"en\">good, better<\/b>; <b lang=\"en\">bad, worse<\/b>; <b lang=\"en\">far, further<\/b>.", "pic": "🎬"}, {"q": "It’s very better now.", "ok": ["It’s much better now", "It is much better now"], "why": "Салыстыруда <b lang=\"en\">much<\/b>."}]);
+exercise($('#u'),[{"q": "These trainers are too small. They’re …", "ok": ["tight"], "why": "", "pic": "👟"}, {"q": "My laptop isn’t heavy. It’s …", "ok": ["light"], "why": "", "pic": "🪶"}, {"q": "This computer is … I wait and wait!", "ok": ["slow"], "why": "", "pic": "🐌"}, {"q": "My phone’s … is broken. I can’t see anything.", "ok": ["screen"], "why": "", "pic": "📱"}]);
+</script></body></html>

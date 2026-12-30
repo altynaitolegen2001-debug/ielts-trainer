@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 9. It Might Rain. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Ертең суық болады.<\/span>", "ok": ["It will be cold tomorrow", "It’ll be cold tomorrow", "Tomorrow it will be cold", "Tomorrow it’ll be cold"], "why": "Болашақ: <b lang=\"en\">will<\/b> + етістік (жалғаусыз).", "pic": "🥶"}, {"q": "<span lang=\"kk\">Кешке қар жаууы мүмкін.<\/span>", "ok": ["It might snow in the evening", "It might snow this evening", "In the evening it might snow"], "why": "Нақты емес: <b lang=\"en\">might<\/b> + етістік.", "pic": "❄️"}, {"q": "<span lang=\"kk\">Мен кешікпеймін.<\/span>", "ok": ["I won’t be late", "I will not be late", "I’ll not be late"], "why": "<b lang=\"en\">Will not = won’t<\/b>.", "pic": "⏰"}, {"q": "<span lang=\"kk\">Жаңбыр жауады деп ойламаймын.<\/span>", "ok": ["I don’t think it will rain", "I do not think it will rain", "I do not think it’ll rain", "I don’t think it’ll rain"], "why": "", "pic": "☂️"}]);
+exercise($('#b'),[{"q": "She will goes to the mountains.", "ok": ["She will go to the mountains", "She’ll go to the mountains"], "why": "Болашақ: <b lang=\"en\">will<\/b> + етістік (жалғаусыз).", "pic": "🏔️"}, {"q": "I think it rains tomorrow.", "ok": ["I think it will rain tomorrow", "I think it’ll rain tomorrow"], "why": "Болжам: <b lang=\"en\">will<\/b>."}, {"q": "We might to go to the river.", "ok": ["We might go to the river"], "why": "Нақты емес: <b lang=\"en\">might<\/b> + етістік.", "pic": "🏞️"}, {"q": "Will be it sunny?", "ok": ["Will it be sunny"], "why": "Сұрақта <b lang=\"en\">will<\/b> бірінші, содан кейін <b lang=\"en\">it<\/b>.", "pic": "☀️"}]);
+exercise($('#u'),[{"q": "The ___ will be about ten degrees.", "ok": ["temperature"], "why": "", "pic": "🌡️"}, {"q": "It rained all night. The road is ___ .", "ok": ["wet"], "why": "", "pic": "💧"}, {"q": "I can’t see the houses. There is a lot of ___ .", "ok": ["fog"], "why": "", "pic": "🌫️"}, {"q": "The phone is ringing. I ___ answer it!", "ok": ["will", "’ll"], "why": "Дәл қазір шештім.", "pic": "📞"}]);
+</script></body></html>

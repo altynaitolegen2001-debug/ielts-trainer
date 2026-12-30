@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 19. At the Doctor’s. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Сіз дәрігерге көрінгеніңіз жөн.<\/span>", "ok": ["You should see a doctor", "You should go to the doctor", "You should go to a doctor", "You should see the doctor"], "why": "Модаль етістіктен кейін етістік бастапқы түрде: <b lang=\"en\">to<\/b>, <b lang=\"en\">‑s<\/b> жоқ.", "pic": "👩‍⚕️"}, {"q": "<span lang=\"kk\">Менің басым ауырып тұр.<\/span>", "ok": ["I have got a headache", "I’ve got a headache", "I have a headache", "My head hurts"], "why": "", "pic": "🤕"}, {"q": "<span lang=\"kk\">Маған көмектесіп жібере аласыз ба? (Could)<\/span>", "ok": ["Could you help me", "Could you help me, please"], "why": "Сыпайы өтініш."}, {"q": "<span lang=\"kk\">Бес жасымда мен жүзе алатынмын.<\/span>", "ok": ["I could swim when I was five", "When I was five, I could swim"], "why": "", "pic": "🏊"}]);
+exercise($('#b'),[{"q": "You should to drink more water.", "ok": ["You should drink more water"], "why": "Модаль етістіктен кейін етістік бастапқы түрде: <b lang=\"en\">to<\/b>, <b lang=\"en\">‑s<\/b> жоқ.", "pic": "💧"}, {"q": "He can’t sleeps.", "ok": ["He can’t sleep", "He cannot sleep"], "why": "Модаль етістіктен кейін етістік бастапқы түрде: <b lang=\"en\">to<\/b>, <b lang=\"en\">‑s<\/b> жоқ.", "pic": "😴"}, {"q": "Could you to help me?", "ok": ["Could you help me"], "why": "Модаль етістіктен кейін етістік бастапқы түрде: <b lang=\"en\">to<\/b>, <b lang=\"en\">‑s<\/b> жоқ."}, {"q": "You don’t should go to work today.", "ok": ["You shouldn’t go to work today", "You should not go to work today"], "why": "Болымсыз түрі: <b lang=\"en\">shouldn’t<\/b>."}]);
+exercise($('#u'),[{"q": "You can buy medicine at a …", "ok": ["pharmacy", "chemist’s"], "why": "", "pic": "🏪"}, {"q": "I’m hot. I think I’ve got a …", "ok": ["temperature"], "why": "", "pic": "🤒"}, {"q": "Stay in bed and … for two days. (демалу)", "ok": ["rest"], "why": "", "pic": "🛌"}, {"q": "My tooth hurts. I’ve got …", "ok": ["toothache", "a toothache"], "why": "", "pic": "🦷"}]);
+</script></body></html>

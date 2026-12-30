@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 6. Busy Today. Writing: A Message from Work</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: A Message from Work</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi Dad! I’m at work now, but I’m having a break. I usually finish at six, but today is a busy day. I’m helping a new colleague and we’re printing a lot of documents. My manager is having a meeting, so the office is quiet. What are you doing? Is Mum cooking dinner? See you at eight! Anna</p></div><p><b lang="en">so</b>: сондықтан. <b lang="en">a busy day</b>: ісі көп күн.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Отбасыңызға немесе досыңызға хабарлама жазыңыз: қазір қайдасыз, не істеп жатырсыз, әдетте не істейсіз. 35–45 сөз.</p><div class="task" lang="en"><p>Hi …! I’m at … now.</p><p>I’m …ing …</p><p>I usually …, but today …</p><p>My friend / colleague is …</p><p>What are you doing?</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Кемінде екі сөйлемде <b lang="en">am / is / are</b> + <b lang="en">-ing</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Usually</b> сөзі бар сөйлем <b lang="en">Present Simple</b> шағында.</span></label><label class="o"><input type="checkbox"><span>Соңында сұрақ бар.</span></label><label class="o"><input type="checkbox"><span>35 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi Tom! I’m at the library now. I’m studying for my exam. I usually study at home, but today my brother is having a party! There are a lot of students here, and some of them are sleeping. I’m drinking coffee and reading about history. What are you doing? Are you free tonight? Dana</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Екі шақты да қолдандыңыз ба?</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Анна қазір не істеп отыр?", "opts": ["having a break", "having a meeting", "cooking dinner"], "k": 0, "why": "Мәтінде: <span lang=\"en\">I’m having a break<\/span>", "pic": "☕"}, {"q": "Қай сөйлем әдеттегі іс туралы?", "opts": ["What are you doing?", "I usually finish at six.", "I’m helping a new colleague."], "k": 1, "why": "Әдеттегі іс: <b lang=\"en\">Present Simple<\/b>."}, {"q": "Неге кеңсе тыныш?", "opts": ["It is a day off.", "The manager is in a meeting.", "Anna is at home."], "k": 1, "why": "Мәтінде: <span lang=\"en\">My manager is having a meeting, so the office is quiet.<\/span>"}]);
+writing({key:'elementary-06-write',min:6});
+</script></body></html>

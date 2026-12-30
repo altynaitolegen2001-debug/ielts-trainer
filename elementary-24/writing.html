@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 24. The Best in Town. Writing: The Best Place in My Town</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: The Best Place in My Town</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>The best place in my town is the Old Market. It isn’t the biggest market, but it’s the most interesting one. You can buy fresh fruit, warm socks and old books there. The prices are lower than in the supermarket, and the people are friendlier. The worst time to go is Saturday morning, because it’s too busy. If you go on a weekday, you’ll have enough time to look at everything. It’s the most colourful place I’ve ever seen!</p></div><p><b lang="en">weekday</b>: жұмыс күні. <b lang="en">colourful</b>: түрлі-түсті.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Қалаңыздағы ең жақсы жер туралы жазыңыз: базар, кафе, саябақ немесе дүкен. 55–65 сөз.</p><div class="task" lang="en"><p>The best … in my town is …</p><p>It isn’t the …est, but it’s …</p><p>The prices are … than …</p><p>It’s too … on …</p><p>It’s the most … I’ve ever …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">The best</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">The most</b> немесе <b lang="en">-est</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Than</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Too</b> немесе <b lang="en">enough</b> бар.</span></label><label class="o"><input type="checkbox"><span>55 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>The best café in my town is called Sunny. It’s a small place near the university. It isn’t the cheapest café, but it has the most delicious cakes in the city. The coffee is better than in other cafés, and the music isn’t too loud. The tables are big enough for four people, so I often go there with my friends. Sunday is the busiest day. It’s the friendliest café I’ve ever been to!</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">The</b> + <b lang="en">-est / most</b> бар екенін тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Базар туралы қайсысы дұрыс?", "opts": ["It’s the biggest market.", "It’s the most expensive market.", "It’s the most interesting market."], "k": 2, "why": "Мәтінде: <span lang=\"en\">it’s the most interesting one<\/span>", "pic": "🛍️"}, {"q": "Неге сенбі таңы жаман уақыт?", "opts": ["It’s too busy.", "It’s closed.", "It’s too cold."], "k": 0, "why": "Мәтінде: <span lang=\"en\">because it’s too busy<\/span>", "pic": "🚶"}, {"q": "«Мен көрген ең …» қалай?", "opts": ["the most … I’ve ever seen", "the more … I saw", "most … I’ve never seen"], "k": 0, "why": ""}]);
+writing({key:'elementary-24-write',min:7});
+</script></body></html>

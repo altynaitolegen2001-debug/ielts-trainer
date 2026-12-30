@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 28. A Phone Message. Writing: A Message for Dana</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: A Message for Dana</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi Dana,
+Your brother called at three o’clock. He said that he was at the airport and his plane was late. He told me he would arrive the next day. He asked you to call the hotel, because he couldn’t find the number. He also said he had a big surprise for you!
+I’m going out now, but I’ll be back at seven. There’s some soup in the fridge.
+Mira</p></div><p><b lang="en">He asked you to call</b>: ол сенің қоңырау шалуыңды өтінді. <b lang="en">a surprise</b>: тосынсый.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Досыңызға хабар жазыңыз: оған біреу қоңырау шалды. Кім, қашан, не айтты? 60–70 сөз.</p><div class="task" lang="en"><p>Hi …,</p><p>… called at …</p><p>He / She said that …</p><p>He / She told me he / she would …</p><p>He / She asked you to …</p><p>I’ll be back at …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span><b lang="en">Said</b> немесе <b lang="en">told me</b> кемінде екі рет бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Would</b> немесе <b lang="en">could</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Asked you to …</b> бар.</span></label><label class="o"><input type="checkbox"><span>Уақыты айтылған.</span></label><label class="o"><input type="checkbox"><span>60 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi Tom, Your friend Marco called at half past two. He said he was in town, and he wanted to see you. He told me he could meet you at the café on Green Street at six. He also said that he might bring his sister. He asked you to call him back, because he didn’t know your new address. His number is on the table. I’m at the gym now, but I’ll be home at eight. Anna</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. <b lang="en">Said</b> сөзінен кейінгі етістіктердің түрін тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Дананың ағасы қайда болды?", "opts": ["at the airport", "at the hotel", "at home"], "k": 0, "why": "Мәтінде: <span lang=\"en\">he was at the airport<\/span>", "pic": "✈️"}, {"q": "Ол нені өтінді?", "opts": ["to come to the airport", "to call the hotel", "to buy soup"], "k": 1, "why": "Мәтінде: <span lang=\"en\">He asked you to call the hotel<\/span>", "pic": "🏨"}, {"q": "“I will arrive tomorrow.” Мәтінде қалай жеткізілген?", "opts": ["he will arrive tomorrow", "he would arrive the next day", "he arrived the day before"], "k": 1, "why": "<b lang=\"en\">Will → would<\/b>, <b lang=\"en\">can → could<\/b>, <b lang=\"en\">may → might<\/b>. <b lang=\"en\">Tomorrow → the next day<\/b>, <b lang=\"en\">yesterday → the day before<\/b>, <b lang=\"en\">today → that day<\/b>."}]);
+writing({key:'elementary-28-write',min:7});
+</script></body></html>

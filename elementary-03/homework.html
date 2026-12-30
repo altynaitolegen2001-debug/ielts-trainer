@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 3. My Neighbourhood. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Менің көшемде екі кафе бар.<\/span>", "ok": ["There are two cafés on my street", "There are two cafes on my street", "There are two cafés in my street", "There are two cafes in my street"], "why": "Көп зат: <b lang=\"en\">there are<\/b>.", "pic": "☕"}, {"q": "<span lang=\"kk\">Біздің үйде лифт жоқ.<\/span>", "ok": ["There isn’t a lift in our building", "There is not a lift in our building", "There’s not a lift in our building", "There is no lift in our building", "There’s no lift in our building", "There isn’t a lift in our house", "There is not a lift in our house", "There’s not a lift in our house", "There is no lift in our house", "There’s no lift in our house"], "why": "Бір зат: <b lang=\"en\">there is<\/b>.", "pic": "🛗"}, {"q": "<span lang=\"kk\">Мұнда банк бар ма?<\/span>", "ok": ["Is there a bank here"], "why": "Сұрақта <b lang=\"en\">is<\/b> алда тұрады.", "pic": "🏦"}, {"q": "<span lang=\"kk\">Алаңда адам көп.<\/span>", "ok": ["There are a lot of people in the square", "There are many people in the square"], "why": "<b lang=\"en\">People<\/b>: көпше.", "pic": "⛲"}]);
+exercise($('#b'),[{"q": "There is a lot of cars here.", "ok": ["There are a lot of cars here"], "why": "Көп зат: <b lang=\"en\">there are<\/b>.", "pic": "🚗"}, {"q": "There aren’t some shops.", "ok": ["There aren’t any shops", "There are not any shops"], "why": "Болымсыз сөйлем мен сұрақта <b lang=\"en\">any<\/b>."}, {"q": "Is there any library in your city?", "ok": ["Is there a library in your city"], "why": "Бір зат: <b lang=\"en\">a<\/b>.", "pic": "📚"}, {"q": "There are a table and two chairs.", "ok": ["There is a table and two chairs", "There’s a table and two chairs"], "why": "Бірінші зат жекеше.", "pic": "🪑"}]);
+exercise($('#u'),[{"q": "We live in a ___ of flats.", "ok": ["block"], "why": "", "pic": "🏢"}, {"q": "My ___ lives in the next flat. She is very kind.", "ok": ["neighbour", "neighbor"], "why": "", "pic": "👋"}, {"q": "There isn’t a lift. We use the ___ .", "ok": ["stairs"], "why": "", "pic": "🪜"}, {"q": "It isn’t noisy here. It’s very ___ .", "ok": ["quiet"], "why": "", "pic": "🤫"}]);
+</script></body></html>

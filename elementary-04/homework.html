@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 4. Turn Left. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Elementary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөзжұмбақ</h2><p>Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>4. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Бағдаршамнан солға бұрылыңыз.<\/span>", "ok": ["Turn left at the traffic lights", "At the traffic lights turn left"], "why": "", "pic": "🚦"}, {"q": "<span lang=\"kk\">Кітапхана паркке қарама-қарсы.<\/span>", "ok": ["The library is opposite the park"], "why": "<b lang=\"en\">Opposite<\/b> сөзінен кейін <b lang=\"en\">of<\/b> жоқ.", "pic": "📚"}, {"q": "<span lang=\"kk\">Көпірден өтіңіз.<\/span>", "ok": ["Go across the bridge", "Walk across the bridge", "Cross the bridge"], "why": "", "pic": "🌉"}, {"q": "<span lang=\"kk\">Бұл алыс па?<\/span>", "ok": ["Is it far"], "why": "", "pic": "📍"}]);
+exercise($('#b'),[{"q": "The bank is next the hotel.", "ok": ["The bank is next to the hotel"], "why": "<b lang=\"en\">Next to<\/b>.", "pic": "🏦"}, {"q": "Go past of the school.", "ok": ["Go past the school"], "why": "<b lang=\"en\">Past<\/b> сөзінен кейін <b lang=\"en\">of<\/b> жоқ.", "pic": "🏫"}, {"q": "There is two cafés opposite the park.", "ok": ["There are two cafés opposite the park", "There are two cafes opposite the park"], "why": "Қайталау: 3-сабақ.", "pic": "☕"}, {"q": "Turn to right.", "ok": ["Turn right"], "why": "Артық <b lang=\"en\">to<\/b>.", "pic": "➡️"}]);
+crossword($('#cw'),[{"w": "straight", "y": 3, "x": 2, "dn": true, "p": "⬆️", "kk": "тура"}, {"w": "station", "y": 3, "x": 2, "dn": false, "p": "🚇", "kk": "метро станциясы"}, {"w": "lights", "y": 2, "x": 6, "dn": true, "p": "🚦", "kk": "бағдаршам"}, {"w": "corner", "y": 0, "x": 8, "dn": true, "p": "", "kk": "бұрыш"}, {"w": "right", "y": 8, "x": 0, "dn": false, "p": "➡️", "kk": "оң"}, {"w": "hotel", "y": 6, "x": 4, "dn": true, "p": "🏨", "kk": "қонақүй"}, {"w": "road", "y": 1, "x": 4, "dn": true, "p": "🛣️", "kk": "жол"}, {"w": "park", "y": 5, "x": 0, "dn": false, "p": "🚶", "kk": "парктің жанынан өту"}, {"w": "left", "y": 10, "x": 4, "dn": false, "p": "⬅️", "kk": "сол"}, {"w": "map", "y": 3, "x": 0, "dn": true, "p": "🗺️", "kk": "карта"}, {"w": "far", "y": 1, "x": 2, "dn": false, "p": "📍", "kk": "алыс"}]);exercise($('#u'),[{"q": "Excuse me, how do I ___ to the station?", "ok": ["get"], "why": "<span lang=\"en\">Get to<\/span>: бір жерге жету.", "pic": "🚇"}, {"q": "Go ___ of the hotel and turn left.", "ok": ["out"], "why": "", "pic": "🏨"}, {"q": "Take the first street on the ___ . (сол жақ)", "ok": ["left"], "why": "", "pic": "⬅️"}, {"q": "Thank you! You’re ___ .", "ok": ["welcome"], "why": ""}]);
+</script></body></html>
