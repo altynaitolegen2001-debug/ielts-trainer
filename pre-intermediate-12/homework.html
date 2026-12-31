@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 12. It Must Be Flu. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Pre-Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Сіз шаршаған шығарсыз. (must)<\/span>", "ok": ["You must be tired"], "why": "Сенімдісіз (90%): <b lang=\"en\">must<\/b> + етістік.", "pic": "😴"}, {"q": "<span lang=\"kk\">Бұл аллергия болуы мүмкін. (might)<\/span>", "ok": ["It might be an allergy", "This might be an allergy"], "why": "Мүмкін (50%): <b lang=\"en\">might / may / could<\/b>.", "pic": "🥜"}, {"q": "<span lang=\"kk\">Бұл рас болуы мүмкін емес! (it)<\/span>", "ok": ["It cannot be true", "It can’t be true"], "why": "Мүмкін емес деп сенесіз: <b lang=\"en\">can’t<\/b>.", "pic": "😲"}, {"q": "<span lang=\"kk\">Менің итке аллергиям бар. (dogs)<\/span>", "ok": ["I am allergic to dogs", "I’m allergic to dogs", "I have an allergy to dogs"], "why": "<b lang=\"en\">Allergic to<\/b>.", "pic": "🐶"}]);
+exercise($('#b'),[{"q": "He mustn’t be ill. He’s playing football!", "ok": ["He can’t be ill. He’s playing football", "He cannot be ill. He is playing football", "He cannot be ill. He’s playing football", "He can’t be ill. He is playing football", "He can’t be ill", "He cannot be ill"], "why": "Мүмкін емес деп сенесіз: <b lang=\"en\">can’t<\/b>.", "pic": "⚽"}, {"q": "I have caught a cold since Monday.", "ok": ["I have had a cold since Monday", "I’ve had a cold since Monday"], "why": "Созылып тұрған жағдай: <b lang=\"en\">have had<\/b>.", "pic": "🤧"}, {"q": "She might knows the answer.", "ok": ["She might know the answer"], "why": "<b lang=\"en\">Might<\/b> + бастапқы форма.", "pic": "💡"}, {"q": "Is he allergic for eggs?", "ok": ["Is he allergic to eggs"], "why": "<b lang=\"en\">Allergic to<\/b>.", "pic": "🥚"}]);
+exercise($('#u'),[{"q": "Everything is spinning. I feel …", "ok": ["dizzy"], "why": "<span lang=\"en\">Spin<\/span>: айналу.", "pic": "😵‍💫"}, {"q": "Pepper makes me …", "ok": ["sneeze"], "why": "", "pic": "🌶️"}, {"q": "A fever is one … of flu.", "ok": ["symptom", "sign"], "why": "", "pic": "🩺"}, {"q": "It took him a month to … after the operation.", "ok": ["recover", "get better"], "why": "", "pic": "🏥"}]);
+</script></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 2. Tell Me About Yourself. Writing: A Letter to a New Friend</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Pre-Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: A Letter to a New Friend</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi Emma,
+Thank you for your email. It was great to hear from you! Let me introduce myself. My name is Timur, but everybody calls me Tima. I’m nineteen and I live in Shymkent with my parents. I’m an only child, but I have eleven cousins, so our house is never quiet!
+I’m studying computer science at the moment. In my free time I play chess and cook. I’m really keen on Italian food. I can’t stand getting up early, so I do everything at night.
+What about you? What kind of music are you into? Who do you live with? Do you have any brothers or sisters?
+Write back soon!
+Best wishes,
+Timur</p></div><p><b lang="en">Let me introduce myself</b>: өзімді таныстырып өтейін. <b lang="en">Best wishes</b>: ізгі тілекпен.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Жаңа досқа хат жазыңыз: өзіңізді таныстырыңыз, қызығушылығыңызды айтыңыз, үш сұрақ қойыңыз. 80–100 сөз.</p><div class="task" lang="en"><p>Hi …, Thank you for your email.</p><p>Let me introduce myself. …</p><p>At the moment I’m …ing …</p><p>I’m keen on … I can’t stand …</p><p>What kind of … do you like? Who …?</p><p>Best wishes, …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Сәлемдесу мен қоштасу бар.</span></label><label class="o"><input type="checkbox"><span>Қазір не істеп жүргенім <b lang="en">Present Continuous</b> шағында.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Keen on</b> немесе <b lang="en">can’t stand</b> бар.</span></label><label class="o"><input type="checkbox"><span>Үш сұрақтың реті дұрыс.</span></label><label class="o"><input type="checkbox"><span>80 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi Daniel, Thank you for your email. It was nice to hear from you! Let me introduce myself. My name is Aida and I’m twenty-two. I live in Astana with my sister. She’s my twin, but we are very different! I work in a bookshop, and at the moment I’m also learning to drive. I’m keen on hiking and old films. I can’t stand loud music. What about you? What do you do? What kind of films do you like? Who do you spend your weekends with? Write back soon! Best wishes, Aida</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Сұрақтарыңыздың сөз ретін тексеріңіз.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Хат немен басталады?", "opts": ["with a “thank you”", "with a question", "with his age"], "k": 0, "why": "Мәтінде: <span lang=\"en\">Thank you for your email.<\/span>", "pic": "✉️"}, {"q": "Тимурдың лақап аты қандай?", "opts": ["Emma", "Tima", "Shymkent"], "k": 1, "why": "Мәтінде: <span lang=\"en\">everybody calls me Tima<\/span>"}, {"q": "Тимур Эммаға неше сұрақ қойды?", "opts": ["one", "three", "five"], "k": 1, "why": "Соңғы бөлімде үш нақты сұрақ бар: музыка, кіммен тұрады, бауырлары."}]);
+writing({key:'pre-intermediate-02-write',min:9});
+</script></body></html>

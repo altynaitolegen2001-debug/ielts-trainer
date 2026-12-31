@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 2. Tell Me About Yourself. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Pre-Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Сен кіммен бірге тұрасың?<\/span>", "ok": ["Who do you live with"], "why": "Көмекші сөз (<b lang=\"en\">about, with, to, for<\/b>) сұрақтың соңында тұрады."}, {"q": "<span lang=\"kk\">Мұны саған кім айтты?<\/span>", "ok": ["Who told you this", "Who told you that", "Who told you about this", "Who told you about it", "Who told you it"], "why": "<b lang=\"en\">Who / What<\/b> бастауыш болса, <b lang=\"en\">do / does / did<\/b> керек емес."}, {"q": "<span lang=\"kk\">Кеше не болды?<\/span>", "ok": ["What happened yesterday"], "why": "<b lang=\"en\">Who / What<\/b> бастауыш болса, <b lang=\"en\">do / does / did<\/b> керек емес."}, {"q": "<span lang=\"kk\">Банк қайда екенін айта аласыз ба?<\/span>", "ok": ["Can you tell me where the bank is", "Could you tell me where the bank is"], "why": "Сыпайы сұрақта (<b lang=\"en\">Can you tell me …<\/b>) сөз реті жай сөйлемдегідей.", "pic": "🏦"}]);
+exercise($('#b'),[{"q": "What kind music do you like?", "ok": ["What kind of music do you like"], "why": "<b lang=\"en\">What kind of<\/b>.", "pic": "🎵"}, {"q": "Who did invite you?", "ok": ["Who invited you"], "why": "<b lang=\"en\">Who / What<\/b> бастауыш болса, <b lang=\"en\">do / does / did<\/b> керек емес.", "pic": "✉️"}, {"q": "How long you are living here?", "ok": ["How long have you lived here", "How long have you been living here"], "why": "Реті: сұрау сөзі + <b lang=\"en\">do / does / did / is / have<\/b> + бастауыш + етістік. Осы уақытқа дейін: <b lang=\"en\">have<\/b>."}, {"q": "I’m keen on play chess.", "ok": ["I’m keen on playing chess", "I am keen on playing chess"], "why": "<b lang=\"en\">Keen on<\/b> + <b lang=\"en\">-ing<\/b>.", "pic": "♟️"}]);
+exercise($('#u'),[{"q": "My uncle and my cousin are my …", "ok": ["relatives"], "why": "Көпше түр.", "pic": "👪"}, {"q": "Let me … myself. My name is Dana.", "ok": ["introduce"], "why": "", "pic": "👋"}, {"q": "Don’t open the door to a … !", "ok": ["stranger"], "why": "", "pic": "🚪"}, {"q": "My name is Robert, but my … is Bob.", "ok": ["nickname"], "why": "", "pic": "🏷️"}]);
+</script></body></html>
