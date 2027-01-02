@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 4. The Wrong Train. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Біз жеткенше, пойыз кетіп қалған еді. (By the time, arrive)<\/span>", "ok": ["By the time we arrived, the train had left", "By the time we arrived the train had left", "By the time we arrived, the train had already left"], "why": "<b lang=\"en\">Past Perfect<\/b>: әңгімеленіп отырған сәттен де бұрын болған іс.", "pic": "🚆"}, {"q": "<span lang=\"kk\">Мен екі сағаттан бері күтіп тұрған едім. (wait)<\/span>", "ok": ["I had been waiting for two hours", "I’d been waiting for two hours"], "why": "<b lang=\"en\">Past Perfect Continuous<\/b>: сол сәтке дейін біраз уақыт созылған іс.", "pic": "⏳"}, {"q": "<span lang=\"kk\">Ол менің сөмкемді қателесіп алып кетті. (she, take, bag)<\/span>", "ok": ["She took my bag by mistake"], "why": "<b lang=\"en\">By mistake<\/b>.", "pic": "👜"}, {"q": "<span lang=\"kk\">Мен ұйықтап жатқанда, телефон шырылдады. (While, ring)<\/span>", "ok": ["While I was sleeping, the phone rang", "While I was sleeping, my phone rang", "The phone rang while I was sleeping"], "why": "<b lang=\"en\">Past Continuous<\/b>: сол сәтте жүріп жатқан іс, оқиғаның көрінісі.", "pic": "📱"}]);
+exercise($('#b'),[{"q": "I was tired because I didn’t sleep for two days. (had)", "ok": ["I was tired because I had not slept for two days", "I was tired because I hadn’t slept for two days", "I was tired because I’d not slept for two days"], "why": "<b lang=\"en\">Past Perfect<\/b>: әңгімеленіп отырған сәттен де бұрын болған іс.", "pic": "🥱"}, {"q": "We had a lot of luggages.", "ok": ["We had a lot of luggage"], "why": "<b lang=\"en\">Luggage<\/b> саналмайды.", "pic": "🧳"}, {"q": "We had been driving for hours when we were seeing the sea.", "ok": ["We had been driving for hours when we saw the sea", "We’d been driving for hours when we saw the sea"], "why": "<b lang=\"en\">Past Simple<\/b>: оқиғаның бірінен соң бірі болған негізгі қадамдары.", "pic": "🌊"}, {"q": "Yesterday I met Anna by a chance.", "ok": ["Yesterday I met Anna by chance", "I met Anna by chance yesterday"], "why": "<b lang=\"en\">By chance<\/b>, артикльсіз.", "pic": "🍀"}]);
+exercise($('#u'),[{"q": "Our train leaves from … four.", "ok": ["platform"], "why": "", "pic": "🚉"}, {"q": "I was so … when I found my passport.", "ok": ["relieved"], "why": "", "pic": "😌"}, {"q": "We set … before sunrise.", "ok": ["off"], "why": "", "pic": "🌅"}, {"q": "The plane was late, and we … our connection.", "ok": ["missed"], "why": "", "pic": "⏱️"}]);
+</script></body></html>

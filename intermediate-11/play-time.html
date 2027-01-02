@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 11. If Only. Play Time: Crossword</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Play Time: Crossword</h1>
+<p>Сөздерді жазыңыз. Әріп санына қараңыз. Суретті немесе сөзді бассаңыз, сол сөздің орны көрінеді.</p><div id="cw"></div><h2>Сабақ соңында айтыңыз</h2><p>Өзіңіз туралы бес тілек айтыңыз: үшеуі қазір, екеуі өткен туралы.</p><div class="task" lang="en"><p>I wish I had …</p><p>I wish I could …</p><p>I wish I were …</p><p>I wish I hadn’t …</p><p>If only I had …!</p></div><h2>Енді қолымнан келеді</h2><p>Дайын болғандарын белгілеңіз. Белгі қоя алмасаңыз, сол бөлімді қайталаңыз.</p><div><label class="o"><input type="checkbox"><span>Қазіргі тілекті Past Simple-мен айтамын.</span></label><label class="o"><input type="checkbox"><span>Өткенге Past Perfect-пен өкінемін.</span></label><label class="o"><input type="checkbox"><span>Біреудің әдетіне <b lang="en">would</b> қолданамын.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Wish</b> пен <b lang="en">hope</b> айырмасын білемін.</span></label></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+crossword($('#cw'),[{"w": "neighbour", "y": 6, "x": 3, "dn": true, "p": "🧑‍🤝‍🧑", "kk": "көрші"}, {"w": "annoying", "y": 6, "x": 1, "dn": false, "p": "😩", "kk": "ашу келтіретін, жағымсыз"}, {"w": "generous", "y": 6, "x": 8, "dn": true, "p": "🎁", "kk": "жомарт"}, {"w": "complain", "y": 0, "x": 6, "dn": true, "p": "🗣️", "kk": "шағымдану"}, {"w": "bother", "y": 10, "x": 0, "dn": false, "p": "🙄", "kk": "мазалау; әуре болу"}, {"w": "ignore", "y": 1, "x": 3, "dn": false, "p": "🎧", "kk": "елемеу"}, {"w": "noisy", "y": 12, "x": 2, "dn": false, "p": "🙉", "kk": "шулы"}, {"w": "habit", "y": 8, "x": 0, "dn": true, "p": "🚶‍♂️", "kk": "әдет"}, {"w": "tidy", "y": 0, "x": 3, "dn": true, "p": "🧹", "kk": "ұқыпты, жинақы"}, {"w": "wish", "y": 8, "x": 2, "dn": false, "p": "🌠", "kk": "тілек, арман"}, {"w": "fair", "y": 14, "x": 0, "dn": false, "p": "🧑‍⚖️", "kk": "It’s not …!"}, {"w": "lazy", "y": 3, "x": 0, "dn": false, "p": "🛌", "kk": "жалқау"}]);
+</script></body></html>

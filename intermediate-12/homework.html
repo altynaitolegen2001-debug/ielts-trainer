@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 12. Get It Done. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Кеше шашымды қидырдым.<\/span>", "ok": ["I had my hair cut yesterday", "I got my hair cut yesterday", "Yesterday I had my hair cut"], "why": "<b lang=\"en\">Have / get<\/b> + зат + V3: жұмысты біреу біз үшін істейді.", "pic": "💇"}, {"q": "<span lang=\"kk\">Ата-анам маған жалғыз баруға рұқсат берді. (let, go alone)<\/span>", "ok": ["My parents let me go alone"], "why": "<b lang=\"en\">Let<\/b> + адам + етістік (to жоқ): рұқсат беру."}, {"q": "<span lang=\"kk\">Бастығым мені кешке дейін қалдырды. (make, stay late)<\/span>", "ok": ["My boss made me stay late"], "why": "<b lang=\"en\">Make<\/b> + адам + етістік (to жоқ): мәжбүрлеу.", "pic": "🏢"}, {"q": "<span lang=\"kk\">Көлігімді жөндетуім керек. (I must)<\/span>", "ok": ["I must have my car repaired", "I must get my car repaired", "I must have my car fixed", "I must get my car fixed"], "why": "<b lang=\"en\">Have / get<\/b> + зат + V3: жұмысты біреу біз үшін істейді.", "pic": "🚗"}]);
+exercise($('#b'),[{"q": "My mum made me to clean my room.", "ok": ["My mum made me clean my room"], "why": "<b lang=\"en\">Make<\/b> + адам + етістік (to жоқ): мәжбүрлеу.", "pic": "🧹"}, {"q": "I had cut my grass by a neighbour.", "ok": ["I had my grass cut by a neighbour", "I got my grass cut by a neighbour"], "why": "<b lang=\"en\">Have / get<\/b> + зат + V3: жұмысты біреу біз үшін істейді.", "pic": "🌿"}, {"q": "She let me to use her laptop.", "ok": ["She let me use her laptop"], "why": "<b lang=\"en\">Let<\/b> + адам + етістік (to жоқ): рұқсат беру.", "pic": "💻"}, {"q": "I’m dissatisfied of the service.", "ok": ["I’m dissatisfied with the service", "I am dissatisfied with the service"], "why": "<b lang=\"en\">Dissatisfied with<\/b>.", "pic": "😠"}]);
+exercise($('#u'),[{"q": "The tap is … . Call a plumber!", "ok": ["leaking"], "why": "", "pic": "🚰"}, {"q": "Keep the … . You may need it if it breaks.", "ok": ["receipt"], "why": "", "pic": "🧾"}, {"q": "The sofa will be … on Friday.", "ok": ["delivered"], "why": "", "pic": "🛋️"}, {"q": "It broke, but it was still under … .", "ok": ["guarantee"], "why": "", "pic": "🛡️"}]);
+</script></body></html>

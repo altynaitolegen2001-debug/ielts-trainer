@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 6. Work in 2040. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Ертең осы кезде мен ұшып бара жатамын. (This time tomorrow, fly)<\/span>", "ok": ["This time tomorrow I will be flying", "This time tomorrow I’ll be flying", "This time tomorrow, I will be flying", "This time tomorrow, I’ll be flying"], "why": "<b lang=\"en\">Future Continuous<\/b> (<b lang=\"en\">will be<\/b> + <b lang=\"en\">-ing<\/b>): болашақтағы сол сәтте жүріп жатады.", "pic": "✈️"}, {"q": "<span lang=\"kk\">Жұмаға дейін мен бұл кітапты оқып бітіремін. (By Friday, read)<\/span>", "ok": ["By Friday I will have read this book", "By Friday I’ll have read this book", "By Friday, I will have read this book", "By Friday, I’ll have read this book", "I will have read this book by Friday", "I’ll have read this book by Friday"], "why": "<b lang=\"en\">Future Perfect<\/b> (<b lang=\"en\">will have<\/b> + V3): болашақтағы сол сәтке дейін бітеді.", "pic": "📖"}, {"q": "<span lang=\"kk\">Бағаның өсуі ықтимал. (Prices, increase)<\/span>", "ok": ["Prices are likely to increase"], "why": "<b lang=\"en\">Be likely to<\/b>: болуы ықтимал. <b lang=\"en\">Be unlikely to<\/b>: болуы екіталай.", "pic": "📈"}, {"q": "<span lang=\"kk\">Ол келмейтін шығар. (she, probably, come)<\/span>", "ok": ["She probably won’t come", "She probably will not come"], "why": "<b lang=\"en\">Probably won’t<\/b>."}]);
+exercise($('#b'),[{"q": "By 2040 robots will have replace many drivers.", "ok": ["By 2040 robots will have replaced many drivers"], "why": "<b lang=\"en\">Future Perfect<\/b> (<b lang=\"en\">will have<\/b> + V3): болашақтағы сол сәтке дейін бітеді.", "pic": "🤖"}, {"q": "It’s bound rain on our wedding day.", "ok": ["It’s bound to rain on our wedding day", "It is bound to rain on our wedding day"], "why": "<b lang=\"en\">Be bound to<\/b>: міндетті түрде болады, сенімдімін.", "pic": "🌧️"}, {"q": "My grandfather retrained when he was 65 and now he rests. (retire)", "ok": ["My grandfather retired when he was 65 and now he rests"], "why": "<b lang=\"en\">Retire<\/b>: зейнетке шығу.", "pic": "🧓"}, {"q": "At ten o’clock I will be sleep.", "ok": ["At ten o’clock I will be sleeping", "At ten o’clock I’ll be sleeping", "At ten o’clock I will be asleep", "At ten o’clock I’ll be asleep"], "why": "<b lang=\"en\">Future Continuous<\/b> (<b lang=\"en\">will be<\/b> + <b lang=\"en\">-ing<\/b>): болашақтағы сол сәтте жүріп жатады.", "pic": "🛌"}]);
+exercise($('#u'),[{"q": "I work from home. I work …", "ok": ["remotely"], "why": "", "pic": "🏠"}, {"q": "The number of tourists is rising. It’s …", "ok": ["increasing", "growing"], "why": "", "pic": "📈"}, {"q": "Google is a big … : thousands of people work there.", "ok": ["employer"], "why": "", "pic": "👔"}, {"q": "You can choose your hours. The job is very …", "ok": ["flexible"], "why": "", "pic": "🤸"}]);
+</script></body></html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 32. The Power of Words. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Меніңше, сен мені қате түсіндің. (I think)<\/span>", "ok": ["I think you misunderstood me", "I think you’ve misunderstood me", "I think you have misunderstood me"], "why": "<b lang=\"en\">mis-<\/b>: қате. <b lang=\"en\">re-<\/b>: қайтадан. <b lang=\"en\">over-<\/b>: тым артық. <b lang=\"en\">under-<\/b>: жеткіліксіз.", "pic": "😕"}, {"q": "<span lang=\"kk\">Бұл сөзді аудару мүмкін емес. (It’s)<\/span>", "ok": ["It’s impossible to translate this word", "It is impossible to translate this word"], "why": "<b lang=\"en\">im-<\/b> + p/m, <b lang=\"en\">il-<\/b> + l, <b lang=\"en\">ir-<\/b> + r, <b lang=\"en\">in-<\/b> қалғандары.", "pic": "🌐"}, {"q": "<span lang=\"kk\">Ол тарауды үш рет қайта жазды. (He)<\/span>", "ok": ["He rewrote the chapter three times"], "why": "<b lang=\"en\">mis-<\/b>: қате. <b lang=\"en\">re-<\/b>: қайтадан. <b lang=\"en\">over-<\/b>: тым артық. <b lang=\"en\">under-<\/b>: жеткіліксіз.", "pic": "✍️"}, {"q": "<span lang=\"kk\">Ол дұрыс шешім қабылдады. (She, the right)<\/span>", "ok": ["She made the right decision"], "why": "Зат есім: <b lang=\"en\">-ness, -ment, -tion / -sion, -ity, -ship, -er / -or<\/b>.", "pic": "🧭"}]);
+exercise($('#b'),[{"q": "He’s a very success businessman.", "ok": ["He’s a very successful businessman", "He is a very successful businessman"], "why": "Сын есім: <b lang=\"en\">-ful<\/b> (бар), <b lang=\"en\">-less<\/b> (жоқ), <b lang=\"en\">-able, -ous, -al, -y, -ive<\/b>.", "pic": "💼"}, {"q": "We had a little disagree.", "ok": ["We had a little disagreement"], "why": "Зат есім: <b lang=\"en\">-ness, -ment, -tion / -sion, -ity, -ship, -er / -or<\/b>.", "pic": "🤨"}, {"q": "She looked at me angry.", "ok": ["She looked at me angrily"], "why": "Үстеу: сын есім + <b lang=\"en\">-ly<\/b>.", "pic": "😠"}, {"q": "That was very unpolite.", "ok": ["That was very impolite"], "why": "<b lang=\"en\">im-<\/b> + p/m, <b lang=\"en\">il-<\/b> + l, <b lang=\"en\">ir-<\/b> + r, <b lang=\"en\">in-<\/b> қалғандары."}]);
+exercise($('#u'),[{"q": "The opposite of “meaningful” is … .", "ok": ["meaningless"], "why": ""}, {"q": "Somebody who writes books is an … .", "ok": ["author"], "why": "", "pic": "👩‍💻"}, {"q": "I’ve only got one … left, and then I’ll know the ending!", "ok": ["chapter"], "why": "", "pic": "📖"}, {"q": "It was a … speech. Many people cried.", "ok": ["powerful"], "why": "", "pic": "🎤"}]);
+</script></body></html>

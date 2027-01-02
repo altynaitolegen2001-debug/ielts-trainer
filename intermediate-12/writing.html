@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 12. Get It Done. Writing: A Letter of Complaint</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: A Letter of Complaint</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Dear Sir or Madam,
+I am writing to complain about a desk that I ordered from your website on 3 May (order number 5582).
+First of all, the desk was delivered ten days late. I had taken a day off work to wait for it, and nobody called me. When it finally arrived, one of its legs was broken and there were no screws in the box. I had to have the leg repaired by a carpenter, which cost me forty euros. I have attached photos and his receipt.
+I called your customer service twice. They made me wait for half an hour, and nobody could help.
+I am very dissatisfied with your service. I would like you to refund the forty euros and to send me the missing screws by the end of this week. Otherwise, I will return the desk and ask for a full refund.
+I look forward to hearing from you soon.
+Yours faithfully,
+Daniel Novak</p></div><p><b lang="en">Yours faithfully</b>: аты белгісіз адамға (Dear Sir or Madam). <b lang="en">Otherwise</b>: әйтпесе. <b lang="en">a screw</b>: бұранда.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Сатып алған зат не қызмет туралы ресми шағым хатын жазыңыз. 130–150 сөз.</p><div class="task" lang="en"><p>Dear Sir or Madam, I am writing to complain about …</p><p>First of all, …</p><p>When it finally arrived, …</p><p>I had to have it …</p><p>I would like you to …</p><p>Otherwise, … I look forward to hearing from you soon. Yours faithfully, …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Не, қашан, қайдан: бірінші сөйлемде бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Have / had something done</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Make</b> не <b lang="en">let</b> бар.</span></label><label class="o"><input type="checkbox"><span>Нақты талап пен мерзім бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Yours faithfully</b> бар, 130 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Dear Sir or Madam, I am writing to complain about the coat that I had cleaned at your shop on Green Street last Thursday. First of all, I had asked for it by Friday, but your assistant made me come back twice, and I got it only on Monday. When I opened the bag at home, two buttons were missing and there was a white mark on the sleeve. The coat had been in perfect condition before. I have attached two photos and the receipt. I went back to the shop the same evening, but the manager wasn’t there, and nobody let me speak to him on the phone. I am very dissatisfied. I would like you to replace the buttons, clean the coat again for free and refund half of the price. Otherwise, I will write about my experience online. I look forward to hearing from you soon. Yours faithfully, Madina Omarova</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Ресми хатта қысқартпа жоқ: <b lang="en">I am</b>, <b lang="en">I would like</b>.</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Неге <b lang=\"en\">Yours faithfully<\/b>?", "opts": ["Адамның аты белгісіз.", "Ол ашулы.", "Досына жазған."], "k": 0, "why": "<b lang=\"en\">Dear Sir or Madam → Yours faithfully. Dear Mr Collins → Yours sincerely.<\/b>", "pic": "✍️"}, {"q": "Даниел не талап етеді?", "opts": ["a new desk and €400", "€40 and the missing screws", "only an apology"], "k": 1, "why": "<span lang=\"en\">refund the forty euros and … send me the missing screws<\/span>", "pic": "🔩"}, {"q": "Қай бөлікте дәлел бар?", "opts": ["соңғы сөйлемде", "тақырыпта", "фото мен түбіртек туралы сөйлемде"], "k": 2, "why": "<span lang=\"en\">I have attached photos and his receipt.<\/span>", "pic": "📎"}]);
+writing({key:'intermediate-12-write',min:9});
+</script></body></html>

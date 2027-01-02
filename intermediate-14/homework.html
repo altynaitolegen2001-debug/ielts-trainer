@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 14. I Finally Managed It. Homework</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Homework</h1>
+<h2>1. Қазақшадан ағылшыншаға</h2><p>Толық сөйлем жазыңыз.</p><div id="a"></div><h2>2. Қатені түзетіңіз</h2><p>Әр сөйлемде бір қате бар. Дұрыс сөйлемді толық жазыңыз.</p><div id="b"></div><h2>3. Сөйлемді аяқтаңыз</h2><div id="u"></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "<span lang=\"kk\">Келесі жылы көлік жүргізе аламын. (I, next year)<\/span>", "ok": ["I’ll be able to drive next year", "I will be able to drive next year", "Next year I’ll be able to drive", "Next year I will be able to drive"], "why": "Барлық шақта: <b lang=\"en\">be able to<\/b> (<b lang=\"en\">will be able to, have been able to, to be able to<\/b>).", "pic": "🚗"}, {"q": "<span lang=\"kk\">Біз соңғы пойызға үлгердік. (manage, catch)<\/span>", "ok": ["We managed to catch the last train"], "why": "<b lang=\"en\">Manage to<\/b> + етістік: қиын болса да, орындады.", "pic": "🚆"}, {"q": "<span lang=\"kk\">Ол емтиханды тапсыра алды. (She, succeed)<\/span>", "ok": ["She succeeded in passing the exam"], "why": "<b lang=\"en\">Succeed in<\/b> + <b lang=\"en\">-ing<\/b>.", "pic": "📝"}, {"q": "<span lang=\"kk\">Мен кілтімді таба алмадым. (my keys)<\/span>", "ok": ["I couldn’t find my keys", "I could not find my keys", "I wasn’t able to find my keys", "I was not able to find my keys", "I didn’t manage to find my keys", "I did not manage to find my keys"], "why": "Болымсызда <b lang=\"en\">couldn’t<\/b> әр жағдайға жарайды.", "pic": "🔑"}]);
+exercise($('#b'),[{"q": "They succeeded to climb the mountain.", "ok": ["They succeeded in climbing the mountain", "They managed to climb the mountain"], "why": "<b lang=\"en\">Succeed in<\/b> + <b lang=\"en\">-ing<\/b>.", "pic": "🏔️"}, {"q": "I want to can speak English well.", "ok": ["I want to be able to speak English well"], "why": "Барлық шақта: <b lang=\"en\">be able to<\/b> (<b lang=\"en\">will be able to, have been able to, to be able to<\/b>)."}, {"q": "I have many experiences in marketing.", "ok": ["I have a lot of experience in marketing", "I have much experience in marketing", "I have lots of experience in marketing"], "why": "<b lang=\"en\">Experience<\/b> (тәжірибе) саналмайды."}, {"q": "She applied to the job yesterday.", "ok": ["She applied for the job yesterday"], "why": "<b lang=\"en\">Apply for a job<\/b>.", "pic": "📄"}]);
+exercise($('#u'),[{"q": "Running a marathon is a big … .", "ok": ["challenge", "achievement"], "why": "", "pic": "🏃"}, {"q": "He’s very … . He never gives up.", "ok": ["determined"], "why": "", "pic": "🧗"}, {"q": "I can work any day. I’m … .", "ok": ["flexible"], "why": "", "pic": "📆"}, {"q": "If you practise every day, your English will … .", "ok": ["improve"], "why": "", "pic": "📈"}]);
+</script></body></html>

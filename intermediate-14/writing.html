@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 14. I Finally Managed It. Writing: A Job Application</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: A Job Application</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Dear Ms Petrova,
+I am writing to apply for the position of shop assistant, which I saw on your website on Monday.
+I am twenty-two, and I have just finished college. For the last two summers I worked in a busy bookshop, where I was able to improve my communication skills. One Saturday both of my colleagues were ill, and I managed to run the shop alone for a whole day. We even sold more books than usual.
+I speak Kazakh, Russian and English, so I will be able to help international customers. My manager describes me as reliable and flexible. I am a fast learner, and I enjoy working in a team.
+I would be happy to come for an interview at any time. I have attached my CV and a letter from my last manager.
+I look forward to hearing from you.
+Yours sincerely,
+Aidar Sadykov</p></div><p><b lang="en">a position</b>: лауазым, жұмыс орны. <b lang="en">a colleague</b>: әріптес. <b lang="en">a CV</b>: түйіндеме.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Өзіңізге ұнайтын жұмысқа өтініш хат жазыңыз. 130–150 сөз.</p><div class="task" lang="en"><p>Dear …, I am writing to apply for the position of …</p><p>I have experience of …ing</p><p>I managed to …</p><p>I will be able to …</p><p>I am reliable / flexible / …</p><p>I would be happy to come for an interview. Yours sincerely, …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Қай жұмыс екенін бірден жаздым.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Managed to</b> не <b lang="en">was able to</b> бар.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Will be able to</b> бар.</span></label><label class="o"><input type="checkbox"><span>Қысқартпа жоқ.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Yours sincerely</b> бар, 130 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Dear Mr Hansen, I am writing to apply for the position of summer camp leader, which I saw in the school newspaper. I am nineteen, and I study biology at university. I have experience of looking after children, because I have three younger brothers and I have been a volunteer at a sports club since 2024. Last summer I took twelve children to the mountains with another leader. On the second day it started to snow, but we managed to keep everybody warm and happy, and all the children were able to finish the walk. I speak English well, and by June I will be able to give first aid, because I am taking a course now. I am determined, patient and reliable. I would be happy to come for an interview at any time. I look forward to hearing from you. Yours sincerely, Timur Aliyev</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Әр дағдыға бір нақты мысал бар ма?</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Айдар өз дағдысын қалай дәлелдейді?", "opts": ["ештеңе айтпайды", "тек «мен жақсымын» дейді", "нақты оқиға айтады"], "k": 2, "why": "<span lang=\"en\">I managed to run the shop alone for a whole day.<\/span>", "pic": "📚"}, {"q": "Хатта қысқартпа бар ма?", "opts": ["Жоқ: ресми хат", "Иә, көп"], "k": 0, "why": "<span lang=\"en\">I am, I will, I would<\/span>: толық түрі.", "pic": "🎩"}, {"q": "Соңғы абзацта не бар?", "opts": ["жалақы сұрауы", "шағым", "интервьюге дайын екені мен тіркелген құжат"], "k": 2, "why": "", "pic": "📎"}]);
+writing({key:'intermediate-14-write',min:10});
+</script></body></html>

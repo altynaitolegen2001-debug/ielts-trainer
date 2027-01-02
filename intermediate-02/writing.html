@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<title>Lesson 2. First Impressions. Writing: An Email to a New Colleague</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="course" content="Intermediate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../beginner/style.css?v=2">
+</head><body><main>
+<h1 lang="en">Writing: An Email to a New Colleague</h1>
+<h2>1. Үлгіні оқыңыз</h2><div class="essay" lang="en"><p>Hi Ben,
+I’m Carla, and I’m going to work with you on the new project from Monday. I hope you don’t mind my writing before we meet.
+I’m writing to introduce myself and to ask a few questions. I’ve worked in design for four years, mostly with small companies. People say that I seem quiet at first, but I talk a lot after my second coffee!
+Could you tell me what time the team usually starts in the morning? I’d also like to know if there is a dress code. I don’t want to arrive in a suit if everybody wears jeans. And do you know whether I need to bring my own laptop?
+I’m really looking forward to meeting you. If you have any questions for me, please write back.
+Best wishes,
+Carla</p></div><p><b lang="en">a dress code</b>: киім үлгісі туралы ереже. <b lang="en">look forward to</b> + <b lang="en">-ing</b>: асыға күту.</p><h2>2. Байқадыңыз ба?</h2><div id="a"></div><h2>3. Енді өзіңіз жазыңыз</h2><p>Жаңа әріптеске немесе курстасқа хат жазыңыз: өзіңізді таныстырып, үш сыпайы сұрақ қойыңыз. 100–120 сөз.</p><div class="task" lang="en"><p>Hi …, I’m …, and I’m going to …</p><p>I’m writing to introduce myself and …</p><p>People say that I seem …, but …</p><p>Could you tell me …?</p><p>I’d also like to know if …</p><p>I’m looking forward to …ing …</p></div><textarea id="t" rows="7" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Сіздің мәтініңіз"></textarea>
+<p class="count" id="n" role="status"></p><h2>Өзіңіз тексеріңіз</h2><div><label class="o"><input type="checkbox"><span>Неге жазып отырғанымды бірінші бөлімде айттым.</span></label><label class="o"><input type="checkbox"><span>Үш сыпайы сұрақ бар, сөз реті дұрыс.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Seem</b> немесе <b lang="en">look</b> қолдандым.</span></label><label class="o"><input type="checkbox"><span><b lang="en">Looking forward to</b> + <b lang="en">-ing</b> бар.</span></label><label class="o"><input type="checkbox"><span>100 сөзден көп.</span></label></div>
+<div class="row"><button type="button" id="done">Үлгіні көру</button></div><p class="x" id="err" role="alert"></p>
+<div id="res" hidden><h2>Үлгі</h2><div class="essay" lang="en"><p>Hi Dias, I’m Madina, and I’m joining your English group next week. I’m writing to introduce myself and to ask a few questions. I’m twenty-four, and I work in a pharmacy. I’ve been learning English for three years. People say that I seem serious, but I’m actually very easy to talk to. Could you tell me where the classroom is? I’ve never been to the building before. I’d also like to know if everybody has the same book. And do you know how long the break is? I usually come straight from work, so I need time to eat something! I’m looking forward to meeting you and the rest of the group. Best wishes, Madina</p></div><p>Сіздің мәтініңіз басқаша болуы мүмкін. Сыпайы сұрақтарда <b lang="en">do / does / did</b> қалып қойған жоқ па?</p></div>
+</main>
+<script type="module">
+import {exercise,cards,writing,crossword,wordsearch} from '../beginner/app.js?v=2';
+const $=s=>document.querySelector(s);
+exercise($('#a'),[{"q": "Неге Карла хат жазды?", "opts": ["to introduce herself and ask questions", "to say sorry", "to find a new job"], "k": 0, "why": "Мәтінде: <span lang=\"en\">I’m writing to introduce myself and to ask a few questions.<\/span>", "pic": "✉️"}, {"q": "Хатта неше сыпайы сұрақ бар?", "opts": ["five", "three", "one"], "k": 1, "why": "<span lang=\"en\">Could you tell me what time …?<\/span> <span lang=\"en\">I’d also like to know if …<\/span> <span lang=\"en\">do you know whether …?<\/span>"}, {"q": "<b lang=\"en\">I’m looking forward to ___ you.<\/b> Қай түрі дұрыс?", "opts": ["meeting", "met", "meet"], "k": 0, "why": "<b lang=\"en\">Look forward to<\/b> + <b lang=\"en\">-ing<\/b>."}]);
+writing({key:'intermediate-02-write',min:9});
+</script></body></html>
